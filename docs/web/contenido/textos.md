@@ -127,7 +127,7 @@ Los rótulos en negrita seguidos de dos puntos (por ejemplo, **Subtítulo:**) in
 - La clorofila y la cercanía a la costa van juntas. No se pueden separar del todo.
 - El resultado describe qué sitios usaron. No dice por qué fueron allí.
 - No incluyo la temperatura del mar.
-- Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. El cálculo supone errores iguales en todas direcciones, con tamaños medidos en otra especie, la tortuga carey. El error real puede ser más irregular, así que el efecto podría ser algo mayor. Aun así, esa diferencia es pequeña frente a la incertidumbre del intervalo.
+- Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,48. El cálculo supone errores iguales en todas direcciones, con tamaños medidos en otra especie, la tortuga carey. El error real puede ser más irregular, así que el efecto podría ser algo mayor. Aun así, esa diferencia es pequeña frente a la incertidumbre del intervalo.
 - Lo disponible se define como un círculo de tamaño fijo. Otra definición podría dar otro tamaño del efecto.
 - Los 7 días en celdas de tierra, muy costeros, quedan fuera.
 - Quedan 14 días dudosos al final de dos seguimientos, un 2 % del total.
@@ -202,7 +202,7 @@ Generated using E.U. Copernicus Marine Service Information; https://doi.org/10.4
 | Límites | -0,01; 5 de 11 | [c15], [c108] |
 | Límites | 4 de 11 negativas | [c62], [c109] |
 | Límites | Costa, causa, temperatura | [c107], [c110], [c111] |
-| Límites | 0,5 a 10 km; 0,47 a 0,49 | [c34], [c98], [c112] |
+| Límites | 0,5 a 10 km; 0,47 a 0,48 | [c34], [c98], [c112] |
 | Límites | Círculo fijo, 7 días, 14 días y 2 % | [c113] a [c115] |
 | Límites | Retirada el 24-11-2026 | [c117] |
 | Límites | Análisis no registrado de antemano | `docs/datos.md` |
