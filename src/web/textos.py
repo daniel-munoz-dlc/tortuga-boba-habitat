@@ -537,8 +537,8 @@ T = {
     "fue.codigo": ("Código", "Code"),
     "fue.ia.titulo": ("Uso de IA", "Use of AI"),
     "fue.ia": (
-        "He usado Claude, de Anthropic, como ayuda para escribir código del análisis y de la web, redactar textos y crear los scripts con los que están hechos la tortuga, los peces y los fondos ilustrados. No he usado generadores de imágenes ni de modelos 3D.",
-        "I used Claude, by Anthropic, to help write code for the analysis and the website, draft text, and create the scripts that produce the turtle, the fish and the illustrated backgrounds. I did not use image or 3D model generators."),
+        "He usado Claude, de Anthropic, para ayudarme a escribir el código del análisis y de la web, redactar textos y crear los scripts que generan la tortuga, los peces y los fondos ilustrados. La pregunta del estudio y las decisiones sobre cómo abordarla y presentarla son mías. No he usado generadores de imágenes ni de modelos 3D.",
+        "I used Claude, by Anthropic, to help me write the code for the analysis and the website, draft text, and create the scripts that generate the turtle, the fish and the illustrated backgrounds. The study question and the decisions on how to approach and present it are mine. I did not use image or 3D model generators."),
     "fue.licencia": ("Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0 licence: https://creativecommons.org/licenses/by/4.0/"),
     "fue.scripts": ("El análisis está hecho con scripts de Python y R.", "The analysis was carried out with Python and R scripts."),
     "fue.metodo": (
