@@ -1,0 +1,56 @@
+/* El menú va fuera de la portada, encima de ella, para poder acompañar al bajar (js/barra.js). */
+html { --alto-barra: 76px; scroll-padding-top: var(--alto-barra); }
+.barra { position: absolute; inset: 0 0 auto; z-index: 6; }
+.barra.sigue { position: fixed; transition: translate .28s ease-out, background-color .2s; }
+.barra.bajada { background: var(--abismo); }
+.barra.escondida { translate: 0 -100%; }
+@media (max-width: 760px) { html { --alto-barra: 98px; } }
+@media (prefers-reduced-motion: reduce) { .barra.sigue { transition: none; } } /* aparece y desaparece sin deslizarse */
+@media print { .barra.sigue { position: absolute; translate: none; } }
+
+.portada { padding-top: var(--alto-barra); position: relative; display: flex; flex-direction: column; min-height: max(100svh, 600px); overflow: hidden; isolation: isolate; }
+.fondo { position: absolute; inset: 0; z-index: -2; }
+/* El mapa se ancla abajo a la derecha (Sicilia al borde este) y la tortuga también: así no tapa las costas en ningún tamaño. */
+.fondo img { position: absolute; right: 0; bottom: 0; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: 100% 100%; display: block; }
+/* oscurece donde hay texto: a la izquierda y bajo la barra */
+.fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#06283300 90%, #062833), linear-gradient(#062833f0 30px, #06283300 150px), linear-gradient(90deg, #062833e6 0 21%, #06283300 39%); }
+
+.tortuga { position: absolute; z-index: -1; right: -6.6vw; bottom: 14.5vw; width: 44vw; aspect-ratio: 4 / 3; }
+.tortuga img, .tortuga canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tortuga canvas { opacity: 0; }
+.tortuga.lista canvas { opacity: 1; }
+.tortuga.lista img { visibility: hidden; }
+
+.mensaje { margin-top: auto; padding: 2rem var(--margen) clamp(2rem, 6vh, 4rem); }
+.mensaje > * { max-width: min(32rem, 40vw); }
+h1 { font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 5.6rem); max-width: min(9.5em, 46vw); }
+.respuesta { margin: 1.5rem 0 .8rem; font: 600 clamp(1.4rem, 2.15vw, 1.95rem)/1.22 var(--titulo); color: var(--acento); }
+.nota { margin-top: .5rem; color: var(--bruma); }
+.acciones { margin-top: 1.6rem; }
+
+.control { position: absolute; right: var(--margen); bottom: clamp(2rem, 6vh, 4rem); display: flex; align-items: center; font-size: .9375rem; }
+
+#estado-3d:not(:empty) { margin-right: 1rem; padding: .55rem .95rem; background: var(--abismo); }
+
+.autoria { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; align-items: end; padding: 2.5rem var(--margen); background: var(--abismo); }
+.autoria small { font-size: .9375rem; color: var(--bruma); }
+.autoria .repo { justify-self: end; }
+
+/* móvil y pantallas verticales: el mapa arriba, a todo el ancho */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .portada { min-height: max(100svh, calc(81vw + 570px)); }
+  .fondo img { inset: 0 0 auto; min-height: 0; }
+  .fondo::after { background: linear-gradient(#062833f0 30px, #06283300 110px), linear-gradient(#06283300 90vw, #062833 118vw); }
+  /* sobre África y entera dentro de la primera pantalla, sin subir hasta la costa */
+  .tortuga { top: 74vw; right: 0; bottom: auto; translate: 12.5% 0; width: min(52vw, calc((100svh - 76vw) * 1.3333)); }
+}
+@media (max-width: 760px) {
+  .portada { min-height: 0; }
+  .fondo::after { background: linear-gradient(#062833f0 85px, #06283300 125px), linear-gradient(#06283300 90vw, #062833 118vw); }
+  .tortuga { position: relative; inset: auto; translate: none; width: 92vw; margin: calc(81.5vw - 95px) 4vw -3vw; }
+  .mensaje > *, h1 { max-width: none; }
+  .mensaje { margin-top: 0; padding-top: 0; padding-bottom: 1.5rem; }
+  .control { position: static; padding: 0 var(--margen) 2rem; }
+  .autoria { grid-template-columns: 1fr; }
+  .autoria .repo { justify-self: start; }
+}

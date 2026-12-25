@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{idioma}}"><meta charset="utf-8">
+<style>
+@font-face{font-family:S;src:url({{web}}/fuentes/SourceSerif4-Semibold.ttf.woff2)}
+@font-face{font-family:P;src:url({{web}}/fuentes/IBMPlexSans-Regular-Latin1.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#062833;color:#eaf6f3;font-family:P}
+.m{position:absolute;right:0;bottom:-40px;width:1200px}
+.v{position:absolute;inset:0;background:linear-gradient(90deg,#062833 0 24%,#06283300 52%),linear-gradient(#06283300 76%,#062833e6)}
+.b{position:absolute;right:-60px;top:120px;width:560px}
+h1{position:absolute;left:60px;top:92px;width:560px;font:600 76px/78px S;letter-spacing:-.018em}
+.r{position:absolute;left:60px;top:372px;width:470px;font:600 34px/42px S;color:#ffd166}
+.c{position:absolute;left:60px;bottom:34px;font-size:18px;color:#b5d5d5}
+</style>
+<img class="m" src="{{web}}/img/fondo-2000.webp"><div class="v"></div><img class="b" src="{{web}}/modelo/boba.webp">
+<h1>{{portada.titulo}}</h1><p class="r">{{portada.corta}}</p><p class="c">{{portada.relieve}} (DTM 2024, CC BY 4.0), {{modificado}}</p>
+</html>

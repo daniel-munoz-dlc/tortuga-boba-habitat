@@ -1,0 +1,4 @@
+* text=auto
+*.png binary
+web/vendor/** -text
+web/fuentes/** -text

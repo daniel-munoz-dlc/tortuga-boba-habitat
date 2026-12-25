@@ -1,0 +1,26 @@
+# Configuracion de la muestra de la fase 1.
+# Para ampliar el proyecto, se cambian estos valores (zona y fechas), no el codigo.
+
+[zona]
+nombre  = "Adriatico norte"
+min_lon = 12.2
+max_lon = 16.0
+min_lat = 43.5
+max_lat = 45.8   # el producto de clorofila llega hasta 46 N
+
+[gbif]
+especie     = "Caretta caretta"
+anio_inicio = 2019
+anio_fin    = 2023
+
+[chl]
+# Producto OCEANCOLOUR_MED_BGC_L4_MY_009_144, clorofila-a diaria sin huecos, 1 km
+dataset_id = "cmems_obs-oc_med_bgc-plankton_my_l4-gapfree-multi-1km_P1D"
+version    = "202311"   # se retira el 2026-11-24; la siguiente es "202611"
+inicio     = "2023-07-01T00:00:00"
+fin        = "2023-07-31T23:59:59"
+
+[rutas]
+# Salidas del pipeline, relativas a la raiz (o a SALIDAS_DIR si esta definida). Los datos van a DATOS_DIR.
+informes = "docs/informes"
+figuras  = "figures"

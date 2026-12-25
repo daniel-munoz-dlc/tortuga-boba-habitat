@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-SX7UqyxGVDSLzV90icKkPuaEGi8NcinaZfagIyBzAuY='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página generada por src/web/construir.py: no editar a mano. -->
+<meta name="theme-color" content="#062833">
+<title>Visor de datos: 11 tortugas, día a día</title>
+<meta name="description" content="Elige una tortuga y un día y compara la clorofila y la profundidad de su posición con las de 10 puntos disponibles.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/img/compartir-es.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tortuga boba sobre un mapa del relieve marino del Mediterráneo occidental, con el título y la respuesta corta del artículo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/visor.html">
+<link rel="alternate" hreflang="en" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/visor.html">
+<meta property="og:url" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/visor.html">
+<link rel="canonical" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/visor.html">
+<meta property="og:title" content="Visor de datos: 11 tortugas, día a día">
+<meta property="og:description" content="Elige una tortuga y un día y compara la clorofila y la profundidad de su posición con las de 10 puntos disponibles.">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="preload" href="../fuentes/SourceSerif4-Semibold.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/visor.css">
+<script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/historia.js"></script>
+<script type="module" src="../js/visor.js"></script>
+</head>
+<body class="visor" data-enlace-propio>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="sitio" href="index.html">¿Siguen las tortugas a la comida?</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li class="articulo"><a href="index.html">Artículo</a></li>
+        <li><a href="index.html#resultado">Resultado</a></li>
+        <li><a href="index.html#metodo">Método</a></li>
+        <li><a href="index.html#fuentes">Fuentes</a></li>
+        <li><a href="visor.html" aria-current="page">Visor de datos</a></li>
+      </ul>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Idioma"><a href="../es/visor.html" lang="es" hreflang="es" data-idioma="es" aria-current="true"><span aria-hidden="true">ES</span><span class="oculto">Español</span></a><a href="../en/visor.html" lang="en" hreflang="en" data-idioma="en"><span aria-hidden="true">EN</span><span class="oculto">English</span></a></div>
+  </header>
+<main id="contenido" tabindex="-1">
+  <noscript><div class="sin-js"><h1>Visor de datos</h1><p>El visor necesita JavaScript. Este mapa fijo reúne todas las posiciones.</p><img src="../datos/mapa_estatico.webp" width="1120" height="661" alt="Mapa del Mediterráneo occidental con el relieve del fondo marino, la clorofila media del periodo y 624 posiciones diarias de 11 tortugas bobas juveniles. Siete posiciones que no entran en el modelo están marcadas de otra forma."></div></noscript>
+  <div class="mapa" id="mapa" role="group" tabindex="0" aria-label="Mapa del Mediterráneo occidental con las posiciones diarias de las 11 tortugas." aria-describedby="ayuda-mapa">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div id="puntos"></div>
+    <div class="rotulo" id="rotulo" hidden aria-hidden="true"></div>
+  </div>
+  <p class="oculto" id="ayuda-mapa">Con el teclado: flechas para mover el mapa, más y menos para acercar y alejar. Los mismos datos están en el panel: elige una tortuga y recorre sus días.</p>
+  <div class="esquina">
+  <div class="zoom" id="zoom" hidden>
+    <button type="button" id="acercar" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button>
+    <button type="button" id="alejar" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
+    <button type="button" id="encuadrar" aria-label="Encuadrar" title="Encuadrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+  </div>
+  <a class="a-historia" id="a-historia" href="index.html"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Volver a la historia</a>
+  </div>
+  <div class="pie-mapa"><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave"><span class="trama" aria-hidden="true"></span>Sin datos aquí</p><p class="credito"><a href="index.html#fuentes">Datos: VLIZ, Copernicus Marine y EMODnet</a></p></div>
+  <p class="aviso-error" id="error" role="status" data-carga="Cargando el mapa." data-error="No se ha podido cargar el mapa. Prueba a recargar la página."></p>
+
+  <aside class="panel" id="panel" aria-label="Tortugas y datos" hidden>
+    <button type="button" class="plegar" id="plegar" aria-expanded="true" aria-controls="cuerpo"><span id="resumen"></span><span class="accion" data-ocultar="Ocultar panel" data-mostrar="Mostrar panel">Ocultar panel</span></button>
+    <div class="cuerpo" id="cuerpo">
+      <section id="v-lista" aria-labelledby="h-visor">
+        <h1 id="h-visor">Visor de datos</h1>
+        <p>Cada marca es la posición de una tortuga en un día. Toca una para ver sus datos.</p>
+        <div class="titulo-lista"><h2>Las 11 tortugas</h2><button type="button" class="enlace" id="todas" data-ninguna="Ocultar todas" data-todas="Mostrar todas">Ocultar todas</button></div>
+        <p class="ayuda">Marca las que quieras ver. Toca un nombre para destacar esa tortuga. Los nombres son los del conjunto de datos original.</p>
+        <ul class="tortugas" id="lista"></ul>
+        <fieldset>
+          <legend>Fondo</legend>
+          <label><input type="radio" name="fondo" value="clorofila" checked> Clorofila</label>
+          <label><input type="radio" name="fondo" value="profundidad"> Profundidad</label>
+        </fieldset>
+        <div id="ley-clorofila"><span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤0,03</li><li>0,1</li><li>0,3</li><li>1</li><li>≥3</li></ul><p>Más oscuro, más clorofila. Es una pista de dónde hay más algas microscópicas, no un mapa de comida.</p></div>
+        <div id="ley-profundidad" hidden><span class="rampa prof" aria-hidden="true"></span><ul class="marcas"><li>0</li><li>250</li><li>1000</li><li>2250</li><li>≥4000</li></ul><p>Más oscuro, más profundo.</p></div>
+        <p class="hueca"><svg viewBox="-1.6 -1.6 3.2 3.2" aria-hidden="true"><circle r="1"/></svg>Marca hueca: posición que no entra en el modelo (7).</p>
+        <p class="trama-pie"><span class="trama" aria-hidden="true"></span>Rayado: mar sin datos en esta vista</p>
+        <h2 class="capas">Qué es cada capa</h2>
+        <ul class="que-es">
+          <li>Marcas: la posición de una tortuga en un día. El color y la forma dicen qué tortuga es.</li>
+          <li>Clorofila: la media de todo el periodo en cada sitio. No es la que había el día en que pasó la tortuga.</li>
+          <li>Profundidad: el relieve del fondo del mar. Se usa para comparar sitios igual de profundos.</li>
+          <li>Rayado: mar sin dato de clorofila o de profundidad en esa vista. No significa que el valor sea cero.</li>
+          <li>Puntos numerados: aparecen al comparar. Son 10 sitios al azar a los que la tortuga podría haber ido ese día, no sitios donde estuvo.</li>
+          <li>Clorofila de 9 días: también aparece al comparar. Es la media de los días cercanos a esa fecha, la que usa el modelo.</li>
+        </ul>
+        <details>
+          <summary>Más detalle<span class="oculto">: Qué es cada capa</span></summary>
+          <p>Clorofila-a media del periodo, en mg/m³. La clorofila-a es el pigmento que el satélite usa para estimar cuánto fitoplancton (algas microscópicas) hay.</p>
+          <p>Relieve y profundidad del fondo marino, en metros. Profundidad: el relieve del fondo del mar. Se usa para comparar sitios igual de profundos.</p>
+          <p>La clorofila de cada punto es la media en un radio de 5 km. Por eso puede haber valor aunque el punto caiga sobre el rayado.</p>
+        </details>
+        <p class="aviso">Los puntos son posiciones diarias, no rutas. El color del fondo es la clorofila media de todo el periodo, no la que encontró cada tortuga. Un día suelto no demuestra nada. La respuesta sale de comparar 617 días de 11 tortugas. <a href="index.html#resultado">Ver el resultado global</a></p>
+        <details>
+          <summary>Fuentes y créditos</summary>
+          <p>Posiciones de tortugas: derivadas del conjunto «Satellite-tracking of loggerhead sea turtles tracked from western Mediterranean», archivo del 14-06-2023, Flanders Marine Institute (VLIZ), <a href="https://doi.org/10.15468/fn5tgw">https://doi.org/10.15468/fn5tgw</a>, y Abalo-Morla et al. (2022), <a href="https://doi.org/10.1016/j.dib.2022.108432">https://doi.org/10.1016/j.dib.2022.108432</a>. Fuente bajo CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>); su ficha anota además ODbL. Modificado: filtrado de posiciones, una por animal y día, solo juveniles. El mapa y el visor contienen información de <a href="../datos/posiciones.json">posiciones.json</a> y <a href="../datos/visor.json">visor.json</a>, disponibles bajo ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>).</p>
+          <p>Autores del conjunto: Belda, Tomás, Crespo-Picazo, Marco y Revuelta. Ni los autores, ni VLIZ, ni Copernicus Marine, ni EMODnet avalan este trabajo.</p>
+          <p lang="en">Generated using E.U. Copernicus Marine Service Information; <a href="https://doi.org/10.48670/moi-00299">https://doi.org/10.48670/moi-00299</a>; <a href="https://doi.org/10.48670/moi-00300">https://doi.org/10.48670/moi-00300</a></p>
+          <p>Relieve marino derivado de EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, <a href="https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1">https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1</a>, CC BY 4.0. Modificado: recortado, remuestreado y sombreado. No usar para navegar.</p>
+          <p>Los textos, las imágenes y la tortuga de esta web están bajo CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Autor: Daniel Muñoz de la Cámara. Los mapas y los datos conservan además la licencia y la atribución de sus fuentes, indicadas arriba. Las imágenes con posiciones contienen información de posiciones.json, disponible bajo ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>). El código propio está bajo la licencia MIT.</p>
+        </details>
+        <p class="firma">Daniel Muñoz de la Cámara. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a> <a href="index.html#privacidad">Privacidad</a></p>
+      </section>
+
+      <section id="v-punto" aria-labelledby="h-punto" hidden>
+        <button type="button" class="enlace" id="volver"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Todas las tortugas</button>
+        <h2 id="h-punto" tabindex="-1"></h2>
+        <p class="fecha" id="fecha" aria-live="polite"></p>
+        <div class="dia">
+          <button type="button" class="paso" id="antes" aria-label="Día anterior"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button>
+          <input type="range" id="dia" min="0" value="0" step="1" aria-label="Día">
+          <button type="button" class="paso" id="despues" aria-label="Día siguiente"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>
+          <span id="cuenta"></span>
+        </div>
+        <dl class="cifras" id="cifras"></dl>
+        <p class="fuera" id="fuera" hidden>Esta posición no entra en el modelo: cae en una celda de tierra y no tiene profundidad.</p>
+        <p class="accion-comparar"><button type="button" class="boton" id="comparar" aria-expanded="false" aria-controls="comparador" data-abrir="Comparar con sus 10 puntos disponibles" data-cerrar="Cerrar la comparación">Comparar con sus 10 puntos disponibles</button></p>
+        <div class="comparador" id="comparador" hidden>
+          <h3>Posición usada y sus 10 puntos disponibles, numerados de más a menos clorofila</h3>
+          <p class="ayuda">Toca un punto para ver sus datos.</p>
+          <p class="dato" id="dato" aria-live="polite"></p>
+          <h4>Clorofila <small>mg/m³</small></h4>
+          <svg id="g-chl" aria-hidden="true"></svg>
+          <h4>Profundidad <small>metros</small></h4>
+          <svg id="g-prof" aria-hidden="true"></svg>
+          <h4>Clorofila-a media de 9 días, en mg/m³</h4>
+          <span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤0,03</li><li>0,1</li><li>0,3</li><li>1</li><li>≥3</li></ul>
+          <p class="trama-pie"><span class="trama" aria-hidden="true"></span>Rayado: mar sin datos en esta vista</p>
+          <p class="ayuda">La clorofila de cada punto es la media en un radio de 5 km. Por eso puede haber valor aunque el punto caiga sobre el rayado.</p>
+          <details>
+            <summary>Ver los datos del día en una tabla</summary>
+            <table>
+              <thead><tr><th scope="col">Punto</th><th scope="col">Clorofila (mg/m³)</th><th scope="col">Profundidad (m)</th></tr></thead>
+              <tbody id="tabla"></tbody>
+            </table>
+          </details>
+          <p class="aviso">Un día suelto no demuestra nada. La respuesta sale de comparar 617 días de 11 tortugas. <a href="index.html#resultado">Ver el resultado global</a></p>
+        </div>
+        <h3>Ficha de la tortuga</h3>
+        <dl id="ficha"></dl>
+        <p class="ayuda">Medidas del archivo público de VLIZ. Los días en el estudio son los que quedan tras mis filtros, con una posición por día; por eso no coinciden siempre con los de VLIZ.</p>
+        <p class="ayuda">La clase Argos indica la calidad de la localización: 3 es la mejor; le siguen 2, 1, 0, A y B.</p>
+      </section>
+    </div>
+  </aside>
+</main>
+<script type="application/json" id="textos">{"tort.dias": "días", "visor.titulo": "Visor de datos", "visor.meta.titulo": "Visor de datos: 11 tortugas, día a día", "visor.meta.descripcion": "Elige una tortuga y un día y compara la clorofila y la profundidad de su posición con las de 10 puntos disponibles.", "visor.entrada": "Cada marca es la posición de una tortuga en un día. Toca una para ver sus datos.", "visor.invita": "Explora las 624 posiciones", "visor.invita.texto": "Cada color es una tortuga. Elige un día y compara el sitio donde estuvo con 10 puntos a los que podría haber ido.", "visor.abrir": "Abrir el visor", "visor.panel": "Tortugas y datos", "visor.ocultar": "Ocultar panel", "visor.mostrar": "Mostrar panel", "visor.lista.ayuda": "Marca las que quieras ver. Toca un nombre para destacar esa tortuga.", "visor.nombres": "Los nombres son los del conjunto de datos original.", "visor.historia": "Volver a la historia", "visor.todas": "Mostrar todas", "visor.ninguna": "Ocultar todas", "visor.ver": "Mostrar en el mapa", "visor.diaadia": "Ver sus días uno a uno", "visor.hueca": "Marca hueca: posición que no entra en el modelo (7).", "visor.volver": "Todas las tortugas", "visor.comparar": "Comparar con sus 10 puntos disponibles", "visor.cerrar": "Cerrar la comparación", "visor.acercar": "Acercar", "visor.alejar": "Alejar", "visor.encuadrar": "Encuadrar", "visor.credito": "Datos: VLIZ, Copernicus Marine y EMODnet", "visor.mapa.alt": "Mapa del Mediterráneo occidental con las posiciones diarias de las 11 tortugas.", "visor.teclado": "Con el teclado: flechas para mover el mapa, más y menos para acercar y alejar. Los mismos datos están en el panel: elige una tortuga y recorre sus días.", "visor.dia": "Día", "visor.de": "de", "visor.anterior": "Día anterior", "visor.siguiente": "Día siguiente", "visor.usada": "Posición usada", "visor.disponible": "Punto disponible", "visor.puntos": "Posición usada y sus 10 puntos disponibles, numerados de más a menos clorofila", "visor.toca": "Toca un punto para ver sus datos.", "visor.chl": "Clorofila", "visor.chl9": "Clorofila-a media de 9 días, en mg/m³", "visor.prof": "Profundidad", "visor.metros": "metros", "visor.clase": "Clase Argos", "visor.clase.nota": "La clase Argos indica la calidad de la localización: 3 es la mejor; le siguen 2, 1, 0, A y B.", "visor.radio": "La clorofila de cada punto es la media en un radio de 5 km. Por eso puede haber valor aunque el punto caiga sobre el rayado.", "visor.fuera": "Esta posición no entra en el modelo: cae en una celda de tierra y no tiene profundidad.", "visor.tabla": "Ver los datos del día en una tabla", "visor.punto": "Punto", "visor.fondo": "Fondo", "visor.ficha": "Ficha de la tortuga", "visor.sexo": "Sexo", "visor.etapa": "Etapa", "visor.recto": "Largo recto del caparazón", "visor.curvo": "Largo curvo del caparazón", "visor.peso": "Peso", "visor.origen": "Origen", "visor.seguimiento": "Seguimiento según VLIZ", "visor.estudio": "Días en el estudio", "visor.sindato": "sin dato", "visor.sindatos": "Sin datos aquí", "visor.ficha.nota": "Medidas del archivo público de VLIZ. Los días en el estudio son los que quedan tras mis filtros, con una posición por día; por eso no coinciden siempre con los de VLIZ.", "etapa.early juvenile": "juvenil temprano", "etapa.late juvenile": "juvenil tardío", "origen.recovered at rescue centre": "recuperada en un centro de rescate", "origen.driftnet bycatch": "captura accidental en red de deriva", "origen.trawler bycatch": "captura accidental en arrastre", "origen.collected at nest": "recogida en el nido", "visor.aviso": "Un día suelto no demuestra nada. La respuesta sale de comparar 617 días de 11 tortugas.", "visor.enlace": "Ver el resultado global", "visor.sinjs": "El visor necesita JavaScript. Este mapa fijo reúne todas las posiciones."}</script>
+<script type="application/json" id="simbolos">{"Ali": ["#9d2700", "M0-1.25 1.25 0 0 1.25-1.25 0Z"], "Cuqui": ["#14ffeb", "M0 1.15 1.12-.85H-1.12Z"], "Kika": ["#d8eb27", "M.95 0A.95 .95 0 1 1-.95 0A.95 .95 0 1 1 .95 0Z"], "Luisa": ["#b1769d", "M-.42-1.15H.42V-.42H1.15V.42H.42V1.15H-.42V.42H-1.15V-.42H-.42Z"], "NuevaVicenta": ["#9db1ff", "M0-1.25 1.25 0 0 1.25-1.25 0Z"], "Nueve": ["#d84e14", "M0-1.15 1.12 .85H-1.12Z"], "Princess": ["#0062d8", "M.95 0A.95 .95 0 1 1-.95 0A.95 .95 0 1 1 .95 0Z"], "Seis": ["#62004e", "M-.85-.85H.85V.85H-.85Z"], "Theworld": ["#764e76", "M0 1.15 1.12-.85H-1.12Z"], "Vistamar": ["#eb9d89", "M-.85-.85H.85V.85H-.85Z"], "Wonder": ["#27149d", "M0-1.15 1.12 .85H-1.12Z"]}</script>
+</body>
+</html>

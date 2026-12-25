@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-SX7UqyxGVDSLzV90icKkPuaEGi8NcinaZfagIyBzAuY='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página generada por src/web/construir.py: no editar a mano. -->
+<meta name="theme-color" content="#062833">
+<title>Data viewer: 11 turtles, day by day</title>
+<meta name="description" content="Choose a turtle and a day and compare the chlorophyll and depth at its position with those at 10 available points.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/img/compartir-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the article’s title and short answer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/visor.html">
+<link rel="alternate" hreflang="en" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/visor.html">
+<meta property="og:url" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/visor.html">
+<link rel="canonical" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/visor.html">
+<meta property="og:title" content="Data viewer: 11 turtles, day by day">
+<meta property="og:description" content="Choose a turtle and a day and compare the chlorophyll and depth at its position with those at 10 available points.">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="preload" href="../fuentes/SourceSerif4-Semibold.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/visor.css">
+<script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/historia.js"></script>
+<script type="module" src="../js/visor.js"></script>
+</head>
+<body class="visor" data-enlace-propio>
+<a class="saltar" href="#contenido">Skip to content</a>
+  <header class="barra">
+    <a class="sitio" href="index.html">Do turtles follow the food?</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="articulo"><a href="index.html">Article</a></li>
+        <li><a href="index.html#resultado">Result</a></li>
+        <li><a href="index.html#metodo">Methods</a></li>
+        <li><a href="index.html#fuentes">Sources</a></li>
+        <li><a href="visor.html" aria-current="page">Data viewer</a></li>
+      </ul>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Language"><a href="../es/visor.html" lang="es" hreflang="es" data-idioma="es"><span aria-hidden="true">ES</span><span class="oculto">Español</span></a><a href="../en/visor.html" lang="en" hreflang="en" data-idioma="en" aria-current="true"><span aria-hidden="true">EN</span><span class="oculto">English</span></a></div>
+  </header>
+<main id="contenido" tabindex="-1">
+  <noscript><div class="sin-js"><h1>Data viewer</h1><p>The viewer needs JavaScript. This static map brings together all the positions.</p><img src="../datos/mapa_estatico.webp" width="1120" height="661" alt="Map of the western Mediterranean showing seabed relief, mean chlorophyll over the period and 624 daily positions of 11 juvenile loggerhead turtles. Seven positions not included in the model are marked differently."></div></noscript>
+  <div class="mapa" id="mapa" role="group" tabindex="0" aria-label="Map of the western Mediterranean with the daily positions of the 11 turtles." aria-describedby="ayuda-mapa">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div id="puntos"></div>
+    <div class="rotulo" id="rotulo" hidden aria-hidden="true"></div>
+  </div>
+  <p class="oculto" id="ayuda-mapa">With the keyboard: arrows to move the map, plus and minus to zoom. The same data are in the panel: choose a turtle and go through its days.</p>
+  <div class="esquina">
+  <div class="zoom" id="zoom" hidden>
+    <button type="button" id="acercar" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button>
+    <button type="button" id="alejar" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
+    <button type="button" id="encuadrar" aria-label="Fit to view" title="Fit to view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+  </div>
+  <a class="a-historia" id="a-historia" href="index.html"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Back to the story</a>
+  </div>
+  <div class="pie-mapa"><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave"><span class="trama" aria-hidden="true"></span>No data here</p><p class="credito"><a href="index.html#fuentes">Data: VLIZ, Copernicus Marine and EMODnet</a></p></div>
+  <p class="aviso-error" id="error" role="status" data-carga="Loading the map." data-error="The map could not be loaded. Try reloading the page."></p>
+
+  <aside class="panel" id="panel" aria-label="Turtles and data" hidden>
+    <button type="button" class="plegar" id="plegar" aria-expanded="true" aria-controls="cuerpo"><span id="resumen"></span><span class="accion" data-ocultar="Hide panel" data-mostrar="Show panel">Hide panel</span></button>
+    <div class="cuerpo" id="cuerpo">
+      <section id="v-lista" aria-labelledby="h-visor">
+        <h1 id="h-visor">Data viewer</h1>
+        <p>Each mark is the position of one turtle on one day. Tap one to see its data.</p>
+        <div class="titulo-lista"><h2>The 11 turtles</h2><button type="button" class="enlace" id="todas" data-ninguna="Hide all" data-todas="Show all">Hide all</button></div>
+        <p class="ayuda">Tick the ones you want to see. Tap a name to highlight that turtle. The names are those of the original dataset.</p>
+        <ul class="tortugas" id="lista"></ul>
+        <fieldset>
+          <legend>Background</legend>
+          <label><input type="radio" name="fondo" value="clorofila" checked> Chlorophyll</label>
+          <label><input type="radio" name="fondo" value="profundidad"> Depth</label>
+        </fieldset>
+        <div id="ley-clorofila"><span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤0.03</li><li>0.1</li><li>0.3</li><li>1</li><li>≥3</li></ul><p>Darker means more chlorophyll. It is a clue to where there are more microscopic algae, not a map of food.</p></div>
+        <div id="ley-profundidad" hidden><span class="rampa prof" aria-hidden="true"></span><ul class="marcas"><li>0</li><li>250</li><li>1,000</li><li>2,250</li><li>≥4,000</li></ul><p>Darker means deeper.</p></div>
+        <p class="hueca"><svg viewBox="-1.6 -1.6 3.2 3.2" aria-hidden="true"><circle r="1"/></svg>Hollow mark: position not included in the model (7).</p>
+        <p class="trama-pie"><span class="trama" aria-hidden="true"></span>Hatching: sea with no data in this view</p>
+        <h2 class="capas">What each layer is</h2>
+        <ul class="que-es">
+          <li>Marks: the position of one turtle on one day. The colour and shape tell you which turtle it is.</li>
+          <li>Chlorophyll: the mean over the whole period at each place. It is not what was there on the day the turtle passed.</li>
+          <li>Depth: the relief of the seabed. It is used to compare sites of equal depth.</li>
+          <li>Hatching: sea with no chlorophyll or depth data in that view. It does not mean that the value is zero.</li>
+          <li>Numbered points: they appear when you compare. They are 10 random places the turtle could have gone to that day, not places where it was.</li>
+          <li>9-day chlorophyll: it also appears when you compare. It is the mean of the days around that date, the one the model uses.</li>
+        </ul>
+        <details>
+          <summary>More detail<span class="oculto">: What each layer is</span></summary>
+          <p>Mean chlorophyll-a over the period, in mg/m³. Chlorophyll-a is the pigment that satellites use to estimate how much phytoplankton (microscopic algae) there is.</p>
+          <p>Seabed relief and depth, in metres. Depth: the relief of the seabed. It is used to compare sites of equal depth.</p>
+          <p>The chlorophyll at each point is the mean within a radius of 5 km, so there can be a value even where a point falls on the hatching.</p>
+        </details>
+        <p class="aviso">The dots are daily positions, not routes. The background colour is mean chlorophyll over the whole period, not what each turtle encountered. A single day proves nothing. The answer comes from comparing 617 days from 11 turtles. <a href="index.html#resultado">See the overall result</a></p>
+        <details>
+          <summary>Sources and credits</summary>
+          <p>Turtle positions: derived from the dataset “Satellite-tracking of loggerhead sea turtles tracked from western Mediterranean”, archive dated 14-06-2023, Flanders Marine Institute (VLIZ), <a href="https://doi.org/10.15468/fn5tgw">https://doi.org/10.15468/fn5tgw</a>, and Abalo-Morla et al. (2022), <a href="https://doi.org/10.1016/j.dib.2022.108432">https://doi.org/10.1016/j.dib.2022.108432</a>. Source under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>); its record also notes ODbL. Modified: positions filtered, one per animal per day, juveniles only. The map and the viewer contain information from <a href="../datos/posiciones.json">posiciones.json</a> and <a href="../datos/visor.json">visor.json</a>, which are made available under ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>).</p>
+          <p>Dataset authors: Belda, Tomás, Crespo-Picazo, Marco and Revuelta. The authors, VLIZ, Copernicus Marine and EMODnet do not endorse this work.</p>
+          <p lang="en">Generated using E.U. Copernicus Marine Service Information; <a href="https://doi.org/10.48670/moi-00299">https://doi.org/10.48670/moi-00299</a>; <a href="https://doi.org/10.48670/moi-00300">https://doi.org/10.48670/moi-00300</a></p>
+          <p>Seabed relief derived from EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, <a href="https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1">https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1</a>, CC BY 4.0. Modified: cropped, resampled and hillshaded. Not to be used for navigation.</p>
+          <p>The text, images and turtle on this website are under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Author: Daniel Muñoz de la Cámara. The maps and data also keep the licence and attribution of their sources, given above. The images showing positions contain information from posiciones.json, available under ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>). The website’s own code is under the MIT licence.</p>
+        </details>
+        <p class="firma">Daniel Muñoz de la Cámara. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a> <a href="index.html#privacidad">Privacy</a></p>
+      </section>
+
+      <section id="v-punto" aria-labelledby="h-punto" hidden>
+        <button type="button" class="enlace" id="volver"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>All turtles</button>
+        <h2 id="h-punto" tabindex="-1"></h2>
+        <p class="fecha" id="fecha" aria-live="polite"></p>
+        <div class="dia">
+          <button type="button" class="paso" id="antes" aria-label="Previous day"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button>
+          <input type="range" id="dia" min="0" value="0" step="1" aria-label="Day">
+          <button type="button" class="paso" id="despues" aria-label="Next day"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>
+          <span id="cuenta"></span>
+        </div>
+        <dl class="cifras" id="cifras"></dl>
+        <p class="fuera" id="fuera" hidden>This position is not included in the model: it falls on a land cell and has no depth.</p>
+        <p class="accion-comparar"><button type="button" class="boton" id="comparar" aria-expanded="false" aria-controls="comparador" data-abrir="Compare with its 10 available points" data-cerrar="Close the comparison">Compare with its 10 available points</button></p>
+        <div class="comparador" id="comparador" hidden>
+          <h3>Used position and its 10 available points, numbered from most to least chlorophyll</h3>
+          <p class="ayuda">Tap a point to see its data.</p>
+          <p class="dato" id="dato" aria-live="polite"></p>
+          <h4>Chlorophyll <small>mg/m³</small></h4>
+          <svg id="g-chl" aria-hidden="true"></svg>
+          <h4>Depth <small>metres</small></h4>
+          <svg id="g-prof" aria-hidden="true"></svg>
+          <h4>9-day mean chlorophyll-a, in mg/m³</h4>
+          <span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤0.03</li><li>0.1</li><li>0.3</li><li>1</li><li>≥3</li></ul>
+          <p class="trama-pie"><span class="trama" aria-hidden="true"></span>Hatching: sea with no data in this view</p>
+          <p class="ayuda">The chlorophyll at each point is the mean within a radius of 5 km, so there can be a value even where a point falls on the hatching.</p>
+          <details>
+            <summary>See the day’s data in a table</summary>
+            <table>
+              <thead><tr><th scope="col">Point</th><th scope="col">Chlorophyll (mg/m³)</th><th scope="col">Depth (m)</th></tr></thead>
+              <tbody id="tabla"></tbody>
+            </table>
+          </details>
+          <p class="aviso">A single day proves nothing. The answer comes from comparing 617 days from 11 turtles. <a href="index.html#resultado">See the overall result</a></p>
+        </div>
+        <h3>Turtle record</h3>
+        <dl id="ficha"></dl>
+        <p class="ayuda">Measurements from the public VLIZ archive. Days in the study are those left after my filters, with one position per day, so they do not always match those given by VLIZ.</p>
+        <p class="ayuda">The Argos class indicates the quality of the location: 3 is the best, followed by 2, 1, 0, A and B.</p>
+      </section>
+    </div>
+  </aside>
+</main>
+<script type="application/json" id="textos">{"tort.dias": "days", "visor.titulo": "Data viewer", "visor.meta.titulo": "Data viewer: 11 turtles, day by day", "visor.meta.descripcion": "Choose a turtle and a day and compare the chlorophyll and depth at its position with those at 10 available points.", "visor.entrada": "Each mark is the position of one turtle on one day. Tap one to see its data.", "visor.invita": "Explore the 624 positions", "visor.invita.texto": "Each colour is a turtle. Choose a day and compare the place where it was with 10 points it could have gone to.", "visor.abrir": "Open the viewer", "visor.panel": "Turtles and data", "visor.ocultar": "Hide panel", "visor.mostrar": "Show panel", "visor.lista.ayuda": "Tick the ones you want to see. Tap a name to highlight that turtle.", "visor.nombres": "The names are those of the original dataset.", "visor.historia": "Back to the story", "visor.todas": "Show all", "visor.ninguna": "Hide all", "visor.ver": "Show on the map", "visor.diaadia": "See its days one by one", "visor.hueca": "Hollow mark: position not included in the model (7).", "visor.volver": "All turtles", "visor.comparar": "Compare with its 10 available points", "visor.cerrar": "Close the comparison", "visor.acercar": "Zoom in", "visor.alejar": "Zoom out", "visor.encuadrar": "Fit to view", "visor.credito": "Data: VLIZ, Copernicus Marine and EMODnet", "visor.mapa.alt": "Map of the western Mediterranean with the daily positions of the 11 turtles.", "visor.teclado": "With the keyboard: arrows to move the map, plus and minus to zoom. The same data are in the panel: choose a turtle and go through its days.", "visor.dia": "Day", "visor.de": "of", "visor.anterior": "Previous day", "visor.siguiente": "Next day", "visor.usada": "Used position", "visor.disponible": "Available point", "visor.puntos": "Used position and its 10 available points, numbered from most to least chlorophyll", "visor.toca": "Tap a point to see its data.", "visor.chl": "Chlorophyll", "visor.chl9": "9-day mean chlorophyll-a, in mg/m³", "visor.prof": "Depth", "visor.metros": "metres", "visor.clase": "Argos class", "visor.clase.nota": "The Argos class indicates the quality of the location: 3 is the best, followed by 2, 1, 0, A and B.", "visor.radio": "The chlorophyll at each point is the mean within a radius of 5 km, so there can be a value even where a point falls on the hatching.", "visor.fuera": "This position is not included in the model: it falls on a land cell and has no depth.", "visor.tabla": "See the day’s data in a table", "visor.punto": "Point", "visor.fondo": "Background", "visor.ficha": "Turtle record", "visor.sexo": "Sex", "visor.etapa": "Life stage", "visor.recto": "Straight carapace length", "visor.curvo": "Curved carapace length", "visor.peso": "Weight", "visor.origen": "Origin", "visor.seguimiento": "Tracking according to VLIZ", "visor.estudio": "Days in the study", "visor.sindato": "no data", "visor.sindatos": "No data here", "visor.ficha.nota": "Measurements from the public VLIZ archive. Days in the study are those left after my filters, with one position per day, so they do not always match those given by VLIZ.", "etapa.early juvenile": "early juvenile", "etapa.late juvenile": "late juvenile", "origen.recovered at rescue centre": "recovered at a rescue centre", "origen.driftnet bycatch": "driftnet bycatch", "origen.trawler bycatch": "trawler bycatch", "origen.collected at nest": "collected at the nest", "visor.aviso": "A single day proves nothing. The answer comes from comparing 617 days from 11 turtles.", "visor.enlace": "See the overall result", "visor.sinjs": "The viewer needs JavaScript. This static map brings together all the positions."}</script>
+<script type="application/json" id="simbolos">{"Ali": ["#9d2700", "M0-1.25 1.25 0 0 1.25-1.25 0Z"], "Cuqui": ["#14ffeb", "M0 1.15 1.12-.85H-1.12Z"], "Kika": ["#d8eb27", "M.95 0A.95 .95 0 1 1-.95 0A.95 .95 0 1 1 .95 0Z"], "Luisa": ["#b1769d", "M-.42-1.15H.42V-.42H1.15V.42H.42V1.15H-.42V.42H-1.15V-.42H-.42Z"], "NuevaVicenta": ["#9db1ff", "M0-1.25 1.25 0 0 1.25-1.25 0Z"], "Nueve": ["#d84e14", "M0-1.15 1.12 .85H-1.12Z"], "Princess": ["#0062d8", "M.95 0A.95 .95 0 1 1-.95 0A.95 .95 0 1 1 .95 0Z"], "Seis": ["#62004e", "M-.85-.85H.85V.85H-.85Z"], "Theworld": ["#764e76", "M0 1.15 1.12-.85H-1.12Z"], "Vistamar": ["#eb9d89", "M-.85-.85H.85V.85H-.85Z"], "Wonder": ["#27149d", "M0-1.15 1.12 .85H-1.12Z"]}</script>
+</body>
+</html>

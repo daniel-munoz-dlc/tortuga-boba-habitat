@@ -1,0 +1,27 @@
+services:
+  muestra:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    # En el host, DATOS_DIR (del .env) es la carpeta de datos fuera del repo;
+    # dentro del contenedor siempre es /datos (environment pisa a env_file).
+    environment:
+      DATOS_DIR: /datos
+    volumes:
+      - ${DATOS_DIR:-./data}:/datos
+      # Credenciales de `copernicusmarine login` del host, solo lectura (no van en el .env).
+      - ${USERPROFILE:-${HOME}}/.copernicusmarine:/root/.copernicusmarine:ro
+
+  # Modelo de selección de hábitat en R (glmmTMB). Necesita antes DATOS_DIR/processed/modelos/datos_modelo.csv
+  # (python -m src.modelo.preparar) y escribe docs/informes/modelo.md. Uso: docker compose run --rm modelo
+  modelo:
+    build:
+      context: .
+      dockerfile: Dockerfile.R
+    environment:
+      DATOS_DIR: /datos
+    volumes:
+      - ${DATOS_DIR:-./data}:/datos
+      - ./docs:/app/docs
+      - ./figures:/app/figures

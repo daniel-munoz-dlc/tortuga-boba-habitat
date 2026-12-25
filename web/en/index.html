@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hO+s2P1mF3XjIXGXQ2qheJ0riMbTNxkZ4JCTfq5wzQU='; style-src 'self' 'sha256-SX7UqyxGVDSLzV90icKkPuaEGi8NcinaZfagIyBzAuY='; img-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página generada por src/web/construir.py: no editar a mano. -->
+<meta name="theme-color" content="#062833">
+<title>Do turtles follow the food? Chlorophyll from space</title>
+<meta name="description" content="Juvenile loggerhead turtles and satellite chlorophyll in the western Mediterranean: a positive but uncertain trend. Methods, limitations and sources.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/img/compartir-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the article’s title and short answer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/index.html">
+<link rel="alternate" hreflang="en" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/">
+<meta property="og:url" content="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/index.html">
+<link rel="canonical" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/index.html">
+<meta property="og:title" content="Do turtles follow the food?">
+<meta property="og:description" content="Do juvenile loggerhead turtles use areas with more chlorophyll? Satellite data, one model and an uncertain result, explained with its limitations.">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="preload" href="../fuentes/SourceSerif4-Semibold.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/portada.css">
+<link rel="stylesheet" href="../css/mar.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/tortuga.js"></script>
+<script type="module" src="../js/once.js"></script>
+<script type="module" src="../js/barra.js"></script>
+<script type="module" src="../js/historia.js"></script>
+<script type="module" src="../js/mar.js"></script>
+</head>
+<body data-pausar="Pause motion" data-activar="Turn motion on">
+<a class="saltar" href="#contenido">Skip to content</a>
+  <header class="barra">
+    <a class="sitio" href="index.html">Do turtles follow the food?</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="articulo"><a href="index.html" aria-current="page">Article</a></li>
+        <li><a href="#resultado">Result</a></li>
+        <li><a href="#metodo">Methods</a></li>
+        <li><a href="#fuentes">Sources</a></li>
+        <li><a href="visor.html">Data viewer</a></li>
+      </ul>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Language"><a href="../es/index.html" lang="es" hreflang="es" data-idioma="es"><span aria-hidden="true">ES</span><span class="oculto">Español</span></a><a href="../en/index.html" lang="en" hreflang="en" data-idioma="en" aria-current="true"><span aria-hidden="true">EN</span><span class="oculto">English</span></a></div>
+  </header>
+<main>
+<div class="portada">
+  <picture class="fondo">
+    <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="../img/fondo-movil.webp">
+    <img src="../img/fondo-2000.webp" srcset="../img/fondo-1100.webp 1100w, ../img/fondo-2000.webp 2000w" sizes="max(100vw, 125vh)" width="2000" height="1600" alt="">
+  </picture>
+  <div class="tortuga" id="tortuga">
+    <img src="../modelo/boba.webp" srcset="../modelo/boba-800.webp 800w, ../modelo/boba.webp 1600w" sizes="(max-width: 760px) 92vw, 44vw" width="1600" height="1200" alt="3D model of a loggerhead turtle." fetchpriority="high">
+  </div>
+  <div class="mensaje" id="contenido" tabindex="-1">
+    <h1>Do turtles follow the food?</h1>
+    <p class="respuesta">Perhaps, but we cannot be sure yet.</p>
+    <p>There is a positive trend, but it is uncertain: the interval includes “no effect”. That does not show that there is no effect.</p>
+    <p class="nota">Chlorophyll is an indicator of ocean productivity, not the turtles’ food.</p>
+    <p class="acciones"><a class="boton" href="#resultado">See the result</a></p>
+  </div>
+  <div class="control">
+    <span id="estado-3d" role="status" data-carga="Loading the 3D turtle." data-error="The 3D turtle could not be loaded. The rest of the page works as normal."></span>
+  </div>
+</div>
+<div class="autoria">
+  <p>Daniel Muñoz de la Cámara, final-year student in Geospatial Information Technologies. In this personal project I combine positions from 11 juvenile loggerhead turtles with satellite data, using Python and R.</p>
+  <p class="repo">Code at <a href="https://github.com/daniel-munoz-dlc/tortuga-boba-habitat">https://github.com/daniel-munoz-dlc/tortuga-boba-habitat</a></p>
+  <small>Relief: EMODnet Bathymetry</small>
+</div>
+
+<section class="clorofila" id="clorofila" aria-labelledby="h-clorofila">
+  <h2 id="h-clorofila">What chlorophyll is and why I look at it</h2>
+  <div class="dos">
+    <div>
+      <p>Chlorophyll is the green pigment in plants. At sea it is found in phytoplankton, microscopic algae that drift in the water. A satellite can estimate how much there is from the colour of the sea.</p>
+      <p>Loggerhead turtles do not eat phytoplankton. Very small animals eat it, and they in turn feed larger ones. Some of those animals are food for the turtle. That is why I use chlorophyll as an indirect clue to where there may be food.</p>
+      <p><strong>It is only a clue: more chlorophyll does not guarantee more food.</strong></p>
+    </div>
+    <ol class="cadena" aria-label="From phytoplankton to the turtle">
+      <li><b>Phytoplankton</b> <span>What the satellite estimates</span></li>
+      <li><b>Very small animals</b> <span>They eat phytoplankton</span></li>
+      <li><b>The turtle’s prey</b> <span>For example, tunicates, molluscs or crustaceans</span></li>
+      <li><b>Loggerhead turtle</b> <span>What the tags track</span></li>
+    </ol>
+  </div>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: What chlorophyll is and why I look at it</span></summary>
+    <div>
+      <p>Limitations of chlorophyll as a clue:</p>
+      <ul>
+        <li>Only the surface. The satellite sees the top layer of the sea, not the algae that are deeper down.</li>
+        <li>Clouds. They hide the sea and leave days with no data. That is why I use a mean over several days, which is no longer the value at one precise moment.</li>
+        <li>Coast. Near the coast, sediment and other substances in the water can confuse the estimate.</li>
+        <li>Time and currents. Prey may appear later than the algae, or in a different place.</li>
+        <li>No prey data. This work does not measure the turtles’ food.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="aguas" id="tortugas" aria-labelledby="h-tortugas">
+  <div class="aguas-cabeza">
+    <div>
+      <h2 id="h-tortugas">Where the turtles were</h2>
+      <p>Each dot is the place where one turtle was on one day. They are 11 young turtles that carried a transmitter located by satellite.</p>
+      <details class="mas">
+    <summary>More detail<span class="oculto">: Where the turtles were</span></summary>
+    <div>
+      <p>The map brings together 624 daily positions of 11 juvenile turtles (young, not yet adult) in the western Mediterranean, between 31 August 2016 and 15 January 2019. Each turtle covers only part of that period. The positions come from Argos, a system that uses satellites to locate a transmitter attached to the animal.</p>
+      <p>There are 7 positions that fall on a land cell of the bathymetry (the depth map), very close to the coast. Without a depth value, the model cannot use them. Five are from the turtle Kika and two from Princess.</p>
+    </div>
+  </details>
+    </div>
+    <div class="vista" data-escena="luz" aria-hidden="true"><img src="../img/luz.webp" width="1000" height="620" loading="lazy" alt=""></div>
+  </div>
+  <div class="once">
+    <figure>
+      <div class="lamina" id="lamina">
+        <img src="../img/mapa-1600.webp" srcset="../img/mapa-900.webp 900w, ../img/mapa-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 66vw" width="1600" height="948" loading="lazy" alt="Map of the western Mediterranean showing seabed relief and 624 daily positions of 11 juvenile loggerhead turtles. Seven positions not included in the model are marked differently.">
+        <svg viewBox="0 0 1600 948" aria-hidden="true" preserveAspectRatio="none">          <g data-tortuga="Ali"><circle cx="467" cy="676" r="5"/><circle cx="474" cy="695" r="5"/><circle cx="498" cy="722" r="5"/><circle cx="523" cy="742" r="5"/><circle cx="521" cy="753" r="5"/><circle cx="521" cy="757" r="5"/><circle cx="517" cy="754" r="5"/><circle cx="503" cy="749" r="5"/><circle cx="494" cy="750" r="5"/><circle cx="484" cy="743" r="5"/><circle cx="482" cy="739" r="5"/><circle cx="471" cy="745" r="5"/><circle cx="469" cy="754" r="5"/><circle cx="488" cy="776" r="5"/><circle cx="492" cy="778" r="5"/><circle cx="505" cy="793" r="5"/><circle cx="530" cy="777" r="5"/><circle cx="556" cy="766" r="5"/><circle cx="564" cy="757" r="5"/><circle cx="557" cy="751" r="5"/><circle cx="539" cy="745" r="5"/><circle cx="524" cy="745" r="5"/><circle cx="522" cy="747" r="5"/><circle cx="516" cy="751" r="5"/><circle cx="510" cy="752" r="5"/><circle cx="509" cy="753" r="5"/><circle cx="509" cy="763" r="5"/><circle cx="509" cy="774" r="5"/><circle cx="514" cy="771" r="5"/><circle cx="516" cy="774" r="5"/><circle cx="509" cy="775" r="5"/><circle cx="516" cy="794" r="5"/><circle cx="534" cy="800" r="5"/><circle cx="562" cy="786" r="5"/><circle cx="592" cy="753" r="5"/><circle cx="597" cy="743" r="5"/><circle cx="625" cy="734" r="5"/><circle cx="653" cy="723" r="5"/><circle cx="733" cy="722" r="5"/><circle cx="780" cy="707" r="5"/><circle cx="816" cy="688" r="5"/><circle cx="845" cy="674" r="5"/><circle cx="867" cy="671" r="5"/><circle cx="894" cy="672" r="5"/><circle cx="919" cy="675" r="5"/><circle cx="946" cy="673" r="5"/><circle cx="957" cy="649" r="5"/><circle cx="958" cy="624" r="5"/><circle cx="994" cy="590" r="5"/><circle cx="1024" cy="610" r="5"/><circle cx="1014" cy="615" r="5"/><circle cx="1060" cy="582" r="5"/><circle cx="1055" cy="583" r="5"/><circle cx="1093" cy="586" r="5"/><circle cx="1114" cy="578" r="5"/><circle cx="1113" cy="584" r="5"/><circle cx="1153" cy="626" r="5"/><circle cx="1176" cy="656" r="5"/><circle cx="1191" cy="692" r="5"/><circle cx="1202" cy="632" r="5"/><circle cx="1280" cy="622" r="5"/><circle cx="1334" cy="652" r="5"/><circle cx="1349" cy="662" r="5"/><circle cx="1399" cy="686" r="5"/><circle cx="1424" cy="704" r="5"/><circle cx="1446" cy="702" r="5"/><circle cx="1485" cy="687" r="5"/><circle cx="1503" cy="684" r="5"/><circle cx="1515" cy="673" r="5"/><circle cx="1522" cy="674" r="5"/><circle cx="1524" cy="675" r="5"/><circle cx="1509" cy="685" r="5"/></g>          <g data-tortuga="Cuqui"><circle cx="456" cy="658" r="5"/><circle cx="457" cy="655" r="5"/><circle cx="431" cy="666" r="5"/><circle cx="431" cy="665" r="5"/><circle cx="425" cy="662" r="5"/><circle cx="422" cy="662" r="5"/><circle cx="426" cy="660" r="5"/><circle cx="423" cy="663" r="5"/><circle cx="425" cy="699" r="5"/><circle cx="439" cy="719" r="5"/><circle cx="430" cy="730" r="5"/><circle cx="412" cy="740" r="5"/><circle cx="406" cy="749" r="5"/><circle cx="418" cy="769" r="5"/><circle cx="429" cy="798" r="5"/><circle cx="449" cy="848" r="5"/><circle cx="449" cy="847" r="5"/><circle cx="501" cy="807" r="5"/><circle cx="483" cy="810" r="5"/><circle cx="508" cy="830" r="5"/><circle cx="766" cy="737" r="5"/><circle cx="800" cy="732" r="5"/><circle cx="855" cy="705" r="5"/><circle cx="917" cy="716" r="5"/><circle cx="891" cy="717" r="5"/><circle cx="928" cy="702" r="5"/><circle cx="893" cy="665" r="5"/><circle cx="938" cy="646" r="5"/><circle cx="949" cy="682" r="5"/><circle cx="942" cy="639" r="5"/><circle cx="966" cy="638" r="5"/><circle cx="984" cy="614" r="5"/><circle cx="1004" cy="610" r="5"/><circle cx="999" cy="618" r="5"/><circle cx="1019" cy="617" r="5"/><circle cx="1030" cy="635" r="5"/><circle cx="1024" cy="661" r="5"/><circle cx="1014" cy="669" r="5"/><circle cx="990" cy="662" r="5"/><circle cx="996" cy="644" r="5"/><circle cx="1038" cy="645" r="5"/><circle cx="1044" cy="669" r="5"/><circle cx="1032" cy="656" r="5"/><circle cx="1060" cy="647" r="5"/><circle cx="1073" cy="663" r="5"/><circle cx="1060" cy="674" r="5"/><circle cx="1048" cy="661" r="5"/><circle cx="1059" cy="635" r="5"/><circle cx="1093" cy="629" r="5"/><circle cx="1107" cy="650" r="5"/><circle cx="1117" cy="676" r="5"/><circle cx="1098" cy="698" r="5"/><circle cx="1077" cy="696" r="5"/><circle cx="1047" cy="679" r="5"/><circle cx="1033" cy="651" r="5"/><circle cx="1040" cy="617" r="5"/><circle cx="1076" cy="583" r="5"/><circle cx="1111" cy="583" r="5"/><circle cx="1144" cy="624" r="5"/><circle cx="1136" cy="677" r="5"/><circle cx="1120" cy="702" r="5"/><circle cx="1107" cy="707" r="5"/><circle cx="1120" cy="721" r="5"/><circle cx="1112" cy="719" r="5"/><circle cx="1122" cy="719" r="5"/><circle cx="1110" cy="712" r="5"/><circle cx="1080" cy="709" r="5"/><circle cx="1058" cy="701" r="5"/><circle cx="1054" cy="710" r="5"/><circle cx="1026" cy="729" r="5"/><circle cx="999" cy="707" r="5"/><circle cx="1009" cy="672" r="5"/><circle cx="1059" cy="618" r="5"/><circle cx="1066" cy="578" r="5"/><circle cx="1071" cy="538" r="5"/><circle cx="1064" cy="533" r="5"/><circle cx="1056" cy="531" r="5"/><circle cx="1055" cy="541" r="5"/><circle cx="1100" cy="546" r="5"/><circle cx="1106" cy="552" r="5"/><circle cx="1196" cy="627" r="5"/><circle cx="1166" cy="633" r="5"/><circle cx="1134" cy="677" r="5"/><circle cx="1155" cy="688" r="5"/><circle cx="1190" cy="703" r="5"/><circle cx="1216" cy="723" r="5"/><circle cx="1231" cy="732" r="5"/><circle cx="1230" cy="730" r="5"/><circle cx="1224" cy="724" r="5"/><circle cx="1240" cy="733" r="5"/><circle cx="1244" cy="735" r="5"/></g>          <g data-tortuga="Kika"><circle cx="447" cy="661" r="5"/><circle cx="432" cy="664" r="5"/><circle cx="368" cy="706" r="5"/><circle cx="355" cy="722" r="5"/><circle cx="351" cy="736" r="5"/><circle cx="344" cy="742" r="5"/><circle cx="335" cy="753" r="5"/><circle cx="312" cy="771" r="5"/><circle cx="289" cy="810" r="5"/><circle cx="246" cy="877" r="5"/><circle cx="214" cy="916" r="5"/><circle cx="207" cy="920" r="5"/><circle cx="202" cy="919" r="5"/><circle cx="201" cy="917" r="5"/><circle cx="196" cy="916" r="5"/><circle cx="191" cy="921" r="5"/><circle cx="190" cy="921" r="5"/><circle cx="182" cy="922" r="5"/><circle cx="180" cy="919" r="5"/><circle cx="183" cy="923" r="5"/><circle cx="183" cy="920" r="5"/><circle cx="182" cy="923" r="5"/><circle cx="181" cy="923" r="5"/><path class="rombo" d="M344 732l9 9-9 9-9-9z"/><path class="rombo" d="M204 912l9 9-9 9-9-9z"/><path class="rombo" d="M202 910l9 9-9 9-9-9z"/><path class="rombo" d="M199 907l9 9-9 9-9-9z"/><path class="rombo" d="M171 914l9 9-9 9-9-9z"/></g>          <g data-tortuga="Luisa"><circle cx="465" cy="676" r="5"/><circle cx="469" cy="691" r="5"/><circle cx="500" cy="704" r="5"/><circle cx="523" cy="732" r="5"/><circle cx="526" cy="737" r="5"/><circle cx="532" cy="740" r="5"/><circle cx="538" cy="738" r="5"/><circle cx="532" cy="737" r="5"/><circle cx="520" cy="751" r="5"/><circle cx="515" cy="753" r="5"/><circle cx="493" cy="745" r="5"/><circle cx="480" cy="734" r="5"/><circle cx="466" cy="737" r="5"/><circle cx="489" cy="740" r="5"/><circle cx="456" cy="754" r="5"/><circle cx="472" cy="777" r="5"/><circle cx="507" cy="779" r="5"/><circle cx="512" cy="772" r="5"/><circle cx="506" cy="762" r="5"/><circle cx="507" cy="760" r="5"/><circle cx="507" cy="758" r="5"/><circle cx="510" cy="748" r="5"/><circle cx="515" cy="727" r="5"/><circle cx="517" cy="727" r="5"/><circle cx="543" cy="708" r="5"/><circle cx="537" cy="720" r="5"/><circle cx="538" cy="739" r="5"/><circle cx="579" cy="725" r="5"/><circle cx="577" cy="725" r="5"/><circle cx="585" cy="728" r="5"/><circle cx="587" cy="733" r="5"/><circle cx="562" cy="735" r="5"/><circle cx="543" cy="734" r="5"/><circle cx="537" cy="721" r="5"/><circle cx="528" cy="716" r="5"/><circle cx="541" cy="718" r="5"/><circle cx="574" cy="716" r="5"/><circle cx="635" cy="711" r="5"/><circle cx="641" cy="709" r="5"/><circle cx="654" cy="704" r="5"/><circle cx="682" cy="696" r="5"/><circle cx="694" cy="704" r="5"/><circle cx="786" cy="700" r="5"/><circle cx="810" cy="697" r="5"/><circle cx="821" cy="698" r="5"/><circle cx="886" cy="691" r="5"/><circle cx="915" cy="698" r="5"/><circle cx="1005" cy="713" r="5"/><circle cx="1026" cy="720" r="5"/><circle cx="1027" cy="722" r="5"/><circle cx="1047" cy="712" r="5"/><circle cx="1051" cy="707" r="5"/><circle cx="1052" cy="691" r="5"/><circle cx="1059" cy="629" r="5"/><circle cx="1056" cy="603" r="5"/><circle cx="1135" cy="624" r="5"/><circle cx="1172" cy="683" r="5"/><circle cx="1135" cy="693" r="5"/><circle cx="1101" cy="586" r="5"/><circle cx="1183" cy="622" r="5"/><circle cx="1128" cy="659" r="5"/><circle cx="1115" cy="676" r="5"/><circle cx="1101" cy="697" r="5"/><circle cx="1093" cy="692" r="5"/><circle cx="1095" cy="697" r="5"/><circle cx="1094" cy="718" r="5"/><circle cx="1102" cy="712" r="5"/><circle cx="1071" cy="686" r="5"/><circle cx="1021" cy="692" r="5"/><circle cx="1021" cy="692" r="5"/><circle cx="1043" cy="697" r="5"/><circle cx="1050" cy="688" r="5"/><circle cx="1030" cy="657" r="5"/><circle cx="1021" cy="651" r="5"/><circle cx="1010" cy="637" r="5"/><circle cx="1011" cy="621" r="5"/><circle cx="1037" cy="575" r="5"/><circle cx="1035" cy="547" r="5"/><circle cx="1061" cy="511" r="5"/><circle cx="1046" cy="560" r="5"/><circle cx="1145" cy="579" r="5"/><circle cx="1162" cy="628" r="5"/><circle cx="1131" cy="651" r="5"/><circle cx="1130" cy="645" r="5"/><circle cx="1027" cy="627" r="5"/><circle cx="1013" cy="618" r="5"/></g>          <g data-tortuga="NuevaVicenta"><circle cx="514" cy="505" r="5"/><circle cx="520" cy="510" r="5"/><circle cx="522" cy="503" r="5"/><circle cx="523" cy="503" r="5"/><circle cx="531" cy="513" r="5"/><circle cx="544" cy="553" r="5"/><circle cx="551" cy="553" r="5"/><circle cx="595" cy="570" r="5"/><circle cx="625" cy="582" r="5"/><circle cx="649" cy="607" r="5"/><circle cx="659" cy="631" r="5"/><circle cx="670" cy="661" r="5"/><circle cx="682" cy="702" r="5"/><circle cx="706" cy="719" r="5"/><circle cx="738" cy="725" r="5"/><circle cx="759" cy="715" r="5"/><circle cx="771" cy="709" r="5"/><circle cx="837" cy="697" r="5"/><circle cx="868" cy="700" r="5"/><circle cx="901" cy="699" r="5"/><circle cx="932" cy="716" r="5"/><circle cx="968" cy="709" r="5"/><circle cx="989" cy="706" r="5"/><circle cx="1005" cy="710" r="5"/><circle cx="1060" cy="710" r="5"/><circle cx="1074" cy="693" r="5"/><circle cx="1131" cy="647" r="5"/><circle cx="1121" cy="635" r="5"/><circle cx="1127" cy="623" r="5"/><circle cx="1140" cy="623" r="5"/><circle cx="1147" cy="613" r="5"/><circle cx="1147" cy="597" r="5"/><circle cx="1148" cy="592" r="5"/><circle cx="1159" cy="565" r="5"/></g>          <g data-tortuga="Nueve"><circle cx="628" cy="264" r="5"/><circle cx="658" cy="268" r="5"/><circle cx="668" cy="272" r="5"/><circle cx="700" cy="289" r="5"/><circle cx="712" cy="301" r="5"/><circle cx="719" cy="306" r="5"/><circle cx="717" cy="283" r="5"/><circle cx="716" cy="265" r="5"/><circle cx="750" cy="239" r="5"/><circle cx="784" cy="244" r="5"/><circle cx="809" cy="267" r="5"/><circle cx="809" cy="306" r="5"/><circle cx="783" cy="325" r="5"/><circle cx="779" cy="284" r="5"/><circle cx="760" cy="308" r="5"/><circle cx="752" cy="312" r="5"/><circle cx="745" cy="277" r="5"/><circle cx="751" cy="268" r="5"/><circle cx="746" cy="312" r="5"/><circle cx="726" cy="291" r="5"/><circle cx="735" cy="262" r="5"/><circle cx="772" cy="319" r="5"/><circle cx="733" cy="292" r="5"/><circle cx="767" cy="244" r="5"/><circle cx="786" cy="253" r="5"/><circle cx="797" cy="274" r="5"/><circle cx="747" cy="298" r="5"/><circle cx="761" cy="319" r="5"/><circle cx="741" cy="324" r="5"/><circle cx="755" cy="238" r="5"/></g>          <g data-tortuga="Princess"><circle cx="510" cy="501" r="5"/><circle cx="523" cy="509" r="5"/><circle cx="539" cy="545" r="5"/><circle cx="551" cy="551" r="5"/><circle cx="547" cy="547" r="5"/><circle cx="521" cy="546" r="5"/><circle cx="497" cy="564" r="5"/><circle cx="492" cy="564" r="5"/><circle cx="477" cy="577" r="5"/><circle cx="473" cy="585" r="5"/><circle cx="467" cy="595" r="5"/><circle cx="461" cy="601" r="5"/><circle cx="455" cy="622" r="5"/><circle cx="451" cy="631" r="5"/><circle cx="453" cy="647" r="5"/><circle cx="457" cy="654" r="5"/><circle cx="456" cy="653" r="5"/><circle cx="83" cy="786" r="5"/><circle cx="68" cy="796" r="5"/><circle cx="63" cy="805" r="5"/><circle cx="51" cy="821" r="5"/><circle cx="49" cy="819" r="5"/><path class="rombo" d="M530 514l9 9-9 9-9-9z"/><path class="rombo" d="M77 778l9 9-9 9-9-9z"/></g>          <g data-tortuga="Seis"><circle cx="628" cy="264" r="5"/><circle cx="643" cy="274" r="5"/><circle cx="674" cy="272" r="5"/><circle cx="698" cy="295" r="5"/><circle cx="703" cy="310" r="5"/><circle cx="712" cy="311" r="5"/><circle cx="711" cy="305" r="5"/><circle cx="715" cy="291" r="5"/><circle cx="717" cy="248" r="5"/><circle cx="732" cy="222" r="5"/><circle cx="779" cy="232" r="5"/><circle cx="817" cy="253" r="5"/><circle cx="814" cy="267" r="5"/><circle cx="821" cy="274" r="5"/><circle cx="817" cy="271" r="5"/><circle cx="815" cy="312" r="5"/><circle cx="841" cy="312" r="5"/><circle cx="827" cy="320" r="5"/><circle cx="847" cy="332" r="5"/><circle cx="863" cy="328" r="5"/><circle cx="870" cy="312" r="5"/><circle cx="858" cy="295" r="5"/><circle cx="822" cy="281" r="5"/><circle cx="812" cy="299" r="5"/><circle cx="795" cy="297" r="5"/><circle cx="757" cy="318" r="5"/><circle cx="725" cy="286" r="5"/><circle cx="733" cy="263" r="5"/><circle cx="752" cy="239" r="5"/><circle cx="780" cy="242" r="5"/><circle cx="791" cy="269" r="5"/><circle cx="778" cy="276" r="5"/><circle cx="763" cy="300" r="5"/><circle cx="734" cy="304" r="5"/><circle cx="713" cy="261" r="5"/><circle cx="745" cy="236" r="5"/><circle cx="770" cy="234" r="5"/><circle cx="776" cy="216" r="5"/><circle cx="759" cy="212" r="5"/><circle cx="759" cy="204" r="5"/><circle cx="777" cy="204" r="5"/><circle cx="786" cy="196" r="5"/><circle cx="772" cy="205" r="5"/><circle cx="771" cy="217" r="5"/><circle cx="785" cy="242" r="5"/><circle cx="781" cy="248" r="5"/><circle cx="778" cy="252" r="5"/><circle cx="776" cy="275" r="5"/><circle cx="767" cy="334" r="5"/><circle cx="727" cy="324" r="5"/><circle cx="722" cy="279" r="5"/><circle cx="764" cy="294" r="5"/><circle cx="758" cy="339" r="5"/><circle cx="720" cy="303" r="5"/><circle cx="726" cy="293" r="5"/><circle cx="769" cy="278" r="5"/><circle cx="797" cy="303" r="5"/><circle cx="783" cy="390" r="5"/><circle cx="746" cy="392" r="5"/><circle cx="745" cy="354" r="5"/><circle cx="780" cy="331" r="5"/><circle cx="799" cy="358" r="5"/><circle cx="814" cy="397" r="5"/><circle cx="848" cy="440" r="5"/><circle cx="891" cy="465" r="5"/><circle cx="912" cy="470" r="5"/><circle cx="921" cy="461" r="5"/><circle cx="935" cy="452" r="5"/><circle cx="941" cy="442" r="5"/><circle cx="947" cy="437" r="5"/><circle cx="940" cy="418" r="5"/><circle cx="943" cy="388" r="5"/><circle cx="993" cy="371" r="5"/><circle cx="1012" cy="346" r="5"/><circle cx="1008" cy="313" r="5"/><circle cx="1011" cy="282" r="5"/><circle cx="1000" cy="257" r="5"/><circle cx="1026" cy="212" r="5"/><circle cx="1042" cy="207" r="5"/><circle cx="1062" cy="183" r="5"/><circle cx="1060" cy="175" r="5"/><circle cx="1032" cy="179" r="5"/><circle cx="1013" cy="168" r="5"/><circle cx="1017" cy="168" r="5"/><circle cx="1040" cy="160" r="5"/><circle cx="1053" cy="154" r="5"/><circle cx="1060" cy="131" r="5"/><circle cx="1034" cy="129" r="5"/><circle cx="1010" cy="128" r="5"/><circle cx="998" cy="123" r="5"/><circle cx="986" cy="124" r="5"/><circle cx="990" cy="120" r="5"/><circle cx="1000" cy="114" r="5"/><circle cx="1007" cy="107" r="5"/><circle cx="1013" cy="115" r="5"/><circle cx="1009" cy="115" r="5"/><circle cx="1007" cy="113" r="5"/><circle cx="997" cy="109" r="5"/><circle cx="993" cy="100" r="5"/><circle cx="954" cy="86" r="5"/><circle cx="952" cy="83" r="5"/><circle cx="947" cy="78" r="5"/><circle cx="871" cy="126" r="5"/><circle cx="863" cy="145" r="5"/><circle cx="856" cy="165" r="5"/><circle cx="865" cy="183" r="5"/><circle cx="872" cy="199" r="5"/><circle cx="879" cy="214" r="5"/><circle cx="882" cy="232" r="5"/><circle cx="879" cy="241" r="5"/><circle cx="892" cy="241" r="5"/><circle cx="886" cy="229" r="5"/><circle cx="898" cy="232" r="5"/></g>          <g data-tortuga="Theworld"><circle cx="491" cy="468" r="5"/><circle cx="489" cy="453" r="5"/><circle cx="499" cy="432" r="5"/><circle cx="507" cy="410" r="5"/><circle cx="538" cy="368" r="5"/><circle cx="564" cy="335" r="5"/><circle cx="591" cy="311" r="5"/><circle cx="586" cy="303" r="5"/><circle cx="605" cy="272" r="5"/><circle cx="642" cy="268" r="5"/><circle cx="668" cy="281" r="5"/><circle cx="698" cy="318" r="5"/><circle cx="720" cy="329" r="5"/><circle cx="767" cy="352" r="5"/><circle cx="768" cy="354" r="5"/><circle cx="808" cy="356" r="5"/><circle cx="845" cy="359" r="5"/><circle cx="846" cy="361" r="5"/><circle cx="899" cy="359" r="5"/><circle cx="908" cy="358" r="5"/><circle cx="927" cy="353" r="5"/><circle cx="934" cy="340" r="5"/><circle cx="954" cy="331" r="5"/><circle cx="967" cy="328" r="5"/><circle cx="967" cy="328" r="5"/><circle cx="991" cy="325" r="5"/><circle cx="993" cy="336" r="5"/><circle cx="994" cy="353" r="5"/><circle cx="994" cy="390" r="5"/><circle cx="991" cy="399" r="5"/><circle cx="992" cy="398" r="5"/><circle cx="989" cy="399" r="5"/><circle cx="989" cy="387" r="5"/><circle cx="1000" cy="379" r="5"/><circle cx="1014" cy="371" r="5"/><circle cx="1014" cy="339" r="5"/><circle cx="1013" cy="334" r="5"/><circle cx="1001" cy="320" r="5"/><circle cx="1041" cy="325" r="5"/><circle cx="1035" cy="323" r="5"/><circle cx="1045" cy="318" r="5"/><circle cx="1059" cy="330" r="5"/><circle cx="1088" cy="358" r="5"/><circle cx="1090" cy="357" r="5"/><circle cx="1089" cy="358" r="5"/><circle cx="1100" cy="375" r="5"/><circle cx="1077" cy="398" r="5"/><circle cx="1057" cy="407" r="5"/><circle cx="1041" cy="407" r="5"/><circle cx="1028" cy="412" r="5"/><circle cx="1015" cy="416" r="5"/><circle cx="1003" cy="408" r="5"/><circle cx="997" cy="400" r="5"/><circle cx="981" cy="395" r="5"/><circle cx="978" cy="383" r="5"/><circle cx="978" cy="362" r="5"/><circle cx="978" cy="341" r="5"/><circle cx="973" cy="320" r="5"/><circle cx="973" cy="317" r="5"/><circle cx="973" cy="319" r="5"/><circle cx="992" cy="304" r="5"/><circle cx="1010" cy="300" r="5"/><circle cx="1024" cy="298" r="5"/><circle cx="1034" cy="294" r="5"/><circle cx="1059" cy="293" r="5"/><circle cx="1065" cy="323" r="5"/><circle cx="1075" cy="306" r="5"/><circle cx="1106" cy="310" r="5"/><circle cx="1111" cy="308" r="5"/><circle cx="1098" cy="310" r="5"/><circle cx="1124" cy="303" r="5"/><circle cx="1126" cy="298" r="5"/><circle cx="1135" cy="289" r="5"/><circle cx="1132" cy="287" r="5"/><circle cx="1127" cy="271" r="5"/></g>          <g data-tortuga="Vistamar"><circle cx="510" cy="500" r="5"/><circle cx="513" cy="494" r="5"/><circle cx="513" cy="504" r="5"/><circle cx="522" cy="506" r="5"/><circle cx="534" cy="514" r="5"/><circle cx="527" cy="513" r="5"/><circle cx="537" cy="527" r="5"/><circle cx="536" cy="547" r="5"/><circle cx="595" cy="569" r="5"/><circle cx="607" cy="558" r="5"/><circle cx="598" cy="522" r="5"/><circle cx="587" cy="521" r="5"/><circle cx="572" cy="541" r="5"/><circle cx="567" cy="549" r="5"/><circle cx="583" cy="568" r="5"/><circle cx="607" cy="601" r="5"/><circle cx="600" cy="620" r="5"/><circle cx="564" cy="671" r="5"/><circle cx="595" cy="581" r="5"/><circle cx="595" cy="619" r="5"/><circle cx="604" cy="661" r="5"/><circle cx="563" cy="699" r="5"/><circle cx="543" cy="702" r="5"/><circle cx="431" cy="721" r="5"/><circle cx="428" cy="737" r="5"/><circle cx="426" cy="750" r="5"/><circle cx="432" cy="765" r="5"/><circle cx="423" cy="813" r="5"/><circle cx="425" cy="837" r="5"/><circle cx="475" cy="826" r="5"/><circle cx="530" cy="786" r="5"/><circle cx="685" cy="727" r="5"/><circle cx="760" cy="723" r="5"/><circle cx="788" cy="690" r="5"/><circle cx="808" cy="696" r="5"/><circle cx="852" cy="691" r="5"/><circle cx="874" cy="689" r="5"/><circle cx="855" cy="637" r="5"/><circle cx="853" cy="641" r="5"/><circle cx="849" cy="639" r="5"/><circle cx="838" cy="634" r="5"/><circle cx="825" cy="636" r="5"/><circle cx="819" cy="645" r="5"/><circle cx="818" cy="658" r="5"/><circle cx="837" cy="673" r="5"/><circle cx="863" cy="688" r="5"/><circle cx="908" cy="699" r="5"/><circle cx="916" cy="733" r="5"/></g>          <g data-tortuga="Wonder"><circle cx="768" cy="217" r="5"/><circle cx="768" cy="216" r="5"/><circle cx="772" cy="208" r="5"/><circle cx="763" cy="204" r="5"/><circle cx="772" cy="221" r="5"/><circle cx="790" cy="218" r="5"/><circle cx="813" cy="202" r="5"/><circle cx="824" cy="205" r="5"/><circle cx="819" cy="205" r="5"/><circle cx="818" cy="226" r="5"/><circle cx="822" cy="242" r="5"/><circle cx="829" cy="245" r="5"/><circle cx="826" cy="247" r="5"/><circle cx="833" cy="247" r="5"/><circle cx="842" cy="247" r="5"/><circle cx="856" cy="239" r="5"/><circle cx="873" cy="243" r="5"/><circle cx="886" cy="235" r="5"/><circle cx="915" cy="241" r="5"/><circle cx="918" cy="246" r="5"/><circle cx="923" cy="256" r="5"/><circle cx="937" cy="266" r="5"/><circle cx="956" cy="274" r="5"/></g></svg>
+      </div>
+      <figcaption>
+        <ul class="simbolos">
+          <li><span class="s-punto" aria-hidden="true"></span>Daily position: one turtle on one day.</li>
+          <li><span class="s-rombo" aria-hidden="true"></span>Position not included in the model (7).</li>
+        </ul>
+        <p>The dots are daily positions, not routes.</p>
+      </figcaption>
+    </figure>
+    <div>
+      <h3>The 11 turtles</h3>
+      <p id="ayuda-once" class="nota" hidden>Choose one to see only its positions.</p>
+      <ul class="lista-once" id="lista-once">
+        <li><button type="button" data-tortuga="" aria-pressed="true" disabled><b>All</b></button></li>
+        <li><button type="button" data-tortuga="Ali" aria-pressed="false" disabled><b>Ali</b> <span>72 days</span></button></li>
+        <li><button type="button" data-tortuga="Cuqui" aria-pressed="false" disabled><b>Cuqui</b> <span>91 days</span></button></li>
+        <li><button type="button" data-tortuga="Kika" aria-pressed="false" disabled><b>Kika</b> <span>28 days</span></button></li>
+        <li><button type="button" data-tortuga="Luisa" aria-pressed="false" disabled><b>Luisa</b> <span>86 days</span></button></li>
+        <li><button type="button" data-tortuga="NuevaVicenta" aria-pressed="false" disabled><b>NuevaVicenta</b> <span>34 days</span></button></li>
+        <li><button type="button" data-tortuga="Nueve" aria-pressed="false" disabled><b>Nueve</b> <span>30 days</span></button></li>
+        <li><button type="button" data-tortuga="Princess" aria-pressed="false" disabled><b>Princess</b> <span>24 days</span></button></li>
+        <li><button type="button" data-tortuga="Seis" aria-pressed="false" disabled><b>Seis</b> <span>113 days</span></button></li>
+        <li><button type="button" data-tortuga="Theworld" aria-pressed="false" disabled><b>Theworld</b> <span>75 days</span></button></li>
+        <li><button type="button" data-tortuga="Vistamar" aria-pressed="false" disabled><b>Vistamar</b> <span>48 days</span></button></li>
+        <li><button type="button" data-tortuga="Wonder" aria-pressed="false" disabled><b>Wonder</b> <span>23 days</span></button></li>
+      </ul>
+      <div id="detalles" aria-live="polite">
+        <dl data-detalle="Ali" hidden><div><dt>Life stage</dt><dd>early juvenile</dd></div><div><dt>Straight carapace length</dt><dd>31.6 cm</dd></div><div><dt>Weight</dt><dd>5.3 kg</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+        <dl data-detalle="Cuqui" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>40 cm</dd></div><div><dt>Weight</dt><dd>8.55 kg</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+        <dl data-detalle="Kika" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>45 cm</dd></div><div><dt>Weight</dt><dd>no data</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+        <dl data-detalle="Luisa" hidden><div><dt>Life stage</dt><dd>early juvenile</dd></div><div><dt>Straight carapace length</dt><dd>29 cm</dd></div><div><dt>Weight</dt><dd>4.038 kg</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+        <dl data-detalle="NuevaVicenta" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>44 cm</dd></div><div><dt>Weight</dt><dd>no data</dd></div><div><dt>Origin</dt><dd>driftnet bycatch</dd></div></dl>
+        <dl data-detalle="Nueve" hidden><div><dt>Life stage</dt><dd>early juvenile</dd></div><div><dt>Straight carapace length</dt><dd>29.1 cm</dd></div><div><dt>Weight</dt><dd>4.314 kg</dd></div><div><dt>Origin</dt><dd>collected at the nest</dd></div></dl>
+        <dl data-detalle="Princess" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>45 cm</dd></div><div><dt>Weight</dt><dd>11.5 kg</dd></div><div><dt>Origin</dt><dd>trawler bycatch</dd></div></dl>
+        <dl data-detalle="Seis" hidden><div><dt>Life stage</dt><dd>early juvenile</dd></div><div><dt>Straight carapace length</dt><dd>25.6 cm</dd></div><div><dt>Weight</dt><dd>3.309 kg</dd></div><div><dt>Origin</dt><dd>collected at the nest</dd></div></dl>
+        <dl data-detalle="Theworld" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>48 cm</dd></div><div><dt>Weight</dt><dd>22 kg</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+        <dl data-detalle="Vistamar" hidden><div><dt>Life stage</dt><dd>late juvenile</dd></div><div><dt>Straight carapace length</dt><dd>40.8 cm</dd></div><div><dt>Weight</dt><dd>11.7 kg</dd></div><div><dt>Origin</dt><dd>driftnet bycatch</dd></div></dl>
+        <dl data-detalle="Wonder" hidden><div><dt>Life stage</dt><dd>early juvenile</dd></div><div><dt>Straight carapace length</dt><dd>37 cm</dd></div><div><dt>Weight</dt><dd>8.8 kg</dd></div><div><dt>Origin</dt><dd>recovered at a rescue centre</dd></div></dl>
+      </div>
+      <p class="acciones"><a class="boton" id="al-visor" href="visor.html">See it day by day in the viewer</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="media-agua" id="resultado" aria-labelledby="h-resultado">
+  <div class="cifra-pantalla">
+    <h2 id="h-resultado">A positive trend that cannot be confirmed</h2>
+    <div class="medida al-llegar">
+      <p class="cifra">0.47</p>
+      <svg class="intervalo" role="img" aria-label="Chart showing the estimated effect of chlorophyll in the main model: 0.47, with a 95% confidence interval from −0.04 to 1.00. The interval crosses zero, which means no effect.">
+        <defs><linearGradient id="menos"><stop offset="0" stop-color="#02161d" stop-opacity="0"/><stop offset=".55" stop-color="#02161d" stop-opacity=".25"/><stop offset="1" stop-color="#02161d" stop-opacity=".72"/></linearGradient><radialGradient id="menos-cifra" cx="1" cy=".5" r=".95" gradientTransform="translate(0 .23) scale(1 .54)"><stop offset="0" stop-color="#02161d" stop-opacity=".72"/><stop offset=".5" stop-color="#02161d" stop-opacity=".3"/><stop offset="1" stop-color="#02161d" stop-opacity="0"/></radialGradient></defs>
+        <rect fill="url(#menos-cifra)" x="0" y="0" width="20%" height="150"/>
+        <line class="cero" x1="20%" x2="20%" y1="0" y2="150"/>
+        <g class="traza">
+          <line class="ic" x1="17.333%" x2="86.667%" y1="75" y2="75"/>
+          <line class="tope" x1="17.333%" x2="17.333%" y1="57" y2="93"/>
+          <line class="tope" x1="86.667%" x2="86.667%" y1="57" y2="93"/>
+        </g>
+        <circle class="est" cx="51.333%" cy="75" r="13"/>
+        <text class="sin" x="20%" y="182" text-anchor="middle">No effect</text>
+        <text class="sentido" x="20%" dx="-14" y="20" text-anchor="end">less use</text>
+        <text class="sentido" x="20%" dx="14" y="20">more use</text>
+        <text class="extremo" x="17.333%" dx="-14" y="122" text-anchor="end">−0.04</text>
+        <text class="extremo" x="86.667%" y="122" text-anchor="middle">1.00</text>
+      </svg>
+    </div>
+    <p class="frase">The 95% confidence interval runs from −0.04 to 1.00 and includes zero, that is, “no effect”.</p>
+  </div>
+
+  <div class="claro">
+    <h3>What it means that it includes “no effect”</h3>
+    <p>The interval brings together the values that fit the data reasonably well. Two possibilities fit here: that chlorophyll has no influence, and that it has quite a lot. So the answer is neither “yes” nor “no”, but “we do not know yet”.</p>
+  </div>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: How to read this number</span></summary>
+    <div>
+      <p>For 11 juvenile loggerhead turtles, the estimate suggests that they used areas with more chlorophyll more than others within their reach on the same day. The estimate is imprecise. These data can neither confirm that preference nor rule it out.</p>
+      <p>The value 0.47 is the model coefficient, the number that summarises how much the use of an area changes when it has more chlorophyll. Zero would mean “no effect”, and a positive value indicates more use where there is more chlorophyll. Put another way, when chlorophyll is multiplied by 2.17, the relative intensity of use is multiplied by 1.60, comparing sites of equal depth that were available on the same day. This is not the probability of finding a turtle.</p>
+      <p>The 95% confidence interval shows the margin of uncertainty around the estimate. Here it runs from −0.04 to 1.00 and includes zero, that is, “no effect”. A preference therefore cannot be confirmed. Nor can it be ruled out, because the interval is also compatible with large positive effects.</p>
+      <p class="nota">Estimated effect of chlorophyll. 95% confidence interval: [−0.04, 1.00].</p>
+    </div>
+  </details>
+
+  <div class="con-banco">
+    <div>
+      <h3>What if I change one decision?</h3>
+      <p>I repeated the calculation, changing one decision each time. In all 11 versions, including the main one, the mean trend is positive. But in 8 of them the interval includes “no effect”.</p>
+      <details class="mas">
+    <summary>More detail<span class="oculto">: What if I change one decision?</span></summary>
+    <div>
+      <p>I repeated the calculation with different analytical decisions, and the mean association is positive in every variant of the main model. The size of the effect changes, and whether the interval includes zero depends on the decision.</p>
+      <table class="variantes al-llegar" role="table">
+        <caption>Model coefficient (to the right of zero, more use with more chlorophyll)</caption>
+        <thead role="rowgroup" class="oculto"><tr role="row"><th role="columnheader" scope="col">Variant</th><th role="columnheader" scope="col">Chart</th><th role="columnheader" scope="col">Value</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row" class="principal"><th role="rowheader" scope="row">Main model</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="17.333%" x2="86.667%" y1="50%" y2="50%"/></g><circle class="est" cx="51.333%" cy="50%" r="7"/></svg></td><td role="cell" class="c-cifras"><b>0.47</b> [−0.04, 1.00]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Stricter cut-off for the end of tracking</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="22%" x2="76%" y1="50%" y2="50%"/></g><circle class="est" cx="48.667%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.43</b> [0.03, 0.84]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Including the days when the tag appears stationary</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="17.333%" x2="86%" y1="50%" y2="50%"/></g><circle class="est" cx="51.333%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.47</b> [−0.04, 0.99]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Smaller available area</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="14.667%" x2="77.333%" y1="50%" y2="50%"/></g><circle class="est" cx="46%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.39</b> [−0.08, 0.86]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Larger available area</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="28%" x2="78%" y1="50%" y2="50%"/></g><circle class="est" cx="52%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.48</b> [0.12, 0.87]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">5 available points per day</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="19.333%" x2="93.333%" y1="50%" y2="50%"/></g><circle class="est" cx="56%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.54</b> [−0.01, 1.10]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">20 available points per day</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="14.667%" x2="72%" y1="50%" y2="50%"/></g><circle class="est" cx="42%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.33</b> [−0.08, 0.78]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Gap-filled daily chlorophyll</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="21.333%" x2="54%" y1="50%" y2="50%"/></g><circle class="est" cx="36%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.24</b> [0.02, 0.51]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Distance to coast instead of depth</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="16%" x2="88%" y1="50%" y2="50%"/></g><circle class="est" cx="50.667%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.46</b> [−0.06, 1.02]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Only the most accurate Argos positions</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="20%" x2="91.333%" y1="50%" y2="50%"/></g><circle class="est" cx="54.667%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.52</b> [−0.00, 1.07]</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Maximum of 30 days per turtle</th><td role="cell" class="c-grafico"><svg aria-hidden="true" focusable="false"><rect fill="url(#menos)" x="0" y="0" width="20%" height="100%"/><line class="cero" x1="20%" x2="20%" y1="0" y2="100%"/><g class="traza"><line class="ic" x1="6%" x2="89.333%" y1="50%" y2="50%"/></g><circle class="est" cx="48%" cy="50%" r="5"/></svg></td><td role="cell" class="c-cifras"><b>0.42</b> [−0.21, 1.04]</td></tr>
+        </tbody>
+      </table>
+      <p class="eje" aria-hidden="true"><span></span><span class="sin-eje">No effect</span></p>
+      <p class="nota">The dot is the estimate. The line is the 95% confidence interval. Each variant changes a single decision in the main model. The interval includes zero in 8 of the 11 rows.</p>
+    </div>
+  </details>
+    </div>
+    <div class="vista" data-escena="banco" aria-hidden="true"><img src="../img/banco.webp" width="560" height="1100" loading="lazy" alt=""></div>
+  </div>
+
+  <div class="con-banco al-reves">
+    <div class="vista" data-escena="grupo" aria-hidden="true"><img src="../img/grupo.webp" width="800" height="520" loading="lazy" alt=""></div>
+    <div>
+      <h3>And with other chlorophyll data?</h3>
+      <p>There are several ways of calculating chlorophyll from satellite data. I tried others and the result is still uncertain: sometimes the interval includes “no effect” and sometimes it does not.</p>
+      <details class="mas">
+    <summary>More detail<span class="oculto">: And with other chlorophyll data?</span></summary>
+    <div>
+      <p>Copernicus offers several products, that is, different ways of deriving chlorophyll from satellite data. I tested several of them, with two ways of deciding when the tracking of each turtle ends. The interval includes zero in 6 of 10 fits (each fit is one run of the model).</p>
+    </div>
+  </details>
+    </div>
+  </div>
+</section>
+
+<section class="lecho" id="conclusion" aria-labelledby="h-fondo">
+  <div class="vista" data-escena="fondo">
+    <picture><source media="(max-width: 760px)" srcset="../img/lecho-1200.webp"><img class="suelo" src="../img/lecho-2400.webp" width="2400" height="1200" loading="lazy" alt="Seabed with sand, rocks, algae and a Posidonia seagrass meadow."></picture>
+    <img class="boba" src="../img/boba-fondo.webp" width="1000" height="640" loading="lazy" alt="">
+  </div>
+  <div class="cierre">
+    <h2 id="h-fondo">Perhaps, but we cannot be sure yet</h2>
+    <p>The estimate is imprecise. These data can neither confirm that preference nor rule it out.</p>
+    <p>The result describes which sites they used. It does not say why they went there.</p>
+    <p class="acciones"><a class="boton" href="#metodo">Read the methods and limitations</a></p>
+  </div>
+</section>
+
+<div class="sedimento" id="profundo">
+<picture><source media="(max-width: 900px)" srcset="../img/fosa-1000.webp"><img class="fosa" src="../img/fosa-1800.webp" width="1800" height="1800" loading="lazy" alt="Edge of the seabed opening onto a dark trench between two rock walls."></picture>
+<section class="invita al-llegar" id="datos" aria-labelledby="h-invita">
+  <picture><source media="(max-width: 900px)" srcset="../img/visor-900.webp"><img src="../img/visor-1600.webp" width="1600" height="948" loading="lazy" alt=""></picture>
+  <div>
+    <h2 id="h-invita">Explore the 624 positions</h2>
+    <p>Each colour is a turtle. Choose a day and compare the place where it was with 10 points it could have gone to.</p>
+    <p class="acciones"><a class="boton" href="visor.html">Open the viewer</a></p>
+  </div>
+</section>
+<div class="vista hondo" data-escena="hondo" aria-hidden="true"></div>
+<div class="fijos" aria-hidden="true"><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""><img src="../img/hachas.webp" width="780" height="500" loading="lazy" alt=""><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="metodo" aria-labelledby="h-metodo">
+  <h2 id="h-metodo">Methods</h2>
+  <div class="con-esquema">
+    <p>For each day I compare the place where the turtle was with 10 other nearby places it could have gone to. If it tends to be where there is more chlorophyll than at the others, the estimate comes out positive.</p>
+      <figure>
+        <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Diagram: one used point, 10 available points and a circle of about 55 km"><circle class="radio" cx="110" cy="110" r="96"/><line class="guia" x1="110" y1="110" x2="206" y2="110"/><circle class="disponible" cx="62" cy="52" r="5"/><circle class="disponible" cx="112" cy="38" r="5"/><circle class="disponible" cx="160" cy="70" r="5"/><circle class="disponible" cx="174" cy="86" r="5"/><circle class="disponible" cx="150" cy="168" r="5"/><circle class="disponible" cx="96" cy="182" r="5"/><circle class="disponible" cx="48" cy="150" r="5"/><circle class="disponible" cx="36" cy="100" r="5"/><circle class="disponible" cx="78" cy="118" r="5"/><circle class="disponible" cx="132" cy="92" r="5"/><circle class="usado" cx="110" cy="110" r="7"/><text x="158" y="134" text-anchor="middle">about 55 km</text></svg>
+        <figcaption><span class="s-punto" aria-hidden="true"></span>used <span class="s-hueco" aria-hidden="true"></span>available</figcaption>
+      </figure>
+  </div>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: Methods</span></summary>
+    <div>
+  <ol class="pasos">
+    <li><strong>Positions.</strong> I take one position per turtle per day. I remove 23 days on which one turtle’s tag (the transmitter) appears stationary. The model uses 617 days from 11 turtles.</li>
+    <li><strong>What was available.</strong> For each day I draw 10 random points at sea, within the study area and about 55 km or less from the turtle. They represent the places it could have gone to. There are 6,159 points in total.</li>
+    <li><strong>Chlorophyll.</strong> At each point I calculate the 9-day mean (4 days before and 4 after) within a radius of 5 km. I use the daily Copernicus Marine product with pixels (image cells) of about 1 km and no gaps filled with estimates. The 9-day window and the 5 km radius are my own choices; I did not compare others.</li>
+    <li><strong>Depth.</strong> I add it from the EMODnet bathymetry, so that sites are compared at equal depth.</li>
+    <li><strong>Model.</strong> A habitat selection model compares, for each day, the site used with those available. The interval is obtained by bootstrapping: repeating the calculation 1,000 times, resampling whole turtles.</li>
+    <li><strong>Checks.</strong> Across the model variants, the coefficient ranges from 0.24 to 0.54. When one turtle is left out at a time, it ranges from 0.35 to 0.63.</li>
+  </ol>
+    </div>
+  </details>
+</section>
+<div class="vista franja" data-escena="linternas" aria-hidden="true"><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="limites" aria-labelledby="h-limites">
+  <h2 id="h-limites">Limitations</h2>
+  <ul class="limites">
+    <li>There are only 11 turtles and they were not chosen at random. They do not represent all of them.</li>
+    <li>Chlorophyll tends to be higher near the coast. The two cannot be fully separated.</li>
+    <li>In another check, with fewer days and 5 of the 11 turtles, the effect is practically zero.</li>
+    <li>Some decisions in the analysis were settled after seeing preliminary results.</li>
+    <li>The result says which sites they used, not why.</li>
+  </ul>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: Limitations</span></summary>
+    <div>
+  <ul class="limites">
+    <li>There are 11 turtles. The interval may even be too narrow.</li>
+    <li>They are not a random sample and do not represent all juvenile loggerhead turtles in the Mediterranean. Two of them were collected at the nest and raised in captivity.</li>
+    <li>In a secondary analysis (two-step, only days with data in the exact pixel, 5 of the 11 turtles) the effect is practically zero (−0.01). “Two-step” means estimating each turtle separately first and then combining the results.</li>
+    <li>In the per-turtle estimates of the main model, 4 of the 11 are negative. They do not all behave in the same way, and each individual estimate is very imprecise.</li>
+    <li>Chlorophyll and proximity to the coast go together. They cannot be fully separated.</li>
+    <li>The result describes which sites they used. It does not say why they went there.</li>
+    <li>I do not include sea temperature.</li>
+    <li>Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. The calculation assumes errors that are equal in all directions, with sizes measured in another species, the hawksbill turtle. The real error may be more irregular, so the effect could be somewhat larger. Even so, that difference is small compared with the uncertainty of the interval.</li>
+    <li>What was available is defined as a circle of fixed size. Another definition could give a different effect size.</li>
+    <li>The 7 days on land cells, all very close to the coast, are excluded.</li>
+    <li>Fourteen doubtful days remain at the end of two tracks, 2% of the total.</li>
+    <li>On 24 November 2026, Copernicus withdrew the chlorophyll versions I used. They can no longer be downloaded, and the current version gives different values.</li>
+    <li>The analysis was not preregistered: some decisions were settled after seeing preliminary results. This is why I show the variants.</li>
+  </ul>
+    </div>
+  </details>
+  <h3 id="temperatura">Why is temperature not included yet?</h3>
+  <p>Sea temperature may also influence where the turtles are, and it can change along with chlorophyll. As it is not in the model, part of what looks like an effect of chlorophyll could be due to temperature.</p>
+  <p>I do not include it yet because, with 11 turtles, every variable added to the model makes the effects harder to separate. First I want to set down in writing how it will be included.</p>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: Why is temperature not included yet?</span></summary>
+    <div>
+      <p>The gap-free Copernicus Marine temperature product I have looked at has cells of about 5 km, compared with about 1 km for chlorophyll. Between nearby places on the same day the temperature may vary little, and the model would then hardly be able to measure its effect. This has to be checked before including it.</p>
+    </div>
+  </details>
+</section>
+<section id="siguientes" aria-labelledby="h-siguientes">
+  <h2 id="h-siguientes">Next steps</h2>
+  <p>I will look for more tracks of juvenile turtles with a compatible licence. I will set down the rules of the new analysis in writing before seeing its results. I will also try including sea temperature.</p>
+  <details class="mas">
+    <summary>More detail<span class="oculto">: Next steps</span></summary>
+    <div>
+      <p>The rules will say in advance which turtles are included, which chlorophyll product is used for all of them and how temperature is added. The new analysis will be separate: the figures on this page do not change.</p>
+    </div>
+  </details>
+</section>
+<section id="glosario" aria-labelledby="h-glosario">
+  <h2 id="h-glosario">Glossary</h2>
+  <dl class="glosario">
+    <div><dt>Argos system</dt><dd>System that uses satellites to locate the transmitter carried by the turtle.</dd></div>
+    <div><dt>Available point</dt><dd>Random place the turtle could have gone to that day.</dd></div>
+    <div><dt>Bathymetry</dt><dd>Map of the depth of the sea.</dd></div>
+    <div><dt>Bootstrap</dt><dd>Repeating the calculation many times with turtles drawn at random, to see how much the result changes.</dd></div>
+    <div><dt>Chlorophyll-a</dt><dd>Green pigment used to estimate how much phytoplankton there is.</dd></div>
+    <div><dt>Coefficient</dt><dd>Number that summarises the effect. Zero is “no effect”; positive means more use where there is more chlorophyll.</dd></div>
+    <div><dt>Confidence interval</dt><dd>Margin of uncertainty around an estimate. The wider it is, the less precise the estimate.</dd></div>
+    <div><dt>Habitat selection</dt><dd>Using some places more than others among those within reach.</dd></div>
+    <div><dt>Juvenile</dt><dd>Young turtle that is not yet an adult.</dd></div>
+    <div><dt>Phytoplankton</dt><dd>Microscopic algae that drift in the sea.</dd></div>
+  </dl>
+</section>
+<div class="vista franja" data-escena="hachas" aria-hidden="true"><img src="../img/hachas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="fuentes" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes">Sources and credits</h2>
+  <p>All the data are public. The positions are published by VLIZ, chlorophyll comes from Copernicus Marine and seabed relief from EMODnet. The full citations and licences are given here.</p>
+  <div class="fuentes">
+    <h3>Positions</h3>
+    <p>Turtle positions: derived from the dataset “Satellite-tracking of loggerhead sea turtles tracked from western Mediterranean”, archive dated 14-06-2023, Flanders Marine Institute (VLIZ), <a href="https://doi.org/10.15468/fn5tgw">https://doi.org/10.15468/fn5tgw</a>, and Abalo-Morla et al. (2022), <a href="https://doi.org/10.1016/j.dib.2022.108432">https://doi.org/10.1016/j.dib.2022.108432</a>. Source under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>); its record also notes ODbL. Modified: positions filtered, one per animal per day, juveniles only. The map and the viewer contain information from <a href="../datos/posiciones.json">posiciones.json</a> and <a href="../datos/visor.json">visor.json</a>, which are made available under ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>).</p>
+    <p>Dataset authors: Belda, Tomás, Crespo-Picazo, Marco and Revuelta. The authors, VLIZ, Copernicus Marine and EMODnet do not endorse this work.</p>
+    <p lang="en">Abalo-Morla, S., Belda, E. J., Tomás, J., Crespo-Picazo, J. L., Marco, A., &amp; Revuelta, O. (2022). Satellite-tracking dataset of loggerhead sea turtles tracked from western Mediterranean. Data in Brief, 43, 108432. <a href="https://doi.org/10.1016/j.dib.2022.108432">https://doi.org/10.1016/j.dib.2022.108432</a></p>
+    <h3>Chlorophyll</h3>
+    <p lang="en">Generated using E.U. Copernicus Marine Service Information; <a href="https://doi.org/10.48670/moi-00299">https://doi.org/10.48670/moi-00299</a>; <a href="https://doi.org/10.48670/moi-00300">https://doi.org/10.48670/moi-00300</a></p>
+    <h3>Seabed relief</h3>
+    <p>Seabed relief derived from EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, <a href="https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1">https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1</a>, CC BY 4.0. Modified: cropped, resampled and hillshaded. Not to be used for navigation.</p>
+    <p>CC BY 4.0 licence: <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+    <p>The turtle, the fish and the illustrated backgrounds are not data. The EMODnet relief is.</p>
+    <h3>Code</h3>
+    <p>The analysis was carried out with Python and R scripts.</p>
+    <p>Code at <a href="https://github.com/daniel-munoz-dlc/tortuga-boba-habitat">https://github.com/daniel-munoz-dlc/tortuga-boba-habitat</a></p>
+    <h3>Licence</h3>
+    <p>The text, images and turtle on this website are under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Author: Daniel Muñoz de la Cámara. The maps and data also keep the licence and attribution of their sources, given above. The images showing positions contain information from posiciones.json, available under ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>). The website’s own code is under the MIT licence.</p>
+  </div>
+</section>
+</div>
+</main>
+<button type="button" class="pausa" id="pausa" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="a" d="M5 3l12 7-12 7z"/></svg></button>
+<footer class="creditos">
+  <section id="privacidad" aria-labelledby="h-privacidad">
+    <h2 id="h-privacidad">Privacy</h2>
+    <p>This website uses no cookies or analytics, and has no forms or accounts. If you choose a language with the buttons, your browser remembers it. When you open the viewer, it also stores your place in the article until you close the tab. That information never leaves your device, and you can delete it from your browser.</p>
+    <p>This website is hosted on GitHub Pages. GitHub logs each visitor’s IP address for security and is the controller of that log. GitHub does not state a specific retention period. It may process the data outside the European Union, including in the United States, with the safeguards explained in its privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></p>
+    <p>Controller of this website: Daniel Muñoz de la Cámara. Contact: LinkedIn, <a href="https://www.linkedin.com/in/daniel-munoz-dlc/">https://www.linkedin.com/in/daniel-munoz-dlc/</a>. If you write to me, I use your name, profile and message only to reply. The legal basis is my legitimate interest in answering people who write to me. The message goes through LinkedIn, which processes that data under its own privacy policy. I keep it for as long as the conversation lasts. You can ask me to access, correct or delete it, to restrict its use, or object to it. For the GitHub log, contact GitHub. You can also complain to the Spanish Data Protection Agency (AEPD): <a href="https://www.aepd.es/">https://www.aepd.es/</a></p>
+  </section>
+  <p>Daniel Muñoz de la Cámara. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a></p>
+  <p lang="en">Generated using E.U. Copernicus Marine Service Information; <a href="https://doi.org/10.48670/moi-00299">https://doi.org/10.48670/moi-00299</a>; <a href="https://doi.org/10.48670/moi-00300">https://doi.org/10.48670/moi-00300</a></p>
+</footer>
+</body>
+</html>

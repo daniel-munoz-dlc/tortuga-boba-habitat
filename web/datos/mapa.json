@@ -1,0 +1,1 @@
+{"limites":{"oeste":-6.0,"este":12.6,"sur":35.0,"norte":43.5},"ancho":1400,"alto":826,"fecha_inicio":"2016-08-31","fecha_fin":"2019-01-15","juveniles":11,"posiciones":624,"posiciones_en_modelo":617,"clorofila":{"min":0.03,"max":3.0,"escala":"log10","unidad":"mg m-3","dias":868},"profundidad":{"max":4000.0,"escala":"raiz","unidad":"m"}}

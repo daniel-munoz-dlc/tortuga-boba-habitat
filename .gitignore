@@ -1,0 +1,67 @@
+# Privado y local (no se publica)
+_privado/
+CLAUDE.md
+.claude/
+graphify-out/
+.graphifyignore
+Presentacion/
+
+# Notas internas
+docs/ideas-futuras.md
+docs/web/DISENO.md
+
+# Figura de Creta: datos CC BY-NC 4.0, no se publica aunque el script la regenere
+figures/cobertura/concordancia_creta.png
+
+# Credenciales (en cualquier carpeta)
+.env
+.env.*
+!.env.example
+**/.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+credenciales*.json
+token*.json
+.copernicusmarine*
+.netrc
+_netrc
+.cdsapirc
+.Renviron
+secrets/
+
+# Datos: viven en DATOS_DIR, fuera del repositorio. Nunca se versionan datos en ninguna carpeta.
+data/*
+!data/README.md
+raw/
+processed/
+*.nc
+*.tif
+*.tiff
+*.img
+*.parquet
+*.zip
+*.csv
+*.xlsx
+*.gpkg
+*.shp
+*.h5
+*.zarr/
+*.rds
+*.sqlite
+*.grib
+*.geojson
+
+# Python / R
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.Rhistory
+.RData
+.Rproj.user/

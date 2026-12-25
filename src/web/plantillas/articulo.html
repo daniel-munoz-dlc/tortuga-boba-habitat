@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="{{idioma}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' '{{huella}}'; style-src 'self' '{{huella.transicion}}'; img-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página generada por src/web/construir.py: no editar a mano. -->
+<meta name="theme-color" content="#062833">
+<title>{{meta.titulo}}</title>
+<meta name="description" content="{{meta.descripcion}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="{{og}}">
+{{direcciones}}
+<meta property="og:title" content="{{portada.titulo}}">
+<meta property="og:description" content="{{meta.compartir}}">
+<style>{{transicion}}</style>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="preload" href="../fuentes/SourceSerif4-Semibold.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/portada.css">
+<link rel="stylesheet" href="../css/mar.css">
+<script type="importmap">{{importmap}}</script>
+<script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/tortuga.js"></script>
+<script type="module" src="../js/once.js"></script>
+<script type="module" src="../js/barra.js"></script>
+<script type="module" src="../js/historia.js"></script>
+<script type="module" src="../js/mar.js"></script>
+</head>
+<body data-pausar="{{mov.pausar}}" data-activar="{{mov.activar}}">
+<a class="saltar" href="#contenido">{{nav.saltar}}</a>
+{{barra}}
+<main>
+<div class="portada">
+  <picture class="fondo">
+    <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="../img/fondo-movil.webp">
+    <img src="../img/fondo-2000.webp" srcset="../img/fondo-1100.webp 1100w, ../img/fondo-2000.webp 2000w" sizes="max(100vw, 125vh)" width="2000" height="1600" alt="">
+  </picture>
+  <div class="tortuga" id="tortuga">
+    <img src="../modelo/boba.webp" srcset="../modelo/boba-800.webp 800w, ../modelo/boba.webp 1600w" sizes="(max-width: 760px) 92vw, 44vw" width="1600" height="1200" alt="{{tortuga.alt}}" fetchpriority="high">
+  </div>
+  <div class="mensaje" id="contenido" tabindex="-1">
+    <h1>{{portada.titulo}}</h1>
+    <p class="respuesta">{{portada.corta}}</p>
+    <p>{{portada.respuesta}}</p>
+    <p class="nota">{{portada.subtitulo}}</p>
+    <p class="acciones"><a class="boton" href="#resultado">{{portada.boton}}</a></p>
+  </div>
+  <div class="control">
+    <span id="estado-3d" role="status" data-carga="{{tortuga.carga}}" data-error="{{tortuga.error}}"></span>
+  </div>
+</div>
+<div class="autoria">
+  <p>{{portada.autor}}</p>
+  <p class="repo">{{portada.codigo}}</p>
+  <small>{{portada.relieve}}</small>
+</div>
+
+<section class="clorofila" id="clorofila" aria-labelledby="h-clorofila">
+  <h2 id="h-clorofila">{{clo.titulo}}</h2>
+  <div class="dos">
+    <div>
+      <p>{{clo.que}}</p>
+      <p>{{clo.pista}}</p>
+      <p><strong>{{clo.solo}}</strong></p>
+    </div>
+    <ol class="cadena" aria-label="{{clo.cadena}}">
+      <li><b>{{clo.c1}}</b> <span>{{clo.c1.nota}}</span></li>
+      <li><b>{{clo.c2}}</b> <span>{{clo.c2.nota}}</span></li>
+      <li><b>{{clo.c3}}</b> <span>{{clo.c3.nota}}</span></li>
+      <li><b>{{clo.c4}}</b> <span>{{clo.c4.nota}}</span></li>
+    </ol>
+  </div>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{clo.titulo}}</span></summary>
+    <div>
+      <p>{{clo.lim}}</p>
+      <ul>
+        <li>{{clo.l1}}</li>
+        <li>{{clo.l2}}</li>
+        <li>{{clo.l3}}</li>
+        <li>{{clo.l4}}</li>
+        <li>{{clo.l5}}</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="aguas" id="tortugas" aria-labelledby="h-tortugas">
+  <div class="aguas-cabeza">
+    <div>
+      <h2 id="h-tortugas">{{mapa.titulo}}</h2>
+      <p>{{mapa.simple}}</p>
+      <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{mapa.titulo}}</span></summary>
+    <div>
+      <p>{{mapa.entrada}}</p>
+      <p>{{mapa.siete}}</p>
+    </div>
+  </details>
+    </div>
+    <div class="vista" data-escena="luz" aria-hidden="true"><img src="../img/luz.webp" width="1000" height="620" loading="lazy" alt=""></div>
+  </div>
+  <div class="once">
+    <figure>
+      <div class="lamina" id="lamina">
+        <img src="../img/mapa-1600.webp" srcset="../img/mapa-900.webp 900w, ../img/mapa-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 66vw" width="1600" height="948" loading="lazy" alt="{{tort.alt}}">
+{{posiciones}}
+      </div>
+      <figcaption>
+        <ul class="simbolos">
+          <li><span class="s-punto" aria-hidden="true"></span>{{mapa.punto}}</li>
+          <li><span class="s-rombo" aria-hidden="true"></span>{{mapa.fuera}}</li>
+        </ul>
+        <p>{{mapa.lineal}}</p>
+      </figcaption>
+    </figure>
+    <div>
+      <h3>{{tort.once}}</h3>
+      <p id="ayuda-once" class="nota" hidden>{{tort.ayuda}}</p>
+      <ul class="lista-once" id="lista-once">
+        <li><button type="button" data-tortuga="" aria-pressed="true" disabled><b>{{tort.todas}}</b></button></li>
+{{once}}
+      </ul>
+      <div id="detalles" aria-live="polite">
+{{detalles}}
+      </div>
+      <p class="acciones"><a class="boton" id="al-visor" href="visor.html">{{tort.abrir}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="media-agua" id="resultado" aria-labelledby="h-resultado">
+  <div class="cifra-pantalla">
+    <h2 id="h-resultado">{{res.titulo}}</h2>
+    <div class="medida al-llegar">
+      <p class="cifra">{{cifra}}</p>
+      <svg class="intervalo" role="img" aria-label="{{graf.alt}}">
+        <defs><linearGradient id="menos"><stop offset="0" stop-color="#02161d" stop-opacity="0"/><stop offset=".55" stop-color="#02161d" stop-opacity=".25"/><stop offset="1" stop-color="#02161d" stop-opacity=".72"/></linearGradient><radialGradient id="menos-cifra" cx="1" cy=".5" r=".95" gradientTransform="translate(0 .23) scale(1 .54)"><stop offset="0" stop-color="#02161d" stop-opacity=".72"/><stop offset=".5" stop-color="#02161d" stop-opacity=".3"/><stop offset="1" stop-color="#02161d" stop-opacity="0"/></radialGradient></defs>
+        <rect fill="url(#menos-cifra)" x="0" y="0" width="20%" height="150"/>
+        <line class="cero" x1="20%" x2="20%" y1="0" y2="150"/>
+        <g class="traza">
+          <line class="ic" x1="{{x.lo}}" x2="{{x.hi}}" y1="75" y2="75"/>
+          <line class="tope" x1="{{x.lo}}" x2="{{x.lo}}" y1="57" y2="93"/>
+          <line class="tope" x1="{{x.hi}}" x2="{{x.hi}}" y1="57" y2="93"/>
+        </g>
+        <circle class="est" cx="{{x.est}}" cy="75" r="13"/>
+        <text class="sin" x="20%" y="182" text-anchor="middle">{{res.sin}}</text>
+        <text class="sentido" x="20%" dx="-14" y="20" text-anchor="end">{{res.menos}}</text>
+        <text class="sentido" x="20%" dx="14" y="20">{{res.mas}}</text>
+        <text class="extremo" x="{{x.lo}}" dx="-14" y="122" text-anchor="end">{{lo}}</text>
+        <text class="extremo" x="{{x.hi}}" y="122" text-anchor="middle">{{hi}}</text>
+      </svg>
+    </div>
+    <p class="frase">{{res.frase}}</p>
+  </div>
+
+  <div class="claro">
+    <h3>{{res.simple.titulo}}</h3>
+    <p>{{res.simple}}</p>
+  </div>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{res.leer}}</span></summary>
+    <div>
+      <p>{{res.entrada}}</p>
+      <p>{{res.significa}}</p>
+      <p>{{res.intervalo}}</p>
+      <p class="nota">{{res.pie}}</p>
+    </div>
+  </details>
+
+  <div class="con-banco">
+    <div>
+      <h3>{{var.titulo}}</h3>
+      <p>{{var.simple}}</p>
+      <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{var.titulo}}</span></summary>
+    <div>
+      <p>{{res.comprobaciones}}</p>
+      <table class="variantes al-llegar" role="table">
+        <caption>{{graf.eje}}</caption>
+        <thead role="rowgroup" class="oculto"><tr role="row"><th role="columnheader" scope="col">{{graf.variante}}</th><th role="columnheader" scope="col">{{graf.grafico}}</th><th role="columnheader" scope="col">{{graf.valor}}</th></tr></thead>
+        <tbody role="rowgroup">
+{{filas}}
+        </tbody>
+      </table>
+      <p class="eje" aria-hidden="true"><span></span><span class="sin-eje">{{res.sin}}</span></p>
+      <p class="nota">{{graf.leyenda}}</p>
+    </div>
+  </details>
+    </div>
+    <div class="vista" data-escena="banco" aria-hidden="true"><img src="../img/banco.webp" width="560" height="1100" loading="lazy" alt=""></div>
+  </div>
+
+  <div class="con-banco al-reves">
+    <div class="vista" data-escena="grupo" aria-hidden="true"><img src="../img/grupo.webp" width="800" height="520" loading="lazy" alt=""></div>
+    <div>
+      <h3>{{res.productos.titulo}}</h3>
+      <p>{{prod.simple}}</p>
+      <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{res.productos.titulo}}</span></summary>
+    <div>
+      <p>{{res.productos}}</p>
+    </div>
+  </details>
+    </div>
+  </div>
+</section>
+
+<section class="lecho" id="conclusion" aria-labelledby="h-fondo">
+  <div class="vista" data-escena="fondo">
+    <picture><source media="(max-width: 760px)" srcset="../img/lecho-1200.webp"><img class="suelo" src="../img/lecho-2400.webp" width="2400" height="1200" loading="lazy" alt="{{fondo.alt}}"></picture>
+    <img class="boba" src="../img/boba-fondo.webp" width="1000" height="640" loading="lazy" alt="">
+  </div>
+  <div class="cierre">
+    <h2 id="h-fondo">{{fondo.titulo}}</h2>
+    <p>{{fondo.texto}}</p>
+    <p>{{fondo.causa}}</p>
+    <p class="acciones"><a class="boton" href="#metodo">{{fondo.metodo}}</a></p>
+  </div>
+</section>
+
+<div class="sedimento" id="profundo">
+<picture><source media="(max-width: 900px)" srcset="../img/fosa-1000.webp"><img class="fosa" src="../img/fosa-1800.webp" width="1800" height="1800" loading="lazy" alt="{{fosa.alt}}"></picture>
+<section class="invita al-llegar" id="datos" aria-labelledby="h-invita">
+  <picture><source media="(max-width: 900px)" srcset="../img/visor-900.webp"><img src="../img/visor-1600.webp" width="1600" height="948" loading="lazy" alt=""></picture>
+  <div>
+    <h2 id="h-invita">{{visor.invita}}</h2>
+    <p>{{visor.invita.texto}}</p>
+    <p class="acciones"><a class="boton" href="visor.html">{{visor.abrir}}</a></p>
+  </div>
+</section>
+<div class="vista hondo" data-escena="hondo" aria-hidden="true"></div>
+<div class="fijos" aria-hidden="true"><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""><img src="../img/hachas.webp" width="780" height="500" loading="lazy" alt=""><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="metodo" aria-labelledby="h-metodo">
+  <h2 id="h-metodo">{{met.titulo}}</h2>
+  <div class="con-esquema">
+    <p>{{met.simple}}</p>
+      <figure>
+        <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="{{met.esquema}}"><circle class="radio" cx="110" cy="110" r="96"/><line class="guia" x1="110" y1="110" x2="206" y2="110"/><circle class="disponible" cx="62" cy="52" r="5"/><circle class="disponible" cx="112" cy="38" r="5"/><circle class="disponible" cx="160" cy="70" r="5"/><circle class="disponible" cx="174" cy="86" r="5"/><circle class="disponible" cx="150" cy="168" r="5"/><circle class="disponible" cx="96" cy="182" r="5"/><circle class="disponible" cx="48" cy="150" r="5"/><circle class="disponible" cx="36" cy="100" r="5"/><circle class="disponible" cx="78" cy="118" r="5"/><circle class="disponible" cx="132" cy="92" r="5"/><circle class="usado" cx="110" cy="110" r="7"/><text x="158" y="134" text-anchor="middle">{{met.radio}}</text></svg>
+        <figcaption><span class="s-punto" aria-hidden="true"></span>{{met.usado}} <span class="s-hueco" aria-hidden="true"></span>{{met.disponibles}}</figcaption>
+      </figure>
+  </div>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{met.titulo}}</span></summary>
+    <div>
+  <ol class="pasos">
+    <li>{{met.1}}</li>
+    <li>{{met.2}}</li>
+    <li>{{met.3}}</li>
+    <li>{{met.4}}</li>
+    <li>{{met.5}}</li>
+    <li>{{met.6}}</li>
+  </ol>
+    </div>
+  </details>
+</section>
+<div class="vista franja" data-escena="linternas" aria-hidden="true"><img src="../img/linternas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="limites" aria-labelledby="h-limites">
+  <h2 id="h-limites">{{lim.titulo}}</h2>
+  <ul class="limites">
+    <li>{{lim.s1}}</li>
+    <li>{{lim.s2}}</li>
+    <li>{{lim.s3}}</li>
+    <li>{{lim.s4}}</li>
+    <li>{{lim.s5}}</li>
+  </ul>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{lim.titulo}}</span></summary>
+    <div>
+  <ul class="limites">
+{{limites}}
+  </ul>
+    </div>
+  </details>
+  <h3 id="temperatura">{{tem.titulo}}</h3>
+  <p>{{tem.simple}}</p>
+  <p>{{tem.porque}}</p>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{tem.titulo}}</span></summary>
+    <div>
+      <p>{{tem.detalle}}</p>
+    </div>
+  </details>
+</section>
+<section id="siguientes" aria-labelledby="h-siguientes">
+  <h2 id="h-siguientes">{{sig.titulo}}</h2>
+  <p>{{sig.texto}}</p>
+  <details class="mas">
+    <summary>{{mas.detalle}}<span class="oculto">: {{sig.titulo}}</span></summary>
+    <div>
+      <p>{{sig.detalle}}</p>
+    </div>
+  </details>
+</section>
+<section id="glosario" aria-labelledby="h-glosario">
+  <h2 id="h-glosario">{{glo.titulo}}</h2>
+  <dl class="glosario">
+{{glosario}}
+  </dl>
+</section>
+<div class="vista franja" data-escena="hachas" aria-hidden="true"><img src="../img/hachas.webp" width="780" height="500" loading="lazy" alt=""></div>
+<section id="fuentes" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes">{{fue.titulo}}</h2>
+  <p>{{fue.simple}}</p>
+  <div class="fuentes">
+    <h3>{{fue.posiciones}}</h3>
+    <p>{{fue.vliz}}</p>
+    <p>{{fue.autores}}</p>
+    <p lang="en">{{cita.articulo}}</p>
+    <h3>{{fue.chl}}</h3>
+    <p lang="en">{{credito.copernicus}}</p>
+    <h3>{{fue.relieve}}</h3>
+    <p>{{fue.emodnet}}</p>
+    <p>{{fue.licencia}}</p>
+    <p>{{fue.ambiente}}</p>
+    <h3>{{fue.codigo}}</h3>
+    <p>{{fue.scripts}}</p>
+    <p>{{portada.codigo}}</p>
+    <h3>{{fue.licencia.titulo}}</h3>
+    <p>{{fue.propia}}</p>
+  </div>
+</section>
+</div>
+</main>
+<button type="button" class="pausa" id="pausa" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="a" d="M5 3l12 7-12 7z"/></svg></button>
+<footer class="creditos">
+  <section id="privacidad" aria-labelledby="h-privacidad">
+    <h2 id="h-privacidad">{{priv.titulo}}</h2>
+    <p>{{priv.web}}</p>
+    <p>{{priv.github}}</p>
+    <p>{{priv.contacto}}</p>
+  </section>
+  <p>{{autor}}. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a></p>
+  <p lang="en">{{credito.copernicus}}</p>
+</footer>
+</body>
+</html>
