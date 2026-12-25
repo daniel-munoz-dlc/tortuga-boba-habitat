@@ -4,6 +4,7 @@ CLAUDE.md
 .claude/
 graphify-out/
 .graphifyignore
+.playwright-mcp/
 Presentacion/
 
 # Notas internas
