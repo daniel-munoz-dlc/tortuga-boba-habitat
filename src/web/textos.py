@@ -32,6 +32,9 @@ T = {
     # ---- portada
     "portada.titulo": ("¿Siguen las tortugas a la comida?", "Do turtles follow the food?"),
     "portada.corta": ("Puede que sí, pero aún no podemos asegurarlo.", "Perhaps, but we cannot be sure yet."),
+    "portada.datos": (
+        "11 tortugas bobas juveniles · clorofila por satélite · Mediterráneo occidental",
+        "11 juvenile loggerhead turtles · satellite chlorophyll · western Mediterranean"),
     "portada.respuesta": (
         "Hay una tendencia positiva, pero incierta: el intervalo incluye «sin efecto». Eso no demuestra que no haya efecto.",
         "There is a positive trend, but it is uncertain: the interval includes “no effect”. That does not show that there is no effect."),
@@ -54,8 +57,12 @@ T = {
         "For 11 juvenile loggerhead turtles, the estimate suggests that they used areas with more chlorophyll more than others within their reach on the same day. The estimate is imprecise. These data can neither confirm that preference nor rule it out."),
     "res.pie": ("Efecto estimado de la clorofila. Intervalo de confianza del 95 %: [-0,04; 1,00].",
                 "Estimated effect of chlorophyll. 95% confidence interval: [-0.04, 1.00]."),
-    "res.frase": ("El intervalo de confianza del 95 % va de -0,04 a 1,00 e incluye el cero, es decir, «sin efecto».",
-                  "The 95% confidence interval runs from -0.04 to 1.00 and includes zero, that is, “no effect”."),
+    "res.unidad": (
+        "Coeficiente del modelo (0 = sin efecto). No es una correlación ni una probabilidad.",
+        "Model coefficient (0 = no effect). It is not a correlation or a probability."),
+    "res.frase": (
+        "El intervalo de confianza del 95 % del efecto medio va de -0,04 a 1,00 e incluye el cero, es decir, «sin efecto».",
+        "The 95% confidence interval for the mean effect runs from -0.04 to 1.00 and includes zero, that is, “no effect”."),
     "res.sin": ("Sin efecto", "No effect"),
     "res.menos": ("menos uso", "less use"),
     "res.mas": ("más uso", "more use"),
@@ -109,8 +116,9 @@ T = {
     "fosa.alt": ("Borde del lecho marino que se abre a una fosa oscura entre dos paredes de roca.",
                  "Edge of the seabed opening onto a dark trench between two rock walls."),
     "entrada.boton": ("Leer en español", "Read in English"),
-    "og.alt": ("Tortuga boba sobre un mapa del relieve marino del Mediterráneo occidental, con el título y la respuesta corta del artículo.",
-               "Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the article’s title and short answer."),
+    "og.alt": (
+        "Tortuga boba sobre un mapa del relieve marino del Mediterráneo occidental, con el título, la respuesta corta y los datos usados.",
+        "Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the title, the short answer and the data used."),
     # ---- mapa y visor (página siguiente)
     "mapa.titulo": ("Dónde estuvieron las tortugas", "Where the turtles were"),
     "mapa.entrada": (
@@ -237,8 +245,8 @@ T = {
         "Posiciones. Tomo una posición por tortuga y día. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.",
         "Positions. I take one position per turtle per day. I remove 23 days on which one turtle’s tag (the transmitter) appears stationary. The model uses 617 days from 11 turtles."),
     "met.2": (
-        "Lo disponible. Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos de la tortuga. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.",
-        "What was available. For each day I draw 10 random points at sea, within the study area and about 55 km or less from the turtle. They represent the places it could have gone to. There are 6,159 points in total."),
+        "Lo disponible. Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos del sitio donde estaba la tortuga ese mismo día. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.",
+        "What was available. For each day I draw 10 random points at sea, within the study area and about 55 km or less from the place where the turtle was that same day. They represent the places it could have gone to. There are 6,159 points in total."),
     "met.3": (
         "Clorofila. En cada punto calculo la media de 9 días (4 antes y 4 después) en un radio de 5 km. Uso el producto diario de Copernicus Marine con píxeles (celdas de la imagen) de cerca de 1 km y sin huecos rellenados con estimaciones. La ventana de 9 días y el radio de 5 km son decisiones mías; no comparé otras.",
         "Chlorophyll. At each point I calculate the 9-day mean (4 days before and 4 after) within a radius of 5 km. I use the daily Copernicus Marine product with pixels (image cells) of about 1 km and no gaps filled with estimates. The 9-day window and the 5 km radius are my own choices; I did not compare others."),
@@ -260,11 +268,11 @@ T = {
     "lim.1": ("Son 11 tortugas. El intervalo puede incluso quedarse corto.",
               "There are 11 turtles. The interval may even be too narrow."),
     "lim.2": (
-        "No son una muestra al azar y no representan a todas las tortugas bobas juveniles del Mediterráneo. Dos de ellas se recogieron en el nido y se criaron en cautividad.",
-        "They are not a random sample and do not represent all juvenile loggerhead turtles in the Mediterranean. Two of them were collected at the nest and raised in captivity."),
+        "No son una muestra al azar y no representan a todas las tortugas bobas juveniles del Mediterráneo. Seis venían de centros de recuperación, tres de capturas accidentales de pesca y dos se recogieron en el nido y se criaron en cautividad.",
+        "They are not a random sample and do not represent all juvenile loggerhead turtles in the Mediterranean. Six came from rescue centres, three from fishing bycatch, and two were collected at the nest and raised in captivity."),
     "lim.3": (
-        "En un contraste secundario (dos pasos, solo días con dato en el píxel exacto, 5 de las 11 tortugas) el efecto es prácticamente cero (-0,01). «Dos pasos» significa calcular primero cada tortuga por separado y combinar después los resultados.",
-        "In a secondary analysis (two-step, only days with data in the exact pixel, 5 of the 11 turtles) the effect is practically zero (-0.01). “Two-step” means estimating each turtle separately first and then combining the results."),
+        "En un contraste secundario el efecto medio es prácticamente cero (-0,01). Uso solo los 298 días con dato en el píxel exacto y calculo primero cada tortuga por separado, para combinar después los resultados. En ese cálculo solo entran las 5 tortugas con 20 días o más. Sin ese mínimo de días sale 0,12, y con los mismos 298 días el modelo de un solo paso da 0,21. El resultado depende mucho de qué tortugas entran.",
+        "In a secondary analysis the mean effect is practically zero (-0.01). I use only the 298 days with data in the exact pixel and estimate each turtle separately first, then combine the results. Only the 5 turtles with 20 days or more enter that calculation. Without that minimum number of days it gives 0.12, and with the same 298 days the one-step model gives 0.21. The result depends heavily on which turtles are included."),
     "lim.4": (
         "En el ajuste por tortuga del modelo principal, 4 de las 11 salen negativas. No todas se comportan igual, y cada estimación individual es muy imprecisa.",
         "In the per-turtle estimates of the main model, 4 of the 11 are negative. They do not all behave in the same way, and each individual estimate is very imprecise."),
@@ -274,10 +282,11 @@ T = {
               "The result describes which sites they used. It does not say why they went there."),
     "lim.7": ("No incluyo la temperatura del mar.", "I do not include sea temperature."),
     "lim.8": (
-        "Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. El cálculo supone errores iguales en todas direcciones, con tamaños medidos en otra especie, la tortuga carey. El error real puede ser más irregular, así que el efecto podría ser algo mayor. Aun así, esa diferencia es pequeña frente a la incertidumbre del intervalo.",
-        "Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. The calculation assumes errors that are equal in all directions, with sizes measured in another species, the hawksbill turtle. The real error may be more irregular, so the effect could be somewhat larger. Even so, that difference is small compared with the uncertainty of the interval."),
-    "lim.9": ("Lo disponible se define como un círculo de tamaño fijo. Otra definición podría dar otro tamaño del efecto.",
-              "What was available is defined as a circle of fixed size. Another definition could give a different effect size."),
+        "Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. Esa cifra es orientativa. El cálculo supone errores iguales en todas direcciones, y el error real es más irregular. Además, usé como media unos tamaños de error medidos en otra especie, la tortuga carey, que en realidad son percentiles 68. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.",
+        "Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. That figure is only indicative. The calculation assumes errors that are equal in all directions, and the real error is more irregular. I also treated as means some error sizes measured in another species, the hawksbill turtle, which are in fact 68th percentiles. Even so, the difference is small compared with the uncertainty of the interval."),
+    "lim.9": (
+        "Lo disponible es un círculo de tamaño fijo alrededor del sitio donde estaba la tortuga ese mismo día, no del sitio donde estaba el día anterior. Compara cada posición con su entorno, no con todo lo que la tortuga podría haber recorrido. Otra definición podría dar otro tamaño del efecto.",
+        "What was available is a circle of fixed size around the place where the turtle was that same day, not around where it was the day before. It compares each position with its surroundings, not with everywhere the turtle could have travelled. Another definition could give a different effect size."),
     "lim.10": ("Los 7 días en celdas de tierra, muy costeros, quedan fuera.",
                "The 7 days on land cells, all very close to the coast, are excluded."),
     "lim.11": ("Quedan 14 días dudosos al final de dos seguimientos, un 2 % del total.",
@@ -288,6 +297,12 @@ T = {
     "lim.13": (
         "El análisis no se registró de antemano: algunas decisiones se cerraron después de ver resultados preliminares. Por eso muestro las variantes.",
         "The analysis was not preregistered: some decisions were settled after seeing preliminary results. This is why I show the variants."),
+    "lim.14": (
+        "No hay ningún día de abril, mayo ni junio, y 321 de las 624 posiciones diarias (el 51 %) son de noviembre y diciembre. El resultado describe sobre todo el final del año.",
+        "There are no days from April, May or June, and 321 of the 624 daily positions (51%) are from November and December. The result mainly describes the end of the year."),
+    "lim.15": (
+        "El día y el lugar de la suelta condicionan dónde estuvo cada tortuga al principio. De las 624 posiciones, 148 (el 24 %) son de las dos primeras semanas tras la suelta. No he comprobado cuánto cambia el resultado sin ellas.",
+        "The day and place of release influence where each turtle was at first. Of the 624 positions, 148 (24%) are from the first two weeks after release. I have not checked how much the result changes without them."),
     # ---- siguientes pasos
     "sig.titulo": ("Siguientes pasos", "Next steps"),
     "sig.texto": (
@@ -361,8 +376,8 @@ T = {
         "Qué significa que incluya «sin efecto»",
         "What it means that it includes “no effect”"),
     "res.simple": (
-        "El intervalo reúne los valores que encajan razonablemente con los datos. Aquí caben dos posibilidades: que la clorofila no influya y que influya bastante. Por eso la respuesta no es «sí» ni «no», sino «todavía no lo sabemos».",
-        "The interval brings together the values that fit the data reasonably well. Two possibilities fit here: that chlorophyll has no influence, and that it has quite a lot. So the answer is neither “yes” nor “no”, but “we do not know yet”."),
+        "El intervalo reúne los valores del efecto medio que encajan razonablemente con los datos. Aquí caben dos posibilidades: que, de media, la clorofila no influya y que influya bastante. Por eso la respuesta no es «sí» ni «no», sino «todavía no lo sabemos». Habla de la media de las 11 tortugas: cada una puede comportarse de otra manera.",
+        "The interval brings together the values of the mean effect that fit the data reasonably well. Two possibilities fit here: that, on average, chlorophyll has no influence, and that it has quite a lot. So the answer is neither “yes” nor “no”, but “we do not know yet”. It refers to the average of the 11 turtles: each one may behave differently."),
     "var.simple": (
         "Repetí el cálculo cambiando una decisión cada vez. En las 11 versiones, contando la principal, la tendencia media es positiva. Pero en 8 de ellas el intervalo incluye «sin efecto».",
         "I repeated the calculation, changing one decision each time. In all 11 versions, including the main one, the mean trend is positive. But in 8 of them the interval includes “no effect”."),
@@ -370,8 +385,8 @@ T = {
         "Hay varias formas de calcular la clorofila a partir del satélite. Probé otras y el resultado sigue siendo incierto: a veces el intervalo incluye «sin efecto» y a veces no.",
         "There are several ways of calculating chlorophyll from satellite data. I tried others and the result is still uncertain: sometimes the interval includes “no effect” and sometimes it does not."),
     "met.simple": (
-        "Cada día comparo el sitio donde estuvo la tortuga con otros 10 sitios cercanos a los que podría haber ido. Si suele estar donde hay más clorofila que en los otros, la estimación sale positiva.",
-        "For each day I compare the place where the turtle was with 10 other nearby places it could have gone to. If it tends to be where there is more chlorophyll than at the others, the estimate comes out positive."),
+        "Cada día comparo el sitio donde estuvo la tortuga con otros 10 sitios a los que podría haber ido, sorteados alrededor de ese mismo punto. Si suele estar donde hay más clorofila que en los otros, la estimación sale positiva.",
+        "For each day I compare the place where the turtle was with 10 other places it could have gone to, drawn at random around that same point. If it tends to be where there is more chlorophyll than at the others, the estimate comes out positive."),
     "lim.s1": (
         "Son solo 11 tortugas y no se eligieron al azar. No representan a todas.",
         "There are only 11 turtles and they were not chosen at random. They do not represent all of them."),
@@ -379,14 +394,20 @@ T = {
         "La clorofila suele ser más alta cerca de la costa. No se puede separar del todo una cosa de la otra.",
         "Chlorophyll tends to be higher near the coast. The two cannot be fully separated."),
     "lim.s3": (
-        "En otra comprobación, con menos días y 5 de las 11 tortugas, el efecto es prácticamente cero.",
-        "In another check, with fewer days and 5 of the 11 turtles, the effect is practically zero."),
+        "En otra comprobación, con menos días y solo 5 de las 11 tortugas, el efecto medio es prácticamente cero. Cambia mucho según qué tortugas entran.",
+        "In another check, with fewer days and only 5 of the 11 turtles, the mean effect is practically zero. It changes a lot depending on which turtles are included."),
     "lim.s4": (
         "Algunas decisiones del análisis se cerraron después de ver resultados preliminares.",
         "Some decisions in the analysis were settled after seeing preliminary results."),
     "lim.s5": (
         "El resultado dice qué sitios usaron, no por qué.",
         "The result says which sites they used, not why."),
+    "lim.s6": (
+        "No hay datos de abril a junio, y más de la mitad de los días son de noviembre y diciembre.",
+        "There are no data from April to June, and more than half of the days are from November and December."),
+    "lim.s7": (
+        "El lugar de la suelta pudo influir en los primeros días de cada tortuga.",
+        "The place of release may have influenced each turtle’s first days."),
     "tem.titulo": (
         "¿Por qué todavía no está la temperatura?",
         "Why is temperature not included yet?"),
@@ -513,6 +534,9 @@ T = {
     "fue.codigo": ("Código", "Code"),
     "fue.licencia": ("Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0 licence: https://creativecommons.org/licenses/by/4.0/"),
     "fue.scripts": ("El análisis está hecho con scripts de Python y R.", "The analysis was carried out with Python and R scripts."),
+    "fue.metodo": (
+        "El modelo sigue el método de Muff, Signer y Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. Los tamaños del error de Argos son de Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713.",
+        "The model follows the method of Muff, Signer and Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. How availability is defined affects the result: see Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. The Argos error sizes are from Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713."),
     "fue.licencia.titulo": ("Licencia", "Licence"),
     # ---- privacidad
     "priv.titulo": ("Privacidad", "Privacy"),
@@ -540,6 +564,7 @@ FIJOS = {
 
 # Textos que no estaban en el documento aprobado (o que cambian su forma).
 NUEVOS = {
+    "portada.datos", "res.unidad", "lim.14", "lim.15", "lim.s6", "lim.s7", "fue.metodo", "met.2", "lim.2", "lim.3", "lim.8", "lim.9",
     "mas.detalle", "clo.titulo", "clo.que", "clo.pista", "clo.solo", "clo.cadena",
     "clo.c1", "clo.c1.nota", "clo.c2", "clo.c2.nota", "clo.c3", "clo.c3.nota",
     "clo.c4", "clo.c4.nota", "clo.lim", "clo.l1", "clo.l2", "clo.l3",

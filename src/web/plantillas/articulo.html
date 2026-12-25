@@ -42,6 +42,7 @@
   <div class="mensaje" id="contenido" tabindex="-1">
     <h1>{{portada.titulo}}</h1>
     <p class="respuesta">{{portada.corta}}</p>
+    <p class="datos">{{portada.datos}}</p>
     <p>{{portada.respuesta}}</p>
     <p class="nota">{{portada.subtitulo}}</p>
     <p class="acciones"><a class="boton" href="#resultado">{{portada.boton}}</a></p>
@@ -134,6 +135,7 @@
   <div class="cifra-pantalla">
     <h2 id="h-resultado">{{res.titulo}}</h2>
     <div class="medida al-llegar">
+      <p class="unidad">{{res.unidad}}</p>
       <p class="cifra">{{cifra}}</p>
       <svg class="intervalo" role="img" aria-label="{{graf.alt}}">
         <defs><linearGradient id="menos"><stop offset="0" stop-color="#02161d" stop-opacity="0"/><stop offset=".55" stop-color="#02161d" stop-opacity=".25"/><stop offset="1" stop-color="#02161d" stop-opacity=".72"/></linearGradient><radialGradient id="menos-cifra" cx="1" cy=".5" r=".95" gradientTransform="translate(0 .23) scale(1 .54)"><stop offset="0" stop-color="#02161d" stop-opacity=".72"/><stop offset=".5" stop-color="#02161d" stop-opacity=".3"/><stop offset="1" stop-color="#02161d" stop-opacity="0"/></radialGradient></defs>
@@ -264,6 +266,8 @@
     <li>{{lim.s3}}</li>
     <li>{{lim.s4}}</li>
     <li>{{lim.s5}}</li>
+    <li>{{lim.s6}}</li>
+    <li>{{lim.s7}}</li>
   </ul>
   <details class="mas">
     <summary>{{mas.detalle}}<span class="oculto">: {{lim.titulo}}</span></summary>
@@ -314,6 +318,8 @@
     <p>{{fue.emodnet}}</p>
     <p>{{fue.licencia}}</p>
     <p>{{fue.ambiente}}</p>
+    <h3>{{met.titulo}}</h3>
+    <p>{{fue.metodo}}</p>
     <h3>{{fue.codigo}}</h3>
     <p>{{fue.scripts}}</p>
     <p>{{portada.codigo}}</p>

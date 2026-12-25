@@ -134,7 +134,8 @@ async function iniciar() {
         [$('zoom').offsetWidth + 14, document.querySelector('.pie-mapa').offsetHeight + 12, $('a-historia').offsetHeight + 22]), saltar);
     } else {
       const una = estado.tortuga ?? animales.find((a) => a.nombre === estado.destacada);
-      volar(encaje(una ? caja(una) : TODO), saltar);
+      const hueco = HOJA.matches || zona.h < 400 ? [14, [0, document.querySelector('.pie-mapa').offsetHeight, $('a-historia').offsetHeight + 10]] : []; // en el móvil, entre los botones y la leyenda
+      volar(encaje(una ? caja(una) : TODO, ...hueco), saltar);
     }
   }
 
@@ -161,9 +162,14 @@ async function iniciar() {
   }
   let general; const capas = {};
   let fondo = null; // [límites, color, huecos] de la capa elegida
+  function leyendaMapa() { // al comparar, el mapa enseña siempre la clorofila de 9 días
+    const prof = !estado.comparar && document.querySelector('[name="fondo"]:checked').value === 'profundidad';
+    $('mini-clorofila').hidden = prof; $('mini-profundidad').hidden = !prof;
+  }
   async function ponerFondo() {
     const cual = document.querySelector('[name="fondo"]:checked').value;
     $('ley-clorofila').hidden = cual !== 'clorofila'; $('ley-profundidad').hidden = cual !== 'profundidad';
+    leyendaMapa();
     general ??= Promise.all([pedir('mapa.json').then((r) => r.json()), imagen('clorofila.png').then(canal), imagen('profundidad.png').then(canal)]);
     general.catch(() => { general = undefined; });
     const [m, c, p] = await general;
@@ -265,11 +271,13 @@ async function iniciar() {
   const letrero = () => (zona.w < 520 || zona.h < 340 ? ['600 13px "IBM Plex Sans", sans-serif', 20] : ['600 15px "IBM Plex Sans", sans-serif', 23]);
   let rotulos = []; let claveRotulos = '';
   function colocarNombres() {
+    if (zona.w < 520) { rotulos = []; claveRotulos = ''; return; } // en el móvil tapan las posiciones: el nombre sale al tocar
     const una = elegidaAhora();
     const lista = visibles().filter((a) => !una || a.nombre === una);
     const clave = [Math.round(Math.log(vista.s) * 12), una, zona.w, zona.h, ...lista.map((a) => a.nombre)].join();
     if (clave === claveRotulos) return;
     claveRotulos = clave;
+    const [marco, pie] = [cv, document.querySelector('.pie-mapa')].map((n) => n.getBoundingClientRect());
     const finBoton = $('a-historia').getBoundingClientRect().right + 4;
     const [letra, alto] = letrero(); const r = radio() + 4;
     ctx.font = letra;
@@ -285,7 +293,8 @@ async function iniciar() {
           for (const [a1, b1, w1] of puestos) if (l < a1 + w1 + 4 && l + w + 4 > a1 && t < b1 + alto && t + alto > b1) c += 250;
           for (const [qx, qy, de] of puntos) if (qx > l - 4 && qx < l + w + 4 && qy > t - 3 && qy < t + alto + 3) c += de === a.nombre ? 0.8 : 2;
           for (const [qx, qy, de] of puntos) if (Math.hypot(qx - x, qy - y) < 45) c += de === a.nombre ? -0.15 : 0.4; // entre las suyas y lejos de las demás
-          if (l < zona.x + 4 || l + w > zona.x + zona.w - 4 || t < zona.y + 4 || t + alto > zona.y + zona.h - (zona.w < 400 ? 76 : 34)) c += 400; // fuera de la vista
+          if (l < zona.x + 4 || l + w > zona.x + zona.w - 4 || t < zona.y + 4 || t + alto > zona.y + zona.h - 4) c += 400; // fuera de la vista
+          if (l < pie.right - marco.left + 4 && t + alto > pie.top - marco.top - 4) c += 400; // bajo la escala y la leyenda
           if (l < zona.x + 62 && t < zona.y + 156) c += 100; // bajo los botones de acercar
           if (l < finBoton && t < zona.y + 64) c += 100; // bajo «Volver a la historia»
           if (c < coste) { coste = c; mejor = [l, t, lon, lat, l - x, t - y]; }
@@ -519,6 +528,7 @@ async function iniciar() {
     $('comparar').setAttribute('aria-expanded', String(si));
     $('comparar').textContent = si ? $('comparar').dataset.cerrar : $('comparar').dataset.abrir;
     document.body.classList.toggle('comparando', si);
+    leyendaMapa();
     $('rotulo').hidden = true;
     botones();
     if (si) { tabla(); eje('chl'); eje('prof'); marcar(); capaDelDia().then(() => { $('error').textContent = ''; }).catch(fallo); }

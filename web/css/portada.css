@@ -25,6 +25,7 @@ html { --alto-barra: 76px; scroll-padding-top: var(--alto-barra); }
 .mensaje > * { max-width: min(32rem, 40vw); }
 h1 { font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 5.6rem); max-width: min(9.5em, 46vw); }
 .respuesta { margin: 1.5rem 0 .8rem; font: 600 clamp(1.4rem, 2.15vw, 1.95rem)/1.22 var(--titulo); color: var(--acento); }
+.datos { margin-bottom: .8rem; }
 .nota { margin-top: .5rem; color: var(--bruma); }
 .acciones { margin-top: 1.6rem; }
 
@@ -47,7 +48,7 @@ h1 { font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 5.6rem); max-width: min(9.5em,
 @media (max-width: 760px) {
   .portada { min-height: 0; }
   .fondo::after { background: linear-gradient(#062833f0 85px, #06283300 125px), linear-gradient(#06283300 90vw, #062833 118vw); }
-  .tortuga { position: relative; inset: auto; translate: none; width: 92vw; margin: calc(81.5vw - 95px) 4vw -3vw; }
+  .tortuga { position: relative; inset: auto; translate: none; width: 70vw; margin: calc(81.5vw - 130px) 4vw -6vw auto; }
   .mensaje > *, h1 { max-width: none; }
   .mensaje { margin-top: 0; padding-top: 0; padding-bottom: 1.5rem; }
   .control { position: static; padding: 0 var(--margen) 2rem; }

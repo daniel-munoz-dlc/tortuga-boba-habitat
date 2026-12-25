@@ -39,6 +39,9 @@ h4 small { font-size: 1em; font-weight: 400; color: var(--suave); }
 .zoom button:hover { background: #dcebec; }
 .zoom svg { display: block; fill: none; stroke: var(--tinta); stroke-width: 2.2; }
 .pie-mapa { position: absolute; left: 14px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: end; gap: .3rem 1rem; font-size: .875rem; pointer-events: none; }
+.leyenda { width: 11.5rem; padding: .3rem .6rem .35rem; background: #f4f9f9e6; }
+.leyenda p { margin-bottom: .2rem; }
+.leyenda .rampa { height: 10px; }
 .regla span { display: block; box-sizing: content-box; padding: 0 0 .1rem; white-space: nowrap; text-align: center; background: #f4f9f9d9; border: solid var(--tinta); border-width: 0 2px 3px; }
 .clave { padding: .1rem .5rem; white-space: nowrap; background: #f4f9f9e6; }
 .credito { padding: .1rem .5rem; background: #f4f9f9e6; pointer-events: auto; }

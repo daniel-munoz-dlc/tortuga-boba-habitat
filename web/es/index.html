@@ -14,7 +14,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tortuga boba sobre un mapa del relieve marino del Mediterráneo occidental, con el título y la respuesta corta del artículo.">
+<meta property="og:image:alt" content="Tortuga boba sobre un mapa del relieve marino del Mediterráneo occidental, con el título, la respuesta corta y los datos usados.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="es" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/index.html">
 <link rel="alternate" hreflang="en" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/index.html">
@@ -64,6 +64,7 @@
   <div class="mensaje" id="contenido" tabindex="-1">
     <h1>¿Siguen las tortugas a la comida?</h1>
     <p class="respuesta">Puede que sí, pero aún no podemos asegurarlo.</p>
+    <p class="datos">11 tortugas bobas juveniles · clorofila por satélite · Mediterráneo occidental</p>
     <p>Hay una tendencia positiva, pero incierta: el intervalo incluye «sin efecto». Eso no demuestra que no haya efecto.</p>
     <p class="nota">La clorofila es un indicador de productividad del mar, no el alimento de la tortuga.</p>
     <p class="acciones"><a class="boton" href="#resultado">Ver el resultado</a></p>
@@ -176,6 +177,7 @@
   <div class="cifra-pantalla">
     <h2 id="h-resultado">Una tendencia positiva que no se puede confirmar</h2>
     <div class="medida al-llegar">
+      <p class="unidad">Coeficiente del modelo (0 = sin efecto). No es una correlación ni una probabilidad.</p>
       <p class="cifra">0,47</p>
       <svg class="intervalo" role="img" aria-label="Gráfico con la estimación del efecto de la clorofila en el modelo principal: 0,47, con un intervalo de confianza del 95 % entre −0,04 y 1,00. El intervalo cruza el cero, que significa sin efecto.">
         <defs><linearGradient id="menos"><stop offset="0" stop-color="#02161d" stop-opacity="0"/><stop offset=".55" stop-color="#02161d" stop-opacity=".25"/><stop offset="1" stop-color="#02161d" stop-opacity=".72"/></linearGradient><radialGradient id="menos-cifra" cx="1" cy=".5" r=".95" gradientTransform="translate(0 .23) scale(1 .54)"><stop offset="0" stop-color="#02161d" stop-opacity=".72"/><stop offset=".5" stop-color="#02161d" stop-opacity=".3"/><stop offset="1" stop-color="#02161d" stop-opacity="0"/></radialGradient></defs>
@@ -194,12 +196,12 @@
         <text class="extremo" x="86.667%" y="122" text-anchor="middle">1,00</text>
       </svg>
     </div>
-    <p class="frase">El intervalo de confianza del 95 % va de −0,04 a 1,00 e incluye el cero, es decir, «sin efecto».</p>
+    <p class="frase">El intervalo de confianza del 95 % del efecto medio va de −0,04 a 1,00 e incluye el cero, es decir, «sin efecto».</p>
   </div>
 
   <div class="claro">
     <h3>Qué significa que incluya «sin efecto»</h3>
-    <p>El intervalo reúne los valores que encajan razonablemente con los datos. Aquí caben dos posibilidades: que la clorofila no influya y que influya bastante. Por eso la respuesta no es «sí» ni «no», sino «todavía no lo sabemos».</p>
+    <p>El intervalo reúne los valores del efecto medio que encajan razonablemente con los datos. Aquí caben dos posibilidades: que, de media, la clorofila no influya y que influya bastante. Por eso la respuesta no es «sí» ni «no», sino «todavía no lo sabemos». Habla de la media de las 11 tortugas: cada una puede comportarse de otra manera.</p>
   </div>
   <details class="mas">
     <summary>Más detalle<span class="oculto">: Cómo leer esta cifra</span></summary>
@@ -287,7 +289,7 @@
 <section id="metodo" aria-labelledby="h-metodo">
   <h2 id="h-metodo">Método</h2>
   <div class="con-esquema">
-    <p>Cada día comparo el sitio donde estuvo la tortuga con otros 10 sitios cercanos a los que podría haber ido. Si suele estar donde hay más clorofila que en los otros, la estimación sale positiva.</p>
+    <p>Cada día comparo el sitio donde estuvo la tortuga con otros 10 sitios a los que podría haber ido, sorteados alrededor de ese mismo punto. Si suele estar donde hay más clorofila que en los otros, la estimación sale positiva.</p>
       <figure>
         <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Esquema: un punto usado, 10 puntos disponibles y un círculo de unos 55 km"><circle class="radio" cx="110" cy="110" r="96"/><line class="guia" x1="110" y1="110" x2="206" y2="110"/><circle class="disponible" cx="62" cy="52" r="5"/><circle class="disponible" cx="112" cy="38" r="5"/><circle class="disponible" cx="160" cy="70" r="5"/><circle class="disponible" cx="174" cy="86" r="5"/><circle class="disponible" cx="150" cy="168" r="5"/><circle class="disponible" cx="96" cy="182" r="5"/><circle class="disponible" cx="48" cy="150" r="5"/><circle class="disponible" cx="36" cy="100" r="5"/><circle class="disponible" cx="78" cy="118" r="5"/><circle class="disponible" cx="132" cy="92" r="5"/><circle class="usado" cx="110" cy="110" r="7"/><text x="158" y="134" text-anchor="middle">unos 55 km</text></svg>
         <figcaption><span class="s-punto" aria-hidden="true"></span>usado <span class="s-hueco" aria-hidden="true"></span>disponibles</figcaption>
@@ -298,7 +300,7 @@
     <div>
   <ol class="pasos">
     <li><strong>Posiciones.</strong> Tomo una posición por tortuga y día. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.</li>
-    <li><strong>Lo disponible.</strong> Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos de la tortuga. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.</li>
+    <li><strong>Lo disponible.</strong> Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos del sitio donde estaba la tortuga ese mismo día. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.</li>
     <li><strong>Clorofila.</strong> En cada punto calculo la media de 9 días (4 antes y 4 después) en un radio de 5 km. Uso el producto diario de Copernicus Marine con píxeles (celdas de la imagen) de cerca de 1 km y sin huecos rellenados con estimaciones. La ventana de 9 días y el radio de 5 km son decisiones mías; no comparé otras.</li>
     <li><strong>Profundidad.</strong> La añado con la batimetría de EMODnet, para comparar sitios a igual profundidad.</li>
     <li><strong>Modelo.</strong> Un modelo de selección de hábitat compara, para cada día, el sitio usado con los disponibles. El intervalo se calcula con bootstrap: repetir el cálculo 1.000 veces sorteando tortugas enteras.</li>
@@ -313,27 +315,31 @@
   <ul class="limites">
     <li>Son solo 11 tortugas y no se eligieron al azar. No representan a todas.</li>
     <li>La clorofila suele ser más alta cerca de la costa. No se puede separar del todo una cosa de la otra.</li>
-    <li>En otra comprobación, con menos días y 5 de las 11 tortugas, el efecto es prácticamente cero.</li>
+    <li>En otra comprobación, con menos días y solo 5 de las 11 tortugas, el efecto medio es prácticamente cero. Cambia mucho según qué tortugas entran.</li>
     <li>Algunas decisiones del análisis se cerraron después de ver resultados preliminares.</li>
     <li>El resultado dice qué sitios usaron, no por qué.</li>
+    <li>No hay datos de abril a junio, y más de la mitad de los días son de noviembre y diciembre.</li>
+    <li>El lugar de la suelta pudo influir en los primeros días de cada tortuga.</li>
   </ul>
   <details class="mas">
     <summary>Más detalle<span class="oculto">: Límites</span></summary>
     <div>
   <ul class="limites">
     <li>Son 11 tortugas. El intervalo puede incluso quedarse corto.</li>
-    <li>No son una muestra al azar y no representan a todas las tortugas bobas juveniles del Mediterráneo. Dos de ellas se recogieron en el nido y se criaron en cautividad.</li>
-    <li>En un contraste secundario (dos pasos, solo días con dato en el píxel exacto, 5 de las 11 tortugas) el efecto es prácticamente cero (−0,01). «Dos pasos» significa calcular primero cada tortuga por separado y combinar después los resultados.</li>
+    <li>No son una muestra al azar y no representan a todas las tortugas bobas juveniles del Mediterráneo. Seis venían de centros de recuperación, tres de capturas accidentales de pesca y dos se recogieron en el nido y se criaron en cautividad.</li>
+    <li>En un contraste secundario el efecto medio es prácticamente cero (−0,01). Uso solo los 298 días con dato en el píxel exacto y calculo primero cada tortuga por separado, para combinar después los resultados. En ese cálculo solo entran las 5 tortugas con 20 días o más. Sin ese mínimo de días sale 0,12, y con los mismos 298 días el modelo de un solo paso da 0,21. El resultado depende mucho de qué tortugas entran.</li>
     <li>En el ajuste por tortuga del modelo principal, 4 de las 11 salen negativas. No todas se comportan igual, y cada estimación individual es muy imprecisa.</li>
     <li>La clorofila y la cercanía a la costa van juntas. No se pueden separar del todo.</li>
     <li>El resultado describe qué sitios usaron. No dice por qué fueron allí.</li>
     <li>No incluyo la temperatura del mar.</li>
-    <li>Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. El cálculo supone errores iguales en todas direcciones, con tamaños medidos en otra especie, la tortuga carey. El error real puede ser más irregular, así que el efecto podría ser algo mayor. Aun así, esa diferencia es pequeña frente a la incertidumbre del intervalo.</li>
-    <li>Lo disponible se define como un círculo de tamaño fijo. Otra definición podría dar otro tamaño del efecto.</li>
+    <li>Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. Esa cifra es orientativa. El cálculo supone errores iguales en todas direcciones, y el error real es más irregular. Además, usé como media unos tamaños de error medidos en otra especie, la tortuga carey, que en realidad son percentiles 68. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.</li>
+    <li>Lo disponible es un círculo de tamaño fijo alrededor del sitio donde estaba la tortuga ese mismo día, no del sitio donde estaba el día anterior. Compara cada posición con su entorno, no con todo lo que la tortuga podría haber recorrido. Otra definición podría dar otro tamaño del efecto.</li>
     <li>Los 7 días en celdas de tierra, muy costeros, quedan fuera.</li>
     <li>Quedan 14 días dudosos al final de dos seguimientos, un 2 % del total.</li>
     <li>Copernicus retiró el 24 de noviembre de 2026 las versiones de clorofila que usé. Ya no se pueden volver a descargar, y la versión actual da valores distintos.</li>
     <li>El análisis no se registró de antemano: algunas decisiones se cerraron después de ver resultados preliminares. Por eso muestro las variantes.</li>
+    <li>No hay ningún día de abril, mayo ni junio, y 321 de las 624 posiciones diarias (el 51 %) son de noviembre y diciembre. El resultado describe sobre todo el final del año.</li>
+    <li>El día y el lugar de la suelta condicionan dónde estuvo cada tortuga al principio. De las 624 posiciones, 148 (el 24 %) son de las dos primeras semanas tras la suelta. No he comprobado cuánto cambia el resultado sin ellas.</li>
   </ul>
     </div>
   </details>
@@ -387,6 +393,8 @@
     <p>Relieve marino derivado de EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, <a href="https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1">https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1</a>, CC BY 4.0. Modificado: recortado, remuestreado y sombreado. No usar para navegar.</p>
     <p>Licencia CC BY 4.0: <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
     <p>La tortuga, los peces y los fondos ilustrados no son datos. El relieve de EMODnet sí lo es.</p>
+    <h3>Método</h3>
+    <p>El modelo sigue el método de Muff, Signer y Fieberg (2020), <a href="https://doi.org/10.1111/1365-2656.13087">https://doi.org/10.1111/1365-2656.13087</a>. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), <a href="https://doi.org/10.1890/12-1688.1">https://doi.org/10.1890/12-1688.1</a>. Los tamaños del error de Argos son de Hoenner et al. (2012), <a href="https://doi.org/10.1371/journal.pone.0040713">https://doi.org/10.1371/journal.pone.0040713</a>.</p>
     <h3>Código</h3>
     <p>El análisis está hecho con scripts de Python y R.</p>
     <p>Código en <a href="https://github.com/daniel-munoz-dlc/tortuga-boba-habitat">https://github.com/daniel-munoz-dlc/tortuga-boba-habitat</a></p>

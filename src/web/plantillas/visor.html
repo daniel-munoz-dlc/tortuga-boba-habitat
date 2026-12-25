@@ -41,7 +41,7 @@
   </div>
   <a class="a-historia" id="a-historia" href="index.html"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>{{visor.historia}}</a>
   </div>
-  <div class="pie-mapa"><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave"><span class="trama" aria-hidden="true"></span>{{visor.sindatos}}</p><p class="credito"><a href="index.html#fuentes">{{visor.credito}}</a></p></div>
+  <div class="pie-mapa"><div class="leyenda" id="mini-clorofila"><p>{{visor.chl}} (mg/m³)</p><span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤{{n.0.03}}</li><li>{{n.0.3}}</li><li>≥3</li></ul></div><div class="leyenda" id="mini-profundidad" hidden><p>{{visor.prof}} (m)</p><span class="rampa prof" aria-hidden="true"></span><ul class="marcas"><li>0</li><li>{{n.1000}}</li><li>≥{{n.4000}}</li></ul></div><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave"><span class="trama" aria-hidden="true"></span>{{visor.sindatos}}</p><p class="credito"><a href="index.html#fuentes">{{visor.credito}}</a></p></div>
   <p class="aviso-error" id="error" role="status" data-carga="{{mapa.carga}}" data-error="{{mapa.error}}"></p>
 
   <aside class="panel" id="panel" aria-label="{{visor.panel}}" hidden>

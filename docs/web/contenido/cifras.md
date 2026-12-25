@@ -113,7 +113,10 @@ Ojo: las bandas de la curva (200 réplicas) excluyen el 0 en varios puntos, aunq
 | Lo disponible es un círculo fijo | Otra definición podría dar otro tamaño | `inf/modelo.md:99` |
 | Presencias en celdas de tierra fuera | Se pierden 7 días muy costeros | `inf/modelo.md:13`, `:99` |
 | 14 animal-días dudosos al final de dos seguimientos | Un 2 % de las presencias | `docs/datos.md` |
-| Referencias del método sin verificar en los informes | Muff et al. 2020 figura como **[verificar]** en varios; en otro consta verificado en Crossref (C4) | `inf/modelo.md:100`; `inf/modelos-alternativos.md:7` |
+| Referencias del método | Comprobadas en su fuente el 2026-12-25 | `inf/modelo.md`, sección 6; `inf/modelos-alternativos.md`, sección 6 |
+| Meses sin datos | Ningún día de abril a junio; 321 de 624 son de noviembre y diciembre | `web/datos/posiciones.json` |
+| Primeros días tras la suelta | 148 de 624 posiciones son de las dos primeras semanas | `datos_modelo.csv` y fechas de suelta de `inf/telemetria.md`, §2 |
+| Radios de error Argos | Son percentiles 68 y se usaron como medias | Hoenner et al. 2012, tabla 1; `inf/argos-atenuacion.md` |
 | Versiones de clorofila retiradas | El proveedor las retiró el 2026-11-24: no se pueden volver a descargar (comprobado el 2026-12-23). La actual, `202611`, da valores distintos y no se ha usado | `docs/datos.md`; `inf/clorofila.md:16` |
 
 ## 8. Lo que NO se puede decir
@@ -136,15 +139,13 @@ Ojo: las bandas de la curva (200 réplicas) excluyen el 0 en varios puntos, aunq
 
 **C2. Radio de lo disponible.**
 - `inf/clorofila.md:62`: juveniles P5t, P95 = 54,6 km; `inf/sensibilidades.md:48`: P5t_sp usa el de P5t.
-- `inf/modelo.md:99`: «radio P95, 57–69 km». `docs/figuras.md:45`: «a menos de ~55 km». `docs/datos.md`: «~60 km».
+- `inf/modelo.md`: decía «57–69 km»; corregido a «~55 km» el 2026-12-25. `docs/figuras.md:45`: «a menos de ~55 km». `docs/datos.md`: «~60 km».
 - **En la web: «unos 55 km»**, comprobado en los datos (P95 de juveniles en P5t: 54,6 km).
 
 **C3. Qué escenario es el principal.**
 - `inf/clorofila.md:5`: «P5 (principal)».
 - `docs/datos.md` y `inf/modelo.md:8`: principal P5t_sp. `inf/exploratorio.md:5` dice que lo es desde el 2026-10-15, así que `clorofila.md` parece desactualizado.
 
-**C4. Referencia Muff et al. 2020.**
-- `inf/modelo.md:41` y `:100`: «[verificar]».
-- `inf/modelos-alternativos.md:7`: «verificado en Crossref» (doi:10.1111/1365-2656.13087). No lo he vuelto a comprobar.
+**C4. Referencia Muff et al. 2020: resuelta (2026-12-25).** Comprobada en Crossref y PubMed (doi:10.1111/1365-2656.13087); ya no queda ninguna marca de cita sin verificar en los informes.
 
 **No consta:** extensión real (caja) de las presencias de juveniles; número de animales que justificaría una potencia suficiente; talla o peso de los juveniles.

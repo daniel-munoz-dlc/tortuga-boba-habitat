@@ -9,7 +9,8 @@ section { scroll-margin-top: 0; }
 /* la cifra, sobre su punto del intervalo */
 .cifra-pantalla { display: flex; flex-direction: column; min-height: min(80svh, 860px); margin-inline: 0; }
 .cifra-pantalla h2 { margin-inline: var(--margen); max-width: 17em; font-size: clamp(2rem, 4.1vw, 3.6rem); }
-.medida { margin-top: auto; }
+.medida { position: relative; margin-top: auto; }
+.unidad { position: absolute; left: 72%; bottom: calc(194px + 3.6rem); width: min(16em, 25%); font-size: 1.0625rem; line-height: 1.35; }
 .cifra { margin-left: 51.333%; width: max-content; max-width: none; translate: -50% 0; font: 600 clamp(6.5rem, min(23vw, 33svh), 21rem)/.86 var(--titulo); letter-spacing: -.045em; color: var(--acento); font-variant-numeric: lining-nums; }
 .intervalo { display: block; width: 100%; height: 194px; margin-top: 1.1rem; overflow: visible; }
 .cero { stroke: var(--espuma); stroke-width: 3; }
@@ -85,11 +86,11 @@ section { scroll-margin-top: 0; }
 
 /* se dibuja al llegar */
 .espera .traza { clip-path: inset(-20px 100% -20px 0); }
-.espera .est, .espera .cifra, .espera .extremo { opacity: 0; }
+.espera .est, .espera .cifra, .espera .unidad, .espera .extremo { opacity: 0; }
 .dibujar .traza { clip-path: inset(-20px 0 -20px 0); transition: clip-path .7s cubic-bezier(.2, .7, .2, 1); }
-.dibujar .est, .dibujar .cifra, .dibujar .extremo { opacity: 1; transition: opacity .35s .45s; }
+.dibujar .est, .dibujar .cifra, .dibujar .unidad, .dibujar .extremo { opacity: 1; transition: opacity .35s .45s; }
 .medida.dibujar .traza { transition-duration: 1.3s; }
-.medida.dibujar .est, .medida.dibujar .cifra, .medida.dibujar .extremo { transition-delay: .9s; }
+.medida.dibujar .est, .medida.dibujar .cifra, .medida.dibujar .unidad, .medida.dibujar .extremo { transition-delay: .9s; }
 .dibujar tr:nth-child(n+2) :is(.traza, .est) { transition-delay: .3s; }
 .dibujar tr:nth-child(n+3) :is(.traza, .est) { transition-delay: .42s; }
 .dibujar tr:nth-child(n+4) :is(.traza, .est) { transition-delay: .54s; }
@@ -235,6 +236,10 @@ section { scroll-margin-top: 0; }
   .aguas-cabeza .vista { min-height: 240px; margin-top: -1rem; }
   .once { padding-right: 0; }
   .once > div { padding: 0 var(--margen); }
+  /* la lista, pegada al mapa que cambia al tocarla; la leyenda va después */
+  .once figure { display: contents; }
+  .once .lamina { order: -1; }
+  .once figcaption { order: 1; }
   .once figcaption { padding-right: var(--margen); }
   .lamina circle { r: 7px; }
   .con-banco { grid-template-columns: minmax(0, 1fr); margin-right: var(--margen); }
@@ -265,7 +270,8 @@ section { scroll-margin-top: 0; }
   .fuentes p { grid-column: 1; }
   .fuentes h3 + p { padding-top: 0; }
   .pasos > li { margin-left: 1.2em; }
-  .medida { margin-top: 2.5rem; }
+  .medida { margin-top: 1.8rem; }
+  .unidad { position: static; margin: 0 var(--margen) 1.2rem; width: auto; }
   .intervalo .extremo[text-anchor="end"] { transform: translateX(14px); }
   .intervalo .sentido { font-size: .8125rem; }
   .intervalo .sentido[text-anchor="end"] { transform: translateX(8px); }
@@ -286,4 +292,4 @@ section { scroll-margin-top: 0; }
   .lecho .boba { inset: auto 0 60vw; width: 100%; height: 72vw; }
 }
 @media (max-width: 350px) { .intervalo .sentido { display: none; } }
-@media (max-width: 400px) { .lista-once { grid-template-columns: 1fr; } }
+@media (max-width: 400px) { .lista-once button:not([data-tortuga=""]) span { display: none; } }

@@ -172,7 +172,7 @@ def pagina(idioma, nombre="index"):
         "cifra": numero(est, idioma), "lo": numero(lo, idioma), "hi": numero(hi, idioma),
         "x.est": x(est), "x.lo": x(lo), "x.hi": x(hi),
         "filas": "\n".join(fila(*v, idioma) for v in VARIANTES),
-        "limites": "\n".join(f'    <li>{valores[f"lim.{k}"]}</li>' for k in range(1, 14)),
+        "limites": "\n".join(f'    <li>{valores[f"lim.{k}"]}</li>' for k in range(1, 16)),
         "glosario": "\n".join(f'    <div><dt>{valores[k]}</dt><dd>{valores[k + ".def"]}</dd></div>' for k in sorted(
             (k for k in T if k.startswith("glo.") and k + ".def" in T), key=lambda k: T[k][i].lower())),
         "textos": json.dumps(textos_js, ensure_ascii=False).replace("<", "\\u003c"),

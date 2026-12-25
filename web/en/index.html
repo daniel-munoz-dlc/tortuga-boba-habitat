@@ -14,7 +14,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the article’s title and short answer.">
+<meta property="og:image:alt" content="Loggerhead turtle over a map of seabed relief in the western Mediterranean, with the title, the short answer and the data used.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="es" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/es/index.html">
 <link rel="alternate" hreflang="en" href="https://daniel-munoz-dlc.github.io/tortuga-boba-habitat/en/index.html">
@@ -64,6 +64,7 @@
   <div class="mensaje" id="contenido" tabindex="-1">
     <h1>Do turtles follow the food?</h1>
     <p class="respuesta">Perhaps, but we cannot be sure yet.</p>
+    <p class="datos">11 juvenile loggerhead turtles · satellite chlorophyll · western Mediterranean</p>
     <p>There is a positive trend, but it is uncertain: the interval includes “no effect”. That does not show that there is no effect.</p>
     <p class="nota">Chlorophyll is an indicator of ocean productivity, not the turtles’ food.</p>
     <p class="acciones"><a class="boton" href="#resultado">See the result</a></p>
@@ -176,6 +177,7 @@
   <div class="cifra-pantalla">
     <h2 id="h-resultado">A positive trend that cannot be confirmed</h2>
     <div class="medida al-llegar">
+      <p class="unidad">Model coefficient (0 = no effect). It is not a correlation or a probability.</p>
       <p class="cifra">0.47</p>
       <svg class="intervalo" role="img" aria-label="Chart showing the estimated effect of chlorophyll in the main model: 0.47, with a 95% confidence interval from −0.04 to 1.00. The interval crosses zero, which means no effect.">
         <defs><linearGradient id="menos"><stop offset="0" stop-color="#02161d" stop-opacity="0"/><stop offset=".55" stop-color="#02161d" stop-opacity=".25"/><stop offset="1" stop-color="#02161d" stop-opacity=".72"/></linearGradient><radialGradient id="menos-cifra" cx="1" cy=".5" r=".95" gradientTransform="translate(0 .23) scale(1 .54)"><stop offset="0" stop-color="#02161d" stop-opacity=".72"/><stop offset=".5" stop-color="#02161d" stop-opacity=".3"/><stop offset="1" stop-color="#02161d" stop-opacity="0"/></radialGradient></defs>
@@ -194,12 +196,12 @@
         <text class="extremo" x="86.667%" y="122" text-anchor="middle">1.00</text>
       </svg>
     </div>
-    <p class="frase">The 95% confidence interval runs from −0.04 to 1.00 and includes zero, that is, “no effect”.</p>
+    <p class="frase">The 95% confidence interval for the mean effect runs from −0.04 to 1.00 and includes zero, that is, “no effect”.</p>
   </div>
 
   <div class="claro">
     <h3>What it means that it includes “no effect”</h3>
-    <p>The interval brings together the values that fit the data reasonably well. Two possibilities fit here: that chlorophyll has no influence, and that it has quite a lot. So the answer is neither “yes” nor “no”, but “we do not know yet”.</p>
+    <p>The interval brings together the values of the mean effect that fit the data reasonably well. Two possibilities fit here: that, on average, chlorophyll has no influence, and that it has quite a lot. So the answer is neither “yes” nor “no”, but “we do not know yet”. It refers to the average of the 11 turtles: each one may behave differently.</p>
   </div>
   <details class="mas">
     <summary>More detail<span class="oculto">: How to read this number</span></summary>
@@ -287,7 +289,7 @@
 <section id="metodo" aria-labelledby="h-metodo">
   <h2 id="h-metodo">Methods</h2>
   <div class="con-esquema">
-    <p>For each day I compare the place where the turtle was with 10 other nearby places it could have gone to. If it tends to be where there is more chlorophyll than at the others, the estimate comes out positive.</p>
+    <p>For each day I compare the place where the turtle was with 10 other places it could have gone to, drawn at random around that same point. If it tends to be where there is more chlorophyll than at the others, the estimate comes out positive.</p>
       <figure>
         <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Diagram: one used point, 10 available points and a circle of about 55 km"><circle class="radio" cx="110" cy="110" r="96"/><line class="guia" x1="110" y1="110" x2="206" y2="110"/><circle class="disponible" cx="62" cy="52" r="5"/><circle class="disponible" cx="112" cy="38" r="5"/><circle class="disponible" cx="160" cy="70" r="5"/><circle class="disponible" cx="174" cy="86" r="5"/><circle class="disponible" cx="150" cy="168" r="5"/><circle class="disponible" cx="96" cy="182" r="5"/><circle class="disponible" cx="48" cy="150" r="5"/><circle class="disponible" cx="36" cy="100" r="5"/><circle class="disponible" cx="78" cy="118" r="5"/><circle class="disponible" cx="132" cy="92" r="5"/><circle class="usado" cx="110" cy="110" r="7"/><text x="158" y="134" text-anchor="middle">about 55 km</text></svg>
         <figcaption><span class="s-punto" aria-hidden="true"></span>used <span class="s-hueco" aria-hidden="true"></span>available</figcaption>
@@ -298,7 +300,7 @@
     <div>
   <ol class="pasos">
     <li><strong>Positions.</strong> I take one position per turtle per day. I remove 23 days on which one turtle’s tag (the transmitter) appears stationary. The model uses 617 days from 11 turtles.</li>
-    <li><strong>What was available.</strong> For each day I draw 10 random points at sea, within the study area and about 55 km or less from the turtle. They represent the places it could have gone to. There are 6,159 points in total.</li>
+    <li><strong>What was available.</strong> For each day I draw 10 random points at sea, within the study area and about 55 km or less from the place where the turtle was that same day. They represent the places it could have gone to. There are 6,159 points in total.</li>
     <li><strong>Chlorophyll.</strong> At each point I calculate the 9-day mean (4 days before and 4 after) within a radius of 5 km. I use the daily Copernicus Marine product with pixels (image cells) of about 1 km and no gaps filled with estimates. The 9-day window and the 5 km radius are my own choices; I did not compare others.</li>
     <li><strong>Depth.</strong> I add it from the EMODnet bathymetry, so that sites are compared at equal depth.</li>
     <li><strong>Model.</strong> A habitat selection model compares, for each day, the site used with those available. The interval is obtained by bootstrapping: repeating the calculation 1,000 times, resampling whole turtles.</li>
@@ -313,27 +315,31 @@
   <ul class="limites">
     <li>There are only 11 turtles and they were not chosen at random. They do not represent all of them.</li>
     <li>Chlorophyll tends to be higher near the coast. The two cannot be fully separated.</li>
-    <li>In another check, with fewer days and 5 of the 11 turtles, the effect is practically zero.</li>
+    <li>In another check, with fewer days and only 5 of the 11 turtles, the mean effect is practically zero. It changes a lot depending on which turtles are included.</li>
     <li>Some decisions in the analysis were settled after seeing preliminary results.</li>
     <li>The result says which sites they used, not why.</li>
+    <li>There are no data from April to June, and more than half of the days are from November and December.</li>
+    <li>The place of release may have influenced each turtle’s first days.</li>
   </ul>
   <details class="mas">
     <summary>More detail<span class="oculto">: Limitations</span></summary>
     <div>
   <ul class="limites">
     <li>There are 11 turtles. The interval may even be too narrow.</li>
-    <li>They are not a random sample and do not represent all juvenile loggerhead turtles in the Mediterranean. Two of them were collected at the nest and raised in captivity.</li>
-    <li>In a secondary analysis (two-step, only days with data in the exact pixel, 5 of the 11 turtles) the effect is practically zero (−0.01). “Two-step” means estimating each turtle separately first and then combining the results.</li>
+    <li>They are not a random sample and do not represent all juvenile loggerhead turtles in the Mediterranean. Six came from rescue centres, three from fishing bycatch, and two were collected at the nest and raised in captivity.</li>
+    <li>In a secondary analysis the mean effect is practically zero (−0.01). I use only the 298 days with data in the exact pixel and estimate each turtle separately first, then combine the results. Only the 5 turtles with 20 days or more enter that calculation. Without that minimum number of days it gives 0.12, and with the same 298 days the one-step model gives 0.21. The result depends heavily on which turtles are included.</li>
     <li>In the per-turtle estimates of the main model, 4 of the 11 are negative. They do not all behave in the same way, and each individual estimate is very imprecise.</li>
     <li>Chlorophyll and proximity to the coast go together. They cannot be fully separated.</li>
     <li>The result describes which sites they used. It does not say why they went there.</li>
     <li>I do not include sea temperature.</li>
-    <li>Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. The calculation assumes errors that are equal in all directions, with sizes measured in another species, the hawksbill turtle. The real error may be more irregular, so the effect could be somewhat larger. Even so, that difference is small compared with the uncertainty of the interval.</li>
-    <li>What was available is defined as a circle of fixed size. Another definition could give a different effect size.</li>
+    <li>Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. That figure is only indicative. The calculation assumes errors that are equal in all directions, and the real error is more irregular. I also treated as means some error sizes measured in another species, the hawksbill turtle, which are in fact 68th percentiles. Even so, the difference is small compared with the uncertainty of the interval.</li>
+    <li>What was available is a circle of fixed size around the place where the turtle was that same day, not around where it was the day before. It compares each position with its surroundings, not with everywhere the turtle could have travelled. Another definition could give a different effect size.</li>
     <li>The 7 days on land cells, all very close to the coast, are excluded.</li>
     <li>Fourteen doubtful days remain at the end of two tracks, 2% of the total.</li>
     <li>On 24 November 2026, Copernicus withdrew the chlorophyll versions I used. They can no longer be downloaded, and the current version gives different values.</li>
     <li>The analysis was not preregistered: some decisions were settled after seeing preliminary results. This is why I show the variants.</li>
+    <li>There are no days from April, May or June, and 321 of the 624 daily positions (51%) are from November and December. The result mainly describes the end of the year.</li>
+    <li>The day and place of release influence where each turtle was at first. Of the 624 positions, 148 (24%) are from the first two weeks after release. I have not checked how much the result changes without them.</li>
   </ul>
     </div>
   </details>
@@ -387,6 +393,8 @@
     <p>Seabed relief derived from EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, <a href="https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1">https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1</a>, CC BY 4.0. Modified: cropped, resampled and hillshaded. Not to be used for navigation.</p>
     <p>CC BY 4.0 licence: <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
     <p>The turtle, the fish and the illustrated backgrounds are not data. The EMODnet relief is.</p>
+    <h3>Methods</h3>
+    <p>The model follows the method of Muff, Signer and Fieberg (2020), <a href="https://doi.org/10.1111/1365-2656.13087">https://doi.org/10.1111/1365-2656.13087</a>. How availability is defined affects the result: see Northrup et al. (2013), <a href="https://doi.org/10.1890/12-1688.1">https://doi.org/10.1890/12-1688.1</a>. The Argos error sizes are from Hoenner et al. (2012), <a href="https://doi.org/10.1371/journal.pone.0040713">https://doi.org/10.1371/journal.pone.0040713</a>.</p>
     <h3>Code</h3>
     <p>The analysis was carried out with Python and R scripts.</p>
     <p>Code at <a href="https://github.com/daniel-munoz-dlc/tortuga-boba-habitat">https://github.com/daniel-munoz-dlc/tortuga-boba-habitat</a></p>
