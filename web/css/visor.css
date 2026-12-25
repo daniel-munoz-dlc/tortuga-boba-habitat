@@ -46,6 +46,7 @@ h4 small { font-size: 1em; font-weight: 400; color: var(--suave); }
 .clave { padding: .1rem .5rem; white-space: nowrap; background: #f4f9f9e6; }
 .credito { padding: .1rem .5rem; background: #f4f9f9e6; pointer-events: auto; }
 .credito a { display: inline-block; padding: .15rem 0; }
+.ver-leyenda, .en-ordenador, .abre-panel, .equis { display: none; } /* solo con el panel abajo */
 .aviso-error { position: absolute; left: 74px; top: 72px; padding: .6rem 1rem; background: #fff; }
 .aviso-error:empty { display: none; }
 
@@ -144,19 +145,34 @@ th:first-child { text-align: left; }
 
 /* misma condición que HOJA en js/visor.js */
 @media (max-width: 900px) and (orientation: portrait) {
-  .visor { --hoja: 47%; }
-  .visor .barra { min-height: 0; }
+  .visor { --hoja: 55%; }
+  .visor .barra { min-height: 56px; }
   .panel { top: auto; bottom: 0; width: 100%; height: var(--hoja); border: solid var(--linea); border-width: 1px 0 0; }
-  .plegado { --hoja: 51px; }
-  .plegado .panel { bottom: 0; }
-  .plegar { padding: 0 var(--margen); }
+  .plegado { --hoja: 0px; }
+  .plegado .panel { display: none; } /* cerrado no se ve nada: se abre con el botón de la columna */
+  .abre-panel { display: block; }
+  .abre-panel[aria-expanded="true"] { background: #dcebec; }
+  .plegar .accion { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* a la vista, la X */
+  .equis { display: block; flex: none; width: 44px; height: 44px; margin-right: -12px; padding: 12px; fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+  .plegar { position: relative; min-height: 56px; padding: 8px var(--margen) 0; touch-action: none; } /* se cierra tocando o deslizando hacia abajo */
+  .plegar::before { content: ""; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--linea); }
   .cuerpo { padding: 1rem var(--margen) 1.5rem; }
   .pie-mapa { bottom: calc(var(--hoja) + 8px); }
   .cuerpo h1, #h-punto { font-size: 1.6rem; }
   .esquina { left: 10px; top: 10px; }
-  .a-historia { min-height: 42px; font-size: .9375rem; }
-  .zoom button { width: 40px; height: 40px; padding: 10px; }
+  .a-historia { min-height: 44px; font-size: .9375rem; }
   .pie-mapa { left: 10px; right: 10px; justify-content: space-between; font-size: .8125rem; }
+  .visor:not(.plegado) .pie-mapa { left: 66px; } /* con poco mapa, al lado de la columna de botones */
+  .ver-leyenda { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .8rem; font: 600 .9375rem/1.2 var(--texto); color: var(--tinta); background: #fff; border: 1px solid var(--linea); cursor: pointer; pointer-events: auto; }
+  .ver-leyenda::after { content: ""; width: 7px; height: 7px; margin-top: 4px; border: solid var(--tinta); border-width: 2px 0 0 2px; rotate: 45deg; }
+  .ver-leyenda[aria-expanded="true"]::after { margin-top: -4px; rotate: 225deg; }
+  .ver-leyenda[aria-expanded="false"] ~ :is(.leyenda, .clave) { display: none; }
+  .regla { order: 1; margin-left: auto; }
+  .credito { order: 2; }
+  .leyenda, .clave { order: -1; }
+  .plegado .en-ordenador { position: absolute; left: 66px; top: 62px; display: flex; align-items: center; max-width: calc(100% - 76px); padding-left: .8rem; font-size: .875rem; line-height: 1.25; background: #fff; border: 1px solid var(--linea); }
+  .en-ordenador button { flex: none; width: 44px; height: 44px; padding: 14px; background: none; border: 0; cursor: pointer; }
+  .en-ordenador svg { display: block; fill: none; stroke: var(--tinta); stroke-width: 2.5; }
 }
 @media (max-width: 900px) and (orientation: landscape) { .visor { --panel: min(25.5rem, 50vw); } }
 @media (max-height: 500px) { .visor .barra { min-height: 46px; } .cuerpo { padding-top: .8rem; } .zoom { grid-auto-flow: column; } .zoom button + button { border-top: 0; } }

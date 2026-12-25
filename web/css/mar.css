@@ -102,6 +102,14 @@ section { scroll-margin-top: 0; }
 .dibujar tr:nth-child(n+10) :is(.traza, .est) { transition-delay: 1.26s; }
 .dibujar tr:nth-child(n+11) :is(.traza, .est) { transition-delay: 1.38s; }
 
+/* textos largos que en el móvil empiezan plegados (js/movil.js); en pantallas anchas van abiertos y sin botón */
+.plegable > summary { display: none; }
+@media (max-width: 760px) {
+  .plegable > summary { display: list-item; position: relative; width: max-content; max-width: 100%; margin-top: 1.4rem; padding: .7rem 1.1rem; font-weight: 600; border: 1px solid #b5d5d5a0; cursor: pointer; }
+  .plegable[open] > summary { margin-bottom: 1.4rem; }
+}
+@media (max-width: 760px) and (scripting: none) { .plegable > summary { display: none; } }
+
 /* aguas iluminadas: las 11 tortugas */
 .aguas { padding: 0 0 clamp(3rem, 9vh, 6rem); background: linear-gradient(#062833, #0b4453 9%, #0d5262 30%, #0b4553 62%, #062833); }
 .aguas-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
@@ -181,11 +189,8 @@ section { scroll-margin-top: 0; }
 .pausa .a, .pausa.parado .p { display: none; }
 .pausa.parado .a { display: block; }
 .pausa[hidden] { display: none; }
-/* en el móvil no hay margen libre abajo y tapaba el texto: va bajo el menú, sobre el mapa de la portada, y al bajar se esconde y vuelve con él */
-@media (max-width: 760px) {
-  .pausa { top: calc(var(--alto-barra) + 12px); bottom: auto; transition: opacity .2s; }
-  body:has(.barra.escondida) .pausa:not(:focus-visible) { opacity: 0; pointer-events: none; }
-}
+/* en el móvil no hay margen libre y tapaba el texto: se queda en la portada, sobre el mapa; más abajo, la pausa está en el menú */
+@media (max-width: 760px) { .pausa { position: absolute; top: calc(var(--alto-barra) + 12px); bottom: auto; } }
 .sedimento > section { width: var(--col); margin-inline: auto; padding-top: clamp(4rem, 13vh, 8rem); }
 .sedimento h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
 .sedimento p { overflow-wrap: anywhere; }

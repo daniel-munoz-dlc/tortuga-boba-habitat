@@ -3,8 +3,8 @@
 import { cargarTortuga, ruta, tactil } from './boba.js';
 import { movimiento } from './movimiento.js';
 
-// ---- gráficos: sin JavaScript o con movimiento reducido se ven completos desde el principio
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// ---- gráficos: sin JavaScript, con movimiento reducido o en el móvil (donde dejaban la pantalla vacía) se ven completos desde el principio
+if (!matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)').matches) {
   const llegada = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('dibujar'); llegada.unobserve(e.target); }
   }), { threshold: 0.3 });

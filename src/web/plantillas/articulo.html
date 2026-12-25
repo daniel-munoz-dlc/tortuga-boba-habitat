@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../css/mar.css">
 <script type="importmap">{{importmap}}</script>
 <script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/movil.js"></script>
 <script type="module" src="../js/tortuga.js"></script>
 <script type="module" src="../js/once.js"></script>
 <script type="module" src="../js/barra.js"></script>
@@ -308,6 +309,8 @@
 <section id="fuentes" aria-labelledby="h-fuentes">
   <h2 id="h-fuentes">{{fue.titulo}}</h2>
   <p>{{fue.simple}}</p>
+  <details class="plegable" open>
+    <summary>{{mas.detalle}}<span class="oculto">: {{fue.titulo}}</span></summary>
   <div class="fuentes">
     <h3>{{fue.posiciones}}</h3>
     <p>{{fue.vliz}}</p>
@@ -329,6 +332,7 @@
     <h3>{{fue.licencia.titulo}}</h3>
     <p>{{fue.propia}}</p>
   </div>
+  </details>
 </section>
 </div>
 </main>
@@ -336,9 +340,12 @@
 <footer class="creditos">
   <section id="privacidad" aria-labelledby="h-privacidad">
     <h2 id="h-privacidad">{{priv.titulo}}</h2>
+    <details class="plegable" open>
+    <summary>{{mas.detalle}}<span class="oculto">: {{priv.titulo}}</span></summary>
     <p>{{priv.web}}</p>
     <p>{{priv.github}}</p>
     <p>{{priv.contacto}}</p>
+    </details>
   </section>
   <p>{{autor}}. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a></p>
   <p lang="en">{{credito.copernicus}}</p>

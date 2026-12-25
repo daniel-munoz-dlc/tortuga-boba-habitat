@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/visor.css">
 <script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/movil.js"></script>
 <script type="module" src="../js/historia.js"></script>
 <script type="module" src="../js/visor.js"></script>
 </head>
@@ -38,14 +39,16 @@
     <button type="button" id="acercar" aria-label="{{visor.acercar}}" title="{{visor.acercar}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button>
     <button type="button" id="alejar" aria-label="{{visor.alejar}}" title="{{visor.alejar}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
     <button type="button" id="encuadrar" aria-label="{{visor.encuadrar}}" title="{{visor.encuadrar}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+    <button type="button" class="abre-panel" id="abre-panel" aria-label="{{visor.panel}}" title="{{visor.panel}}" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h2.4M7 4h11M2 10h2.4M7 10h11M2 16h2.4M7 16h11"/></svg></button>
   </div>
   <a class="a-historia" id="a-historia" href="index.html"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>{{visor.historia}}</a>
   </div>
-  <div class="pie-mapa"><div class="leyenda" id="mini-clorofila"><p>{{visor.chl}} (mg/m³)</p><span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤{{n.0.03}}</li><li>{{n.0.3}}</li><li>≥3</li></ul></div><div class="leyenda" id="mini-profundidad" hidden><p>{{visor.prof}} (m)</p><span class="rampa prof" aria-hidden="true"></span><ul class="marcas"><li>0</li><li>{{n.1000}}</li><li>≥{{n.4000}}</li></ul></div><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave"><span class="trama" aria-hidden="true"></span>{{visor.sindatos}}</p><p class="credito"><a href="index.html#fuentes">{{visor.credito}}</a></p></div>
+  <div class="pie-mapa" id="pie-mapa"><button type="button" class="ver-leyenda" id="ver-leyenda" aria-expanded="false" aria-controls="mini-clorofila mini-profundidad clave">{{visor.leyenda}}</button><div class="leyenda" id="mini-clorofila"><p>{{visor.chl}} (mg/m³)</p><span class="rampa" aria-hidden="true"></span><ul class="marcas"><li>≤{{n.0.03}}</li><li>{{n.0.3}}</li><li>≥3</li></ul></div><div class="leyenda" id="mini-profundidad" hidden><p>{{visor.prof}} (m)</p><span class="rampa prof" aria-hidden="true"></span><ul class="marcas"><li>0</li><li>{{n.1000}}</li><li>≥{{n.4000}}</li></ul></div><p class="regla" aria-hidden="true"><span id="regla"></span></p><p class="clave" id="clave"><span class="trama" aria-hidden="true"></span>{{visor.sindatos}}</p><p class="credito"><a href="index.html#fuentes">{{visor.credito}}</a></p></div>
+  <p class="en-ordenador" id="en-ordenador" hidden>{{visor.ordenador}}<button type="button" id="cerrar-ordenador" aria-label="{{visor.ordenador.cerrar}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></p>
   <p class="aviso-error" id="error" role="status" data-carga="{{mapa.carga}}" data-error="{{mapa.error}}"></p>
 
   <aside class="panel" id="panel" aria-label="{{visor.panel}}" hidden>
-    <button type="button" class="plegar" id="plegar" aria-expanded="true" aria-controls="cuerpo"><span id="resumen"></span><span class="accion" data-ocultar="{{visor.ocultar}}" data-mostrar="{{visor.mostrar}}">{{visor.ocultar}}</span></button>
+    <button type="button" class="plegar" id="plegar" aria-expanded="true" aria-controls="cuerpo"><span id="resumen"></span><span class="accion" data-ocultar="{{visor.ocultar}}" data-mostrar="{{visor.mostrar}}">{{visor.ocultar}}</span><svg class="equis" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
     <div class="cuerpo" id="cuerpo">
       <section id="v-lista" aria-labelledby="h-visor">
         <h1 id="h-visor">{{visor.titulo}}</h1>

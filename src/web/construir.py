@@ -166,6 +166,8 @@ def pagina(idioma, nombre="index"):
         "idioma": idioma, "og": ("es_ES", "en_GB")[i], "importmap": IMPORTMAP,
         "huella": huella(IMPORTMAP), "transicion": TRANSICION, "huella.transicion": huella(TRANSICION),
         "barra": (plantillas / "barra.html").read_text(encoding="utf-8").rstrip("\n"),
+        # solo el artículo tiene animaciones que parar
+        "pausa.menu": '        <li class="solo-menu"><button type="button" id="pausa-menu" hidden></button></li>\n' if nombre == "index" else "",
         "articulo": "" if nombre == "index" else "index.html",
         "aqui.articulo": aqui if nombre == "index" else "", "aqui.visor": aqui if nombre == "visor" else "",
         "idiomas": "".join(

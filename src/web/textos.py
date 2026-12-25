@@ -26,6 +26,8 @@ T = {
     "nav.metodo": ("Método", "Methods"),
     "nav.fuentes": ("Fuentes", "Sources"),
     "nav.visor": ("Visor de datos", "Data viewer"),
+    "nav.corto": ("Tortugas y clorofila", "Turtles and chlorophyll"),
+    "nav.menu": ("Menú", "Menu"),
     "nav.idioma": ("Idioma", "Language"),
     "mov.activar": ("Activar el movimiento", "Turn motion on"),
     "mov.pausar": ("Pausar el movimiento", "Pause motion"),
@@ -167,6 +169,9 @@ T = {
     "visor.panel": ("Tortugas y datos", "Turtles and data"),
     "visor.ocultar": ("Ocultar panel", "Hide panel"),
     "visor.mostrar": ("Mostrar panel", "Show panel"),
+    "visor.leyenda": ("Leyenda", "Legend"),
+    "visor.ordenador": ("Se explora mejor en un ordenador", "Easier to explore on a computer"),
+    "visor.ordenador.cerrar": ("Cerrar el aviso", "Close this notice"),
     "visor.lista.ayuda": ("Marca las que quieras ver. Toca un nombre para destacar esa tortuga.",
                           "Tick the ones you want to see. Tap a name to highlight that turtle."),
     "visor.nombres": ("Los nombres son los del conjunto de datos original.",
@@ -605,6 +610,7 @@ NUEVOS = {
     "visor.metros", "visor.origen", "visor.peso", "visor.prof", "visor.punto", "visor.puntos", "visor.recto",
     "visor.seguimiento", "visor.sexo", "visor.siguiente", "visor.sindato", "visor.sindatos", "visor.sinjs", "visor.tabla",
     "visor.titulo", "visor.toca", "visor.usada",
+    "nav.corto", "nav.menu", "visor.leyenda", "visor.ordenador", "visor.ordenador.cerrar",
 }
 
 # Gráfico de variantes: clave de la etiqueta, estimación, extremo inferior, extremo superior (como en el informe).

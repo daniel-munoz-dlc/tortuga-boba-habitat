@@ -30,6 +30,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .barra { position: relative; z-index: 3; display: flex; align-items: center; gap: 1.75rem; min-height: 76px; padding: 0 var(--margen); }
 .barra .sitio { margin-right: auto; padding: .3rem 0; font-weight: 600; text-decoration: none; }
+.barra .corto, .abre-menu, .solo-menu { display: none; }
 .barra ul { display: flex; gap: clamp(1rem, 2vw, 1.9rem); padding: 0; list-style: none; }
 .barra li a { display: block; padding: .6rem 0; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .barra li a:hover { border-color: var(--bruma); }
@@ -48,13 +49,35 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 1080px) { .barra .sitio { display: none; } .barra nav { margin-right: auto; } }
 @media (max-width: 760px) {
-  .barra { flex-wrap: wrap; justify-content: flex-end; gap: 0 1rem; padding-top: .3rem; }
-  .barra nav { order: 1; width: 100%; margin: 0; }
-  .barra .sitio { display: block; font-size: .9375rem; }
-  .barra .articulo { display: none; } /* el título, arriba, ya lleva al artículo */
-  .barra ul { justify-content: space-between; gap: .5rem; font-size: clamp(.84rem, 4.1vw, 1rem); }
+  /* una sola fila: título corto, idiomas y botón que despliega los enlaces (js/movil.js) */
+  .barra { gap: .4rem; min-height: 56px; padding-right: calc(var(--margen) - 11px); }
+  .barra .sitio { display: block; padding: .7rem 0; font-size: .9375rem; white-space: nowrap; }
+  .barra .largo { display: none; }
+  .barra .corto { display: inline; }
+  .idiomas { gap: 0; }
+  .idiomas a { min-width: 44px; text-align: center; }
+  .abre-menu { display: block; flex: none; width: 44px; height: 44px; padding: 11px; background: none; border: 0; cursor: pointer; }
+  .abre-menu svg { display: block; fill: none; stroke: var(--espuma); stroke-width: 2; }
+  .abre-menu .aspa, .abierta .abre-menu .rayas { display: none; }
+  .abierta .abre-menu .aspa { display: inline; }
+  .barra.abierta { background: var(--abismo); }
+  .barra nav { display: none; position: absolute; inset: 100% 0 auto; margin: 0; padding: 0 var(--margen) .6rem; background: var(--abismo); }
+  .barra.abierta nav { display: block; }
+  .barra ul { flex-direction: column; gap: 0; }
+  .barra li { display: block; border-top: 1px solid #b5d5d54d; }
+  .barra li a, #pausa-menu { width: max-content; padding: .75rem 0; }
+  #pausa-menu { font: inherit; color: var(--bruma); background: none; border: 0; cursor: pointer; }
+  #pausa-menu[hidden] { display: none; }
 }
-@media (max-width: 350px) { .barra { column-gap: .4rem; } .barra .sitio { font-size: .8rem; } .idiomas a { padding-inline: .35rem; } }
+@media (max-width: 350px) { .barra { gap: .2rem; } .barra .sitio { font-size: .8rem; } }
+/* sin JavaScript no hay botón: los enlaces, siempre a la vista */
+@media (max-width: 760px) and (scripting: none) {
+  .abre-menu, .solo-menu { display: none; }
+  .barra { flex-wrap: wrap; padding-top: .3rem; }
+  .barra nav { display: block; position: static; order: 1; width: 100%; padding: 0; background: none; }
+  .barra ul { flex-flow: row wrap; gap: 0 1rem; }
+  .barra li { border: 0; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Paso entre páginas: mejora opcional; se activa en la cabecera de cada página (TRANSICION en src/web/construir.py). */
 @media (prefers-reduced-motion: no-preference) { .barra { view-transition-name: barra; } }

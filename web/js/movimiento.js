@@ -2,6 +2,7 @@
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const oyentes = [];
 const boton = document.getElementById('pausa');
+const enMenu = document.getElementById('pausa-menu'); // en el móvil el botón se queda en la portada: más abajo se usa este
 let fallos = 0;
 
 export const movimiento = {
@@ -9,7 +10,7 @@ export const movimiento = {
   activo: !quieto.matches && !navigator.connection?.saveData,
   cambiar(si) { this.activo = si; oyentes.forEach((f) => f(si)); },
   alCambiar(f) { oyentes.push(f); f(this.activo); },
-  fallar() { fallos += 1; if (fallos === 2) boton.hidden = true; }, // ni la portada ni el resto pueden moverse: sobra el botón
+  fallar() { fallos += 1; if (fallos === 2) { boton.hidden = true; enMenu.hidden = true; } }, // ni la portada ni el resto pueden moverse: sobra el botón
 };
 quieto.addEventListener('change', () => { if (quieto.matches) movimiento.cambiar(false); });
 
@@ -17,7 +18,10 @@ movimiento.alCambiar((si) => {
   const texto = si ? document.body.dataset.pausar : document.body.dataset.activar;
   boton.setAttribute('aria-label', texto);
   boton.title = texto;
+  enMenu.textContent = texto;
   boton.classList.toggle('parado', !si);
 });
-boton.hidden = false;
-boton.addEventListener('click', () => movimiento.cambiar(!movimiento.activo));
+for (const b of [boton, enMenu]) {
+  b.hidden = false;
+  b.addEventListener('click', () => movimiento.cambiar(!movimiento.activo));
+}

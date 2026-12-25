@@ -1,13 +1,14 @@
   <header class="barra">
-    <a class="sitio" href="index.html">{{portada.titulo}}</a>
-    <nav aria-label="{{nav.etiqueta}}">
+    <a class="sitio" href="index.html"><span class="largo">{{portada.titulo}}</span><span class="corto">{{nav.corto}}</span></a>
+    <nav id="menu" aria-label="{{nav.etiqueta}}">
       <ul>
         <li class="articulo"><a href="index.html"{{aqui.articulo}}>{{nav.articulo}}</a></li>
         <li><a href="{{articulo}}#resultado">{{nav.resultado}}</a></li>
         <li><a href="{{articulo}}#metodo">{{nav.metodo}}</a></li>
         <li><a href="{{articulo}}#fuentes">{{nav.fuentes}}</a></li>
         <li><a href="visor.html"{{aqui.visor}}>{{nav.visor}}</a></li>
-      </ul>
+{{pausa.menu}}      </ul>
     </nav>
     <div class="idiomas" role="group" aria-label="{{nav.idioma}}">{{idiomas}}</div>
+    <button type="button" class="abre-menu" id="abre-menu" aria-label="{{nav.menu}}" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="rayas" d="M2 5h16M2 10h16M2 15h16"/><path class="aspa" d="M4 4l12 12M16 4 4 16"/></svg></button>
   </header>

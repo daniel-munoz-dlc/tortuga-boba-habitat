@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../css/mar.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
 <script type="module" src="../js/idioma.js"></script>
+<script type="module" src="../js/movil.js"></script>
 <script type="module" src="../js/tortuga.js"></script>
 <script type="module" src="../js/once.js"></script>
 <script type="module" src="../js/barra.js"></script>
@@ -40,17 +41,19 @@
 <body data-pausar="Pausar el movimiento" data-activar="Activar el movimiento">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="barra">
-    <a class="sitio" href="index.html">¿Siguen las tortugas a la comida?</a>
-    <nav aria-label="Principal">
+    <a class="sitio" href="index.html"><span class="largo">¿Siguen las tortugas a la comida?</span><span class="corto">Tortugas y clorofila</span></a>
+    <nav id="menu" aria-label="Principal">
       <ul>
         <li class="articulo"><a href="index.html" aria-current="page">Artículo</a></li>
         <li><a href="#resultado">Resultado</a></li>
         <li><a href="#metodo">Método</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
         <li><a href="visor.html">Visor de datos</a></li>
+        <li class="solo-menu"><button type="button" id="pausa-menu" hidden></button></li>
       </ul>
     </nav>
     <div class="idiomas" role="group" aria-label="Idioma"><a href="../es/index.html" lang="es" hreflang="es" data-idioma="es" aria-current="true"><span aria-hidden="true">ES</span><span class="oculto">Español</span></a><a href="../en/index.html" lang="en" hreflang="en" data-idioma="en"><span aria-hidden="true">EN</span><span class="oculto">English</span></a></div>
+    <button type="button" class="abre-menu" id="abre-menu" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="rayas" d="M2 5h16M2 10h16M2 15h16"/><path class="aspa" d="M4 4l12 12M16 4 4 16"/></svg></button>
   </header>
 <main>
 <div class="portada">
@@ -383,6 +386,8 @@
 <section id="fuentes" aria-labelledby="h-fuentes">
   <h2 id="h-fuentes">Fuentes y créditos</h2>
   <p>Todos los datos son públicos. Las posiciones las publica VLIZ, la clorofila viene de Copernicus Marine y el relieve del fondo, de EMODnet. Aquí están las citas y licencias completas.</p>
+  <details class="plegable" open>
+    <summary>Más detalle<span class="oculto">: Fuentes y créditos</span></summary>
   <div class="fuentes">
     <h3>Posiciones</h3>
     <p>Posiciones de tortugas: derivadas del conjunto «Satellite-tracking of loggerhead sea turtles tracked from western Mediterranean», archivo del 14-06-2023, Flanders Marine Institute (VLIZ), <a href="https://doi.org/10.15468/fn5tgw">https://doi.org/10.15468/fn5tgw</a>, y Abalo-Morla et al. (2022), <a href="https://doi.org/10.1016/j.dib.2022.108432">https://doi.org/10.1016/j.dib.2022.108432</a>. Fuente bajo CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>); su ficha anota además ODbL. Modificado: filtrado de posiciones, una por animal y día, solo juveniles. El mapa y el visor contienen información de <a href="../datos/posiciones.json">posiciones.json</a> y <a href="../datos/visor.json">visor.json</a>, disponibles bajo ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>).</p>
@@ -404,6 +409,7 @@
     <h3>Licencia</h3>
     <p>Los textos, las imágenes y la tortuga de esta web están bajo CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Autor: Daniel Muñoz de la Cámara. Los mapas y los datos conservan además la licencia y la atribución de sus fuentes, indicadas arriba. Las imágenes con posiciones contienen información de posiciones.json, disponible bajo ODbL 1.0 (<a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>). El código propio está bajo la licencia MIT.</p>
   </div>
+  </details>
 </section>
 </div>
 </main>
@@ -411,9 +417,12 @@
 <footer class="creditos">
   <section id="privacidad" aria-labelledby="h-privacidad">
     <h2 id="h-privacidad">Privacidad</h2>
+    <details class="plegable" open>
+    <summary>Más detalle<span class="oculto">: Privacidad</span></summary>
     <p>Esta web no usa cookies ni analítica, y no tiene formularios ni cuentas. Si eliges idioma con los botones, tu navegador lo recuerda. Al abrir el visor, también guarda por dónde ibas en el artículo, hasta que cierras la pestaña. Esos datos no salen de tu dispositivo y puedes borrarlos desde el navegador.</p>
     <p>La web está alojada en GitHub Pages. GitHub registra la dirección IP de cada visitante por seguridad y es responsable de ese registro. GitHub no indica un plazo concreto de conservación. Puede tratar los datos fuera de la Unión Europea, también en Estados Unidos, con las garantías que explica en su declaración de privacidad: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></p>
     <p>Responsable de esta web: Daniel Muñoz de la Cámara. Contacto: LinkedIn, <a href="https://www.linkedin.com/in/daniel-munoz-dlc/">https://www.linkedin.com/in/daniel-munoz-dlc/</a>. Si me escribes, uso tu nombre, tu perfil y tu mensaje solo para responderte. La base es mi interés legítimo en contestar a quien me escribe. El mensaje pasa por LinkedIn, que trata esos datos según su propia política de privacidad. Yo los conservo mientras dure la conversación. Puedes pedirme acceder a ellos, corregirlos, borrarlos, limitar su uso u oponerte. Para el registro de GitHub, dirígete a GitHub. También puedes reclamar ante la Agencia Española de Protección de Datos: <a href="https://www.aepd.es/">https://www.aepd.es/</a></p>
+    </details>
   </section>
   <p>Daniel Muñoz de la Cámara. <a href="https://www.linkedin.com/in/daniel-munoz-dlc/" rel="me noopener">LinkedIn</a></p>
   <p lang="en">Generated using E.U. Copernicus Marine Service Information; <a href="https://doi.org/10.48670/moi-00299">https://doi.org/10.48670/moi-00299</a>; <a href="https://doi.org/10.48670/moi-00300">https://doi.org/10.48670/moi-00300</a></p>

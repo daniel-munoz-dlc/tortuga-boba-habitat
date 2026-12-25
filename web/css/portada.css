@@ -4,7 +4,7 @@ html { --alto-barra: 76px; scroll-padding-top: var(--alto-barra); }
 .barra.sigue { position: fixed; transition: translate .28s ease-out, background-color .2s; }
 .barra.bajada { background: var(--abismo); }
 .barra.escondida { translate: 0 -100%; }
-@media (max-width: 760px) { html { --alto-barra: 98px; } }
+@media (max-width: 760px) { html { --alto-barra: 56px; } }
 @media (prefers-reduced-motion: reduce) { .barra.sigue { transition: none; } } /* aparece y desaparece sin deslizarse */
 @media print { .barra.sigue { position: absolute; translate: none; } }
 
@@ -47,8 +47,8 @@ h1 { font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 5.6rem); max-width: min(9.5em,
 }
 @media (max-width: 760px) {
   .portada { min-height: 0; }
-  .fondo::after { background: linear-gradient(#062833f0 85px, #06283300 125px), linear-gradient(#06283300 90vw, #062833 118vw); }
-  .tortuga { position: relative; inset: auto; translate: none; width: 70vw; margin: calc(81.5vw - 130px) 4vw -6vw auto; }
+  .fondo::after { background: linear-gradient(#062833f0 40px, #06283300 90px), linear-gradient(#06283300 90vw, #062833 118vw); }
+  .tortuga { position: relative; inset: auto; translate: none; width: 70vw; margin: calc(81.5vw - 88px) 4vw -6vw auto; }
   .mensaje > *, h1 { max-width: none; }
   .mensaje { margin-top: 0; padding-top: 0; padding-bottom: 1.5rem; }
   .control { position: static; padding: 0 var(--margen) 2rem; }

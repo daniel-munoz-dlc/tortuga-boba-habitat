@@ -99,7 +99,9 @@ async function iniciar() {
   const TODO = [-5.6, 11.9, 35.1, 42.9];
   const minimo = () => encaje(TODO).s * 0.8;
   function sujetar(v) {
-    return { x: entre(v.x, TODO[0], TODO[1]), y: entre(v.y, TODO[2], TODO[3]), s: entre(v.s, minimo(), 1100) };
+    const s = entre(v.s, minimo(), 1100);
+    const techo = HOJA.matches ? AMPLIA.norte - (zona.h / 2 + zona.y) / s : Infinity; // pantalla alta: el mapa llega hasta arriba
+    return { x: entre(v.x, TODO[0], TODO[1]), y: entre(Math.min(v.y, techo), TODO[2], TODO[3]), s };
   }
   function poner(v) { Object.assign(vista, sujetar(v)); pintar(); }
   function volar(v, saltar = false) {
@@ -192,7 +194,8 @@ async function iniciar() {
   // ---- dibujo
   const visibles = () => animales.filter((a) => !estado.ocultas.has(a.nombre));
   const elegidaAhora = () => estado.tortuga?.nombre ?? estado.destacada;
-  const radio = () => entre(3.4 + (vista.s - 25) / 38, 3.6, 8) * (TACTIL.matches ? 1.08 : 1);
+  const radio = () => (HOJA.matches ? entre(2.5 + (vista.s - 25) / 38, 2.5, 7) // en el móvil, más pequeñas: a esa escala se tapan unas a otras
+    : entre(3.4 + (vista.s - 25) / 38, 3.6, 8) * (TACTIL.matches ? 1.08 : 1));
   function capa(img, l, x = ctx) { x.drawImage(img, px(l.oeste), py(l.norte), (l.este - l.oeste) * K * vista.s, (l.norte - l.sur) * vista.s); }
   // Mar sin datos: se raya todo el mar menos la zona con datos, y también los huecos de dentro. No se rellena ningún valor.
   const [trama, xt] = lienzo(8, 8);
@@ -216,7 +219,7 @@ async function iniciar() {
   }
 
   // Al comparar: cada número se aparta lo justo para no pisar a otro. La posición usada (la primera) no se mueve.
-  const CONTROLES = ['#a-historia', '#zoom', '.pie-mapa > *'].flatMap((c) => [...document.querySelectorAll(c)]);
+  const CONTROLES = ['#a-historia', '#zoom', '.pie-mapa > *', '#en-ordenador'].flatMap((c) => [...document.querySelectorAll(c)]);
   function salida([x, y], [l, t, r, b]) { // el sitio más cercano fuera de un control, sin salir del mapa
     if (x <= l || x >= r || y <= t || y >= b) return null;
     return [[l, y], [r, y], [x, t], [x, b]]
@@ -260,9 +263,9 @@ async function iniciar() {
     ctx.save();
     ctx.translate(x, y); ctx.scale(r, r);
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#ffffffd9'; ctx.lineWidth = 3.4 / r; ctx.stroke(p);
+    ctx.strokeStyle = '#ffffffd9'; ctx.lineWidth = (r < 3.6 ? 2 : 3.4) / r; ctx.stroke(p);
     ctx.fillStyle = hueca ? '#fff' : c; ctx.fill(p);
-    ctx.strokeStyle = TINTA; ctx.lineWidth = 1.1 / r; ctx.stroke(p);
+    ctx.strokeStyle = TINTA; ctx.lineWidth = (r < 3.6 ? 0.8 : 1.1) / r; ctx.stroke(p);
     if (hueca) { ctx.scale(0.62, 0.62); ctx.strokeStyle = c; ctx.lineWidth = 2.6 / r; ctx.stroke(p); }
     ctx.restore();
   }
@@ -313,6 +316,7 @@ async function iniciar() {
     ctx.setTransform(e, 0, 0, e, 0, 0);
     ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#e4eeee'; ctx.fillRect(0, 0, w, h);
+    if (HOJA.matches) { ctx.fillStyle = '#ebdcad'; ctx.fillRect(0, py(AMPLIA.sur) - 1, w, h); } // al sur de la carta sigue el Sáhara, del mismo color que su borde
     capa(amplia, AMPLIA); capa(carta, datos.carta);
     let vista9 = null;
     if (estado.comparar && capaDia) {
@@ -471,8 +475,10 @@ async function iniciar() {
     history.replaceState(null, '', h || location.pathname + location.search);
   }
   function plegar(si) {
+    const dentro = si && HOJA.matches && $('panel').contains(document.activeElement);
     document.body.classList.toggle('plegado', si);
-    $('plegar').setAttribute('aria-expanded', String(!si));
+    for (const id of ['plegar', 'abre-panel']) $(id).setAttribute('aria-expanded', String(!si));
+    if (dentro) $('abre-panel').focus({ preventScroll: true }); // el panel desaparece: el foco no se pierde
     const t = $('plegar').querySelector('.accion'); t.textContent = si ? t.dataset.mostrar : t.dataset.ocultar;
     resumir(); medir();
   }
@@ -663,7 +669,25 @@ async function iniciar() {
   $('encuadrar').addEventListener('click', () => encuadrar());
 
   // ---- panel
-  $('plegar').addEventListener('click', () => { plegar(!document.body.classList.contains('plegado')); encuadrar(); });
+  let tirado = null; let deslizado = false; // en el móvil también se cierra deslizando hacia abajo
+  $('plegar').addEventListener('pointerdown', (e) => { tirado = HOJA.matches ? e.clientY : null; deslizado = false; });
+  $('plegar').addEventListener('pointerup', (e) => {
+    const d = tirado === null ? 0 : e.clientY - tirado;
+    tirado = null;
+    if (Math.abs(d) < 20) return;
+    deslizado = true; // el clic que llega después no cuenta
+    if (document.body.classList.contains('plegado') !== d > 0) { plegar(d > 0); encuadrar(); }
+  });
+  $('plegar').addEventListener('click', (e) => {
+    if (deslizado && e.detail) { deslizado = false; return; }
+    plegar(!document.body.classList.contains('plegado')); encuadrar();
+  });
+  $('abre-panel').addEventListener('click', () => { plegar(!document.body.classList.contains('plegado')); encuadrar(); });
+  $('ver-leyenda').addEventListener('click', () => {
+    $('ver-leyenda').setAttribute('aria-expanded', String($('ver-leyenda').getAttribute('aria-expanded') !== 'true'));
+    pintar();
+  });
+  $('cerrar-ordenador').addEventListener('click', () => { $('en-ordenador').hidden = true; mapa.focus({ preventScroll: true }); pintar(); });
   $('volver').addEventListener('click', volver);
   $('comparar').addEventListener('click', () => {
     ponerComparar(!estado.comparar);
@@ -676,8 +700,8 @@ async function iniciar() {
 
   function medir() {
     const m = mapa.getBoundingClientRect(); const p = $('panel').getBoundingClientRect();
-    zona = HOJA.matches ? { x: 0, y: 0, w: m.width, h: Math.max(p.top - m.top, 60) } : { x: 0, y: 0, w: Math.max(p.left - m.left, 60), h: m.height };
-    if (document.body.classList.contains('plegado') && !HOJA.matches) zona.w = m.width;
+    const cerrado = document.body.classList.contains('plegado');
+    zona = cerrado ? { x: 0, y: 0, w: m.width, h: m.height } : HOJA.matches ? { x: 0, y: 0, w: m.width, h: Math.max(p.top - m.top, 60) } : { x: 0, y: 0, w: Math.max(p.left - m.left, 60), h: m.height };
   }
   function desdeDireccion(saltar) {
     const [nombre, f, c] = location.hash.slice(1).split('/');
@@ -695,6 +719,7 @@ async function iniciar() {
   }
 
   for (const id of ['panel', 'zoom']) $(id).hidden = false;
+  if (HOJA.matches) plegar(true); // en el móvil, primero el mapa
   await document.fonts.ready;
   medir(); resumir(); rellenarLista();
   desdeDireccion(true);
@@ -711,6 +736,7 @@ async function iniciar() {
   }).observe(mapa);
   await ponerFondo();
   $('error').textContent = '';
+  $('en-ordenador').hidden = false; // solo se ve en el móvil (css/visor.css)
 }
 
 iniciar().catch((e) => { console.warn(e); $('error').textContent = $('error').dataset.error; });

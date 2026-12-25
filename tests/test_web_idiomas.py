@@ -101,7 +101,7 @@ def test_plantilla_sin_textos_escritos_a_mano(plantilla):
 
 def test_js_nuevo_sin_textos():
     """Los textos que pone el JavaScript salen de atributos data-*, ya traducidos."""
-    for f in ("tortuga.js", "mar.js", "idioma.js", "movimiento.js", "boba.js", "once.js", "barra.js", "historia.js", "visor.js"):
+    for f in ("tortuga.js", "mar.js", "idioma.js", "movimiento.js", "boba.js", "once.js", "barra.js", "historia.js", "visor.js", "movil.js"):
         js = (RAIZ / "web/js" / f).read_text(encoding="utf-8")
         js = re.sub(r"\$\{[^}]*\}", "", js)  # lo que se intercala ya viene traducido
         assert not re.search(r"textContent = ['\"`][^'\"`]*[a-záéíóúñ]{2}", js), f

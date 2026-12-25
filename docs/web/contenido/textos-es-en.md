@@ -15,6 +15,8 @@ Las filas con * son textos nuevos o cambiados respecto a los aprobados en `texto
 | nav.metodo * | Método | Methods |
 | nav.fuentes * | Fuentes | Sources |
 | nav.visor * | Visor de datos | Data viewer |
+| nav.corto * | Tortugas y clorofila | Turtles and chlorophyll |
+| nav.menu * | Menú | Menu |
 | nav.idioma * | Idioma | Language |
 | mov.activar * | Activar el movimiento | Turn motion on |
 | mov.pausar * | Pausar el movimiento | Pause motion |
@@ -100,6 +102,9 @@ Las filas con * son textos nuevos o cambiados respecto a los aprobados en `texto
 | visor.panel * | Tortugas y datos | Turtles and data |
 | visor.ocultar * | Ocultar panel | Hide panel |
 | visor.mostrar * | Mostrar panel | Show panel |
+| visor.leyenda * | Leyenda | Legend |
+| visor.ordenador * | Se explora mejor en un ordenador | Easier to explore on a computer |
+| visor.ordenador.cerrar * | Cerrar el aviso | Close this notice |
 | visor.lista.ayuda * | Marca las que quieras ver. Toca un nombre para destacar esa tortuga. | Tick the ones you want to see. Tap a name to highlight that turtle. |
 | visor.nombres * | Los nombres son los del conjunto de datos original. | The names are those of the original dataset. |
 | visor.historia * | Volver a la historia | Back to the story |
