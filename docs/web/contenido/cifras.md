@@ -95,7 +95,7 @@ Ojo: las bandas de la curva (200 réplicas) excluyen el 0 en varios puntos, aunq
 | Distancia a costa en vez de profundidad | 0,46 [-0,06; 1,02] | `inf/sensibilidades.md:20` |
 | Correlación libre entre pendientes | 0,52 [0,06; 1,00]; solo convergen 635 de 1.000 réplicas | `inf/modelo-curva.md:37`, `:40` |
 | Con adultos en el modelo | juveniles 0,46 [-0,11; 0,99] y 0,45 [-0,13; 1,01] | `inf/modelo-conjunto.md:183` |
-| Error de posición Argos | atenúa ~4 %: 0,47 frente a 0,49 corregido; no cambia la lectura | `inf/argos-atenuacion.md:7`, `:10` |
+| Error de posición Argos | atenúa ~2 %: 0,47 frente a 0,48 corregido; no cambia la lectura | `inf/argos-atenuacion.md:7`, `:10` |
 
 ## 7. Límites (para la sección de método)
 
@@ -109,14 +109,14 @@ Ojo: las bandas de la curva (200 réplicas) excluyen el 0 en varios puntos, aunq
 | Las tortugas no hacen todas lo mismo | En el ajuste por tortuga del modelo principal, 4 de 11 salen negativas | `inf/modelo.md:87` |
 | Selección relativa, no causa | No dice por qué van allí (alimento, temperatura, corrientes) | `inf/modelos-alternativos.md:111` |
 | Temperatura del mar no incluida | Falta esa variable de control | `docs/datos.md` |
-| Error Argos | La corrección supone un error simple, probablemente optimista | `inf/argos-atenuacion.md:23` |
+| Error Argos | La corrección supone un error normal, que no recoge los errores más grandes: podría quedarse corta | `inf/argos-atenuacion.md:23` |
 | Lo disponible es un círculo fijo | Otra definición podría dar otro tamaño | `inf/modelo.md:99` |
 | Presencias en celdas de tierra fuera | Se pierden 7 días muy costeros | `inf/modelo.md:13`, `:99` |
 | 14 animal-días dudosos al final de dos seguimientos | Un 2 % de las presencias | `docs/datos.md` |
 | Referencias del método | Comprobadas en su fuente el 2026-12-25 | `inf/modelo.md`, sección 6; `inf/modelos-alternativos.md`, sección 6 |
 | Meses sin datos | Ningún día de abril a junio; 321 de 624 son de noviembre y diciembre | `web/datos/posiciones.json` |
 | Primeros días tras la suelta | 148 de 624 posiciones son de las dos primeras semanas | `datos_modelo.csv` y fechas de suelta de `inf/telemetria.md`, §2 |
-| Radios de error Argos | Son percentiles 68 y se usaron como medias | Hoenner et al. 2012, tabla 1; `inf/argos-atenuacion.md` |
+| Radios de error Argos | Son percentiles 68 de la distancia; se convierten con σ = r / 1,51 | Hoenner et al. 2012, tabla 1; `inf/argos-atenuacion.md` |
 | Versiones de clorofila retiradas | El proveedor las retiró el 2026-11-24: no se pueden volver a descargar (comprobado el 2026-12-23). La actual, `202611`, da valores distintos y no se ha usado | `docs/datos.md`; `inf/clorofila.md:16` |
 
 ## 8. Lo que NO se puede decir

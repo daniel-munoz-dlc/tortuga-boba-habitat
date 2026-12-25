@@ -242,8 +242,8 @@ T = {
     # ---- método
     "met.titulo": ("Método", "Methods"),
     "met.1": (
-        "Posiciones. Tomo una posición por tortuga y día. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.",
-        "Positions. I take one position per turtle per day. I remove 23 days on which one turtle’s tag (the transmitter) appears stationary. The model uses 617 days from 11 turtles."),
+        "Posiciones. Tomo una posición por tortuga y día. Antes descarto las que obligarían a la tortuga a moverse a más de 5 km/h. Es un máximo para detectar errores de posición: no supone que naden a una velocidad constante. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.",
+        "Positions. I take one position per turtle per day. Before that, I discard those that would require the turtle to move faster than 5 km/h. It is a maximum used to detect position errors: it does not assume that they swim at a constant speed. I remove 23 days on which one turtle’s tag (the transmitter) appears stationary. The model uses 617 days from 11 turtles."),
     "met.2": (
         "Lo disponible. Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos del sitio donde estaba la tortuga ese mismo día. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.",
         "What was available. For each day I draw 10 random points at sea, within the study area and about 55 km or less from the place where the turtle was that same day. They represent the places it could have gone to. There are 6,159 points in total."),
@@ -282,8 +282,8 @@ T = {
               "The result describes which sites they used. It does not say why they went there."),
     "lim.7": ("No incluyo la temperatura del mar.", "I do not include sea temperature."),
     "lim.8": (
-        "Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. Esa cifra es orientativa. El cálculo supone errores iguales en todas direcciones, y el error real es más irregular. Además, usé como media unos tamaños de error medidos en otra especie, la tortuga carey, que en realidad son percentiles 68. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.",
-        "Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.49. That figure is only indicative. The calculation assumes errors that are equal in all directions, and the real error is more irregular. I also treated as means some error sizes measured in another species, the hawksbill turtle, which are in fact 68th percentiles. Even so, the difference is small compared with the uncertainty of the interval."),
+        "Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,48. Esa cifra es orientativa. El cálculo usa tamaños de error medidos en otra especie, la tortuga carey, y supone errores iguales en todas direcciones. El error real es más irregular y a veces mucho mayor, así que la corrección podría quedarse corta. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.",
+        "Argos positions are off by roughly 0.5 to 10 km, and that error tends to make the effect look smaller. To correct for it, I deliberately added more error, measured how much the effect decreased and extrapolated back to what it would be without error (the SIMEX method): it goes from 0.47 to 0.48. That figure is only indicative. The calculation uses error sizes measured in another species, the hawksbill turtle, and assumes errors that are equal in all directions. The real error is more irregular and sometimes much larger, so the correction could be too small. Even so, the difference is small compared with the uncertainty of the interval."),
     "lim.9": (
         "Lo disponible es un círculo de tamaño fijo alrededor del sitio donde estaba la tortuga ese mismo día, no del sitio donde estaba el día anterior. Compara cada posición con su entorno, no con todo lo que la tortuga podría haber recorrido. Otra definición podría dar otro tamaño del efecto.",
         "What was available is a circle of fixed size around the place where the turtle was that same day, not around where it was the day before. It compares each position with its surroundings, not with everywhere the turtle could have travelled. Another definition could give a different effect size."),
@@ -402,6 +402,9 @@ T = {
     "lim.s5": (
         "El resultado dice qué sitios usaron, no por qué.",
         "The result says which sites they used, not why."),
+    "lim.s8": (
+        "El análisis no distingue si la tortuga buscaba comida, descansaba o iba de paso. Todos los días cuentan igual, y eso puede diluir la relación con la clorofila.",
+        "The analysis does not distinguish whether the turtle was looking for food, resting or passing through. Every day counts the same, and that may dilute the relationship with chlorophyll."),
     "lim.s6": (
         "No hay datos de abril a junio, y más de la mitad de los días son de noviembre y diciembre.",
         "There are no data from April to June, and more than half of the days are from November and December."),
@@ -535,8 +538,8 @@ T = {
     "fue.licencia": ("Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0 licence: https://creativecommons.org/licenses/by/4.0/"),
     "fue.scripts": ("El análisis está hecho con scripts de Python y R.", "The analysis was carried out with Python and R scripts."),
     "fue.metodo": (
-        "El modelo sigue el método de Muff, Signer y Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. Los tamaños del error de Argos son de Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713.",
-        "The model follows the method of Muff, Signer and Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. How availability is defined affects the result: see Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. The Argos error sizes are from Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713."),
+        "El modelo sigue el método de Muff, Signer y Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. Los tamaños del error de Argos son de Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713. El máximo de velocidad de 5 km/h coincide con el usado por Cardona et al. (2005), https://doi.org/10.1007/s00227-005-1578-9, con tortugas de 37 a 49 cm de caparazón recto en el Mediterráneo occidental. El de 10 km/h, que probé solo al filtrar posiciones, no en el modelo, coincide con el de Abecassis et al. (2013), https://doi.org/10.1371/journal.pone.0073274, en el Pacífico Norte.",
+        "The model follows the method of Muff, Signer and Fieberg (2020), https://doi.org/10.1111/1365-2656.13087. How availability is defined affects the result: see Northrup et al. (2013), https://doi.org/10.1890/12-1688.1. The Argos error sizes are from Hoenner et al. (2012), https://doi.org/10.1371/journal.pone.0040713. The maximum speed of 5 km/h matches the one used by Cardona et al. (2005), https://doi.org/10.1007/s00227-005-1578-9, with turtles of 37 to 49 cm straight carapace length in the western Mediterranean. The 10 km/h one, which I tried only when filtering positions, not in the model, matches that of Abecassis et al. (2013), https://doi.org/10.1371/journal.pone.0073274, in the North Pacific."),
     "fue.licencia.titulo": ("Licencia", "Licence"),
     # ---- privacidad
     "priv.titulo": ("Privacidad", "Privacy"),
@@ -564,7 +567,7 @@ FIJOS = {
 
 # Textos que no estaban en el documento aprobado (o que cambian su forma).
 NUEVOS = {
-    "portada.datos", "res.unidad", "lim.14", "lim.15", "lim.s6", "lim.s7", "fue.metodo", "met.2", "lim.2", "lim.3", "lim.8", "lim.9",
+    "portada.datos", "res.unidad", "lim.14", "lim.15", "lim.s6", "lim.s7", "lim.s8", "met.1", "fue.metodo", "met.2", "lim.2", "lim.3", "lim.8", "lim.9",
     "mas.detalle", "clo.titulo", "clo.que", "clo.pista", "clo.solo", "clo.cadena",
     "clo.c1", "clo.c1.nota", "clo.c2", "clo.c2.nota", "clo.c3", "clo.c3.nota",
     "clo.c4", "clo.c4.nota", "clo.lim", "clo.l1", "clo.l2", "clo.l3",

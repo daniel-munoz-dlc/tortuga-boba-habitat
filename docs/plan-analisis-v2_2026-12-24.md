@@ -4,7 +4,7 @@ Aprobado y guardado el 2026-12-24, sin haber descargado los datos nuevos ni calc
 
 **Tiene una enmienda del 2026-12-24, al final:** las posiciones nuevas no traen la hora real.
 
-**Fuente de las tortugas nuevas** (nota añadida el 2026-12-24; no cambia el plan): Hochscheid, S. (2020). *Data from: Study "Satellite Tracking of Oceanic Loggerhead Turtles in the Mediterranean"*. Movebank Data Repository. https://doi.org/10.5441/001/1.1f1h87r8. Licencia CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+**Fuente de las tortugas nuevas** (nota añadida el 2026-12-24; no cambia el plan): Hochscheid, S. (2020). *Data from: Study "Satellite Tracking of Oceanic Loggerhead Turtles in the Mediterranean"*. Movebank Data Repository. https://doi.org/10.5441/001/1.1f1h87r8. Licencia CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Artículo de esos datos: Chimienti, M., Blasi, M. F. y Hochscheid, S. (2020). *Movement patterns of large juvenile loggerhead turtles in the Mediterranean Sea: Ontogenetic space use in a small ocean basin*. Ecology and Evolution 10(14): 6978-6992. https://doi.org/10.1002/ece3.6370
 
 ## Qué se sabe ya (y por eso no es un análisis a ciegas)
 - Los resultados de la v1: 11 juveniles, β = 0,47 [-0,04; 1,00]. La v1 no se toca y sigue publicada tal cual.
@@ -99,3 +99,10 @@ La regla del radio no cambia (P95 del desplazamiento diario del grupo), pero ser
 
 ### Alcance de la v2
 **La v2 será complementaria a la v1 y tendrá poca fuerza estadística.** Con 6 tortugas nuevas, y tres que aportan la mayoría de los días, no puede confirmar ni descartar por sí sola el resultado de la v1. La pregunta 1 sigue siendo la primera y sus reglas se fijan de antemano, pero aquí «confirmatoria» no significa concluyente.
+
+## Idea anotada el 2026-12-25 (no forma parte del plan)
+
+**Separar comportamientos.** Ni la v1 ni este plan distinguen si la tortuga buscaba comida, descansaba o iba de paso: todos los días cuentan igual, y eso puede diluir la relación con la clorofila. Una opción es clasificar antes los movimientos. Chimienti et al. (2020) lo hicieron con estas mismas tortugas nuevas: un modelo oculto de Markov con la longitud del paso, el ángulo de giro y el número de buceos, y tres estados (tránsito, buceo de baja y de alta intensidad).
+
+- El paquete de Movebank incluye un archivo de buceos, `ft20_dive_Hochscheid.csv`, que no se ha descargado. Las tortugas de la v1 no tienen datos de buceo.
+- No se ha calculado nada. Si se hace, será un análisis exploratorio aparte, con sus reglas escritas antes de mirar resultados.

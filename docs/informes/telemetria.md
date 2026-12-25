@@ -155,7 +155,7 @@ Entrada común: sin sueltas, sin Z, sin 00:00 manuales (pendiente de consulta a 
 
 **POP-UP:** el mismo filtro y umbrales que el resto de VLIZ, siempre en filas aparte.
 
-**Umbrales:** principal 5 km/h; sensibilidad 10 km/h. Los dos son **supuesto del autor**, sin referencia.
+**Umbrales:** principal 5 km/h; sensibilidad 10 km/h. Son **máximos** para detectar errores de posición, no una velocidad constante, y los dos son **supuesto del autor**. Coinciden con los usados por Cardona et al. 2005 (5 km/h; juveniles de 37,1–48,7 cm de caparazón recto en el Mediterráneo occidental) y Abecassis et al. 2013 (10 km/h; Pacífico Norte). Coincide el umbral, no el resto del filtro.
 
 Qué quita cada paso en P5:
 
@@ -414,6 +414,7 @@ Comprobadas el 2026-12-25. De Freitas, McConnell y Costa se ha comprobado la fic
 
 - **Leídas:** Abalo-Morla et al. 2022, *Data in Brief* 43:108432, doi:10.1016/j.dib.2022.108432 (texto completo en Europe PMC, PMC9270201).
 - **Método del filtro:** Freitas et al. 2008, doi:10.1111/j.1748-7692.2007.00180.x (velocidad, distancia y ángulo); McConnell et al. 1992, doi:10.1017/s0954102092000580 (criterio de velocidad).
+- **Estudios con los mismos umbrales de velocidad** (no se eligieron por ellos; métodos leídos en el texto completo): Cardona et al. 2005, doi:10.1007/s00227-005-1578-9 (5 km/h); Abecassis et al. 2013, doi:10.1371/journal.pone.0073274 (10 km/h).
 - **Calidad de localizaciones Argos, apoyo general:** Costa et al. 2010, doi:10.1371/journal.pone.0008677; Jonsen et al. 2020, doi:10.1186/s40462-020-00217-7.
 - **Error Argos medido en especies distintas de caguama:** Hoenner et al. 2012 (carey), doi:10.1371/journal.pone.0040713.
 - No hay estudio de error Argos por clase en caguama ni validación de marcas POP-UP en tortugas entre estas referencias.

@@ -546,7 +546,9 @@ def informe(ctx):
           "",
           "**POP-UP:** el mismo filtro y umbrales que el resto de VLIZ, siempre en filas aparte.", "",
           f"**Umbrales:** principal {V_PRINCIPAL} km/h; sensibilidad {V_SENSIBILIDAD} km/h. "
-          "Los dos son **supuesto del autor**, sin referencia.", ""]
+          "Son **máximos** para detectar errores de posición, no una velocidad constante, y los dos son **supuesto del autor**. "
+          "Coinciden con los usados por Cardona et al. 2005 (5 km/h; juveniles de 37,1–48,7 cm de caparazón recto en el "
+          "Mediterráneo occidental) y Abecassis et al. 2013 (10 km/h; Pacífico Norte). Coincide el umbral, no el resto del filtro.", ""]
     for cod in ["P5", "S10"]:
         m = ctx["motivos"][cod]
         L += [f"Qué quita cada paso en {cod}:", ""]
@@ -626,6 +628,9 @@ def informe(ctx):
           "completo en Europe PMC, PMC9270201).",
           "- **Método del filtro:** Freitas et al. 2008, doi:10.1111/j.1748-7692.2007.00180.x (velocidad, distancia y ángulo); "
           "McConnell et al. 1992, doi:10.1017/s0954102092000580 (criterio de velocidad).",
+          "- **Estudios con los mismos umbrales de velocidad** (no se eligieron por ellos; métodos leídos en el texto completo): "
+          "Cardona et al. 2005, doi:10.1007/s00227-005-1578-9 (5 km/h); Abecassis et al. 2013, "
+          "doi:10.1371/journal.pone.0073274 (10 km/h).",
           "- **Calidad de localizaciones Argos, apoyo general:** Costa et al. 2010, doi:10.1371/journal.pone.0008677; Jonsen et al. 2020, "
           "doi:10.1186/s40462-020-00217-7.",
           "- **Error Argos medido en especies distintas de caguama:** Hoenner et al. 2012 (carey), doi:10.1371/journal.pone.0040713.",

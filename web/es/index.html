@@ -299,7 +299,7 @@
     <summary>Más detalle<span class="oculto">: Método</span></summary>
     <div>
   <ol class="pasos">
-    <li><strong>Posiciones.</strong> Tomo una posición por tortuga y día. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.</li>
+    <li><strong>Posiciones.</strong> Tomo una posición por tortuga y día. Antes descarto las que obligarían a la tortuga a moverse a más de 5 km/h. Es un máximo para detectar errores de posición: no supone que naden a una velocidad constante. Quito 23 días en los que la marca (el emisor) de una tortuga parece parada. El modelo usa 617 días de 11 tortugas.</li>
     <li><strong>Lo disponible.</strong> Para cada día sorteo 10 puntos de mar, dentro de la zona de estudio, a unos 55 km o menos del sitio donde estaba la tortuga ese mismo día. Representan los sitios a los que podría haber ido. Son 6.159 puntos en total.</li>
     <li><strong>Clorofila.</strong> En cada punto calculo la media de 9 días (4 antes y 4 después) en un radio de 5 km. Uso el producto diario de Copernicus Marine con píxeles (celdas de la imagen) de cerca de 1 km y sin huecos rellenados con estimaciones. La ventana de 9 días y el radio de 5 km son decisiones mías; no comparé otras.</li>
     <li><strong>Profundidad.</strong> La añado con la batimetría de EMODnet, para comparar sitios a igual profundidad.</li>
@@ -318,6 +318,7 @@
     <li>En otra comprobación, con menos días y solo 5 de las 11 tortugas, el efecto medio es prácticamente cero. Cambia mucho según qué tortugas entran.</li>
     <li>Algunas decisiones del análisis se cerraron después de ver resultados preliminares.</li>
     <li>El resultado dice qué sitios usaron, no por qué.</li>
+    <li>El análisis no distingue si la tortuga buscaba comida, descansaba o iba de paso. Todos los días cuentan igual, y eso puede diluir la relación con la clorofila.</li>
     <li>No hay datos de abril a junio, y más de la mitad de los días son de noviembre y diciembre.</li>
     <li>El lugar de la suelta pudo influir en los primeros días de cada tortuga.</li>
   </ul>
@@ -332,7 +333,7 @@
     <li>La clorofila y la cercanía a la costa van juntas. No se pueden separar del todo.</li>
     <li>El resultado describe qué sitios usaron. No dice por qué fueron allí.</li>
     <li>No incluyo la temperatura del mar.</li>
-    <li>Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,49. Esa cifra es orientativa. El cálculo supone errores iguales en todas direcciones, y el error real es más irregular. Además, usé como media unos tamaños de error medidos en otra especie, la tortuga carey, que en realidad son percentiles 68. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.</li>
+    <li>Argos se equivoca en la posición entre 0,5 y 10 km aproximadamente, y ese error tiende a hacer que el efecto parezca menor. Para corregirlo añadí más error a propósito, medí cuánto bajaba el efecto y calculé hacia atrás cuánto valdría sin error (método SIMEX): pasa de 0,47 a 0,48. Esa cifra es orientativa. El cálculo usa tamaños de error medidos en otra especie, la tortuga carey, y supone errores iguales en todas direcciones. El error real es más irregular y a veces mucho mayor, así que la corrección podría quedarse corta. Aun así, la diferencia es pequeña frente a la incertidumbre del intervalo.</li>
     <li>Lo disponible es un círculo de tamaño fijo alrededor del sitio donde estaba la tortuga ese mismo día, no del sitio donde estaba el día anterior. Compara cada posición con su entorno, no con todo lo que la tortuga podría haber recorrido. Otra definición podría dar otro tamaño del efecto.</li>
     <li>Los 7 días en celdas de tierra, muy costeros, quedan fuera.</li>
     <li>Quedan 14 días dudosos al final de dos seguimientos, un 2 % del total.</li>
@@ -394,7 +395,7 @@
     <p>Licencia CC BY 4.0: <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
     <p>La tortuga, los peces y los fondos ilustrados no son datos. El relieve de EMODnet sí lo es.</p>
     <h3>Método</h3>
-    <p>El modelo sigue el método de Muff, Signer y Fieberg (2020), <a href="https://doi.org/10.1111/1365-2656.13087">https://doi.org/10.1111/1365-2656.13087</a>. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), <a href="https://doi.org/10.1890/12-1688.1">https://doi.org/10.1890/12-1688.1</a>. Los tamaños del error de Argos son de Hoenner et al. (2012), <a href="https://doi.org/10.1371/journal.pone.0040713">https://doi.org/10.1371/journal.pone.0040713</a>.</p>
+    <p>El modelo sigue el método de Muff, Signer y Fieberg (2020), <a href="https://doi.org/10.1111/1365-2656.13087">https://doi.org/10.1111/1365-2656.13087</a>. La forma de definir lo disponible influye en el resultado: ver Northrup et al. (2013), <a href="https://doi.org/10.1890/12-1688.1">https://doi.org/10.1890/12-1688.1</a>. Los tamaños del error de Argos son de Hoenner et al. (2012), <a href="https://doi.org/10.1371/journal.pone.0040713">https://doi.org/10.1371/journal.pone.0040713</a>. El máximo de velocidad de 5 km/h coincide con el usado por Cardona et al. (2005), <a href="https://doi.org/10.1007/s00227-005-1578-9">https://doi.org/10.1007/s00227-005-1578-9</a>, con tortugas de 37 a 49 cm de caparazón recto en el Mediterráneo occidental. El de 10 km/h, que probé solo al filtrar posiciones, no en el modelo, coincide con el de Abecassis et al. (2013), <a href="https://doi.org/10.1371/journal.pone.0073274">https://doi.org/10.1371/journal.pone.0073274</a>, en el Pacífico Norte.</p>
     <h3>Código</h3>
     <p>El análisis está hecho con scripts de Python y R.</p>
     <p>Código en <a href="https://github.com/daniel-munoz-dlc/tortuga-boba-habitat">https://github.com/daniel-munoz-dlc/tortuga-boba-habitat</a></p>
