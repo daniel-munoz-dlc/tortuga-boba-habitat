@@ -167,6 +167,18 @@ def test_las_once_en_el_articulo():
     assert html.count("data-detalle=") == 11
 
 
+@pytest.mark.parametrize("idioma", c.IDIOMAS)
+def test_creditos_a_la_vista_en_el_visor(idioma):
+    """La frase de Copernicus con sus DOI y la licencia de las posiciones van sobre el mapa, y también bajo el mapa fijo sin JavaScript."""
+    html = (RAIZ / "web" / idioma / "visor.html").read_text(encoding="utf-8")
+    sin_js = re.search(r"<noscript>(.*?)</noscript>", html, re.S)[1]
+    mapa = re.search(r'<p class="credito">(.*?)</p>', html, re.S)[1]
+    for trozo in (mapa, sin_js):
+        texto = re.sub(r"<[^>]+>", "", trozo)
+        assert "Generated using E.U. Copernicus Marine Service Information" in texto and "ODbL" in texto and "EMODnet" in texto and "VLIZ" in texto
+        assert all(f'href="https://doi.org/10.48670/{d}"' in trozo for d in ("moi-00299", "moi-00300"))
+
+
 def test_direcciones_completas_con_dominio(monkeypatch):
     """Al poner el dominio, cada página dice su dirección, las de los dos idiomas y su imagen, todas completas."""
     monkeypatch.setattr(c, "SITIO", "https://ejemplo.org/")

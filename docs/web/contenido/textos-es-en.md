@@ -119,7 +119,7 @@ Las filas con * son textos nuevos o cambiados respecto a los aprobados en `texto
 | visor.acercar * | Acercar | Zoom in |
 | visor.alejar * | Alejar | Zoom out |
 | visor.encuadrar * | Encuadrar | Fit to view |
-| visor.credito * | Datos: VLIZ, Copernicus Marine y EMODnet | Data: VLIZ, Copernicus Marine and EMODnet |
+| visor.credito * | Datos: VLIZ (ODbL), Copernicus Marine y EMODnet | Data: VLIZ (ODbL), Copernicus Marine and EMODnet |
 | visor.mapa.alt * | Mapa del Mediterráneo occidental con las posiciones diarias de las 11 tortugas. | Map of the western Mediterranean with the daily positions of the 11 turtles. |
 | visor.teclado * | Con el teclado: flechas para mover el mapa, más y menos para acercar y alejar. Los mismos datos están en el panel: elige una tortuga y recorre sus días. | With the keyboard: arrows to move the map, plus and minus to zoom. The same data are in the panel: choose a turtle and go through its days. |
 | visor.dia * | Día | Day |

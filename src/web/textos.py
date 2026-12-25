@@ -188,7 +188,7 @@ T = {
     "visor.acercar": ("Acercar", "Zoom in"),
     "visor.alejar": ("Alejar", "Zoom out"),
     "visor.encuadrar": ("Encuadrar", "Fit to view"),
-    "visor.credito": ("Datos: VLIZ, Copernicus Marine y EMODnet", "Data: VLIZ, Copernicus Marine and EMODnet"),
+    "visor.credito": ("Datos: VLIZ (ODbL), Copernicus Marine y EMODnet", "Data: VLIZ (ODbL), Copernicus Marine and EMODnet"),
     "visor.mapa.alt": ("Mapa del Mediterráneo occidental con las posiciones diarias de las 11 tortugas.",
                        "Map of the western Mediterranean with the daily positions of the 11 turtles."),
     "visor.teclado": (

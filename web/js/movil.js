@@ -19,5 +19,10 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto()) { abri
 // En pantallas anchas van siempre abiertos y sin botón, como sin JavaScript.
 const plegables = [...document.querySelectorAll('.plegable')];
 const plegar = () => { abrir(false); plegables.forEach((d) => { d.open = !ESTRECHA.matches; }); };
+// Quien llega por un enlace a ese apartado (#fuentes, #privacidad) lo encuentra abierto.
+const mostrar = (destino) => plegables.forEach((d) => { if (destino === `#${d.closest('section').id}`) d.open = true; });
 ESTRECHA.addEventListener('change', plegar);
 plegar();
+mostrar(location.hash);
+addEventListener('hashchange', () => mostrar(location.hash));
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) mostrar(a.hash); }); // también si la dirección ya era esa
