@@ -91,6 +91,8 @@ def direcciones(idioma, ruta):
     lineas += [f'<link rel="alternate" hreflang="{o}" href="{base}{o}/{nombre}">' for o in IDIOMAS]
     if nombre == "index.html":  # la entrada, que elige idioma, solo lleva al artículo
         lineas.append(f'<link rel="alternate" hreflang="x-default" href="{base or "./"}">')
+    else:  # el visor no tiene página para elegir idioma: por defecto, inglés
+        lineas.append(f'<link rel="alternate" hreflang="x-default" href="{base}en/{nombre}">')
     if SITIO:
         lineas += [f'<meta property="og:url" content="{SITIO}{ruta}">', f'<link rel="canonical" href="{SITIO}{ruta}">']
     return "\n".join(lineas)

@@ -175,7 +175,8 @@ def test_direcciones_completas_con_dominio(monkeypatch):
         assert f'<link rel="canonical" href="https://ejemplo.org/{ruta}">' in html
         nombre = "visor" if "visor" in ruta else "index"
         assert all(f'hreflang="{o}" href="https://ejemplo.org/{o}/{nombre}.html"' in html for o in c.IDIOMAS)
-        assert ('hreflang="x-default" href="https://ejemplo.org/"' in html) == (nombre == "index")
+        defecto = "" if nombre == "index" else "en/visor.html"
+        assert html.count('hreflang="x-default"') == 1 and f'hreflang="x-default" href="https://ejemplo.org/{defecto}"' in html
         assert re.search(r'og:image" content="https://ejemplo\.org/img/compartir-(es|en)\.jpg"', html)
         assert (f"<loc>https://ejemplo.org/{ruta}</loc>" in c.sitemap()) == bool(ruta)  # la entrada redirige: fuera
 

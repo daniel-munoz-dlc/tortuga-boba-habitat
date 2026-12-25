@@ -535,6 +535,10 @@ T = {
     "fue.ambiente": ("La tortuga, los peces y los fondos ilustrados no son datos. El relieve de EMODnet sí lo es.",
                      "The turtle, the fish and the illustrated backgrounds are not data. The EMODnet relief is."),
     "fue.codigo": ("Código", "Code"),
+    "fue.ia.titulo": ("Uso de IA", "Use of AI"),
+    "fue.ia": (
+        "He usado Claude, de Anthropic, como ayuda para escribir código del análisis y de la web, redactar textos y crear los scripts con los que están hechos la tortuga, los peces y los fondos ilustrados. No he usado generadores de imágenes ni de modelos 3D.",
+        "I used Claude, by Anthropic, to help write code for the analysis and the website, draft text, and create the scripts that produce the turtle, the fish and the illustrated backgrounds. I did not use image or 3D model generators."),
     "fue.licencia": ("Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0 licence: https://creativecommons.org/licenses/by/4.0/"),
     "fue.scripts": ("El análisis está hecho con scripts de Python y R.", "The analysis was carried out with Python and R scripts."),
     "fue.metodo": (
@@ -580,7 +584,7 @@ NUEVOS = {
     "glo.clo.def", "glo.coef", "glo.coef.def", "glo.fito", "glo.fito.def", "glo.ic",
     "glo.ic.def", "glo.juv", "glo.juv.def", "glo.disp", "glo.disp.def", "glo.sel",
     "glo.sel.def",
-    "fue.ambiente", "visor.nombres", "visor.historia", "visor.invita", "visor.invita.texto", "visor.abrir", "visor.panel", "visor.ocultar", "visor.mostrar", "visor.lista.ayuda",
+    "fue.ambiente", "fue.ia.titulo", "fue.ia", "visor.nombres", "visor.historia", "visor.invita", "visor.invita.texto", "visor.abrir", "visor.panel", "visor.ocultar", "visor.mostrar", "visor.lista.ayuda",
     "visor.todas", "visor.ninguna", "visor.ver", "visor.diaadia", "visor.hueca", "visor.volver", "visor.comparar", "visor.cerrar",
     "visor.acercar", "visor.alejar", "visor.encuadrar", "visor.credito", "visor.teclado",
     "entrada.boton", "fosa.alt", "og.alt", "fue.licencia.titulo", "fue.propia",
