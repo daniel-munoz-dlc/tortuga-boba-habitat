@@ -26,6 +26,7 @@ INFORME_ARGOS <- file.path(dir_salida("informes"), "argos-imputacion.md")
 SALIDA <- file.path(dir_datos(), "processed", "modelos")
 ALEAT <- c("chl", "lprof")
 RADIOS <- c(`3` = 0.51, `2` = 0.67, `1` = 1.02, `0` = 4.15, A = 10.19, B = 9.24)  # Hoenner et al. 2012, percentil 68
+K68 <- sqrt(-2 * log(1 - 0.68))  # percentil 68 de una Rayleigh(1): sigma = r / K68, igual que en imputar_argos.py
 MODS <- list(principal = c("chl", "lprof"), referencia = c("chl"))
 
 # ------------------------------------------------------------------ datos
@@ -111,11 +112,10 @@ escribir_argos <- function(ctx) {
          "## 1. Qué se hace", "",
          "- Escenario **P5t_sp**, fondo **`p95_n10`**, clorofila (a), modelo principal de `docs/informes/modelo.md` (sin cambiarlo). Solo se mueven las **presencias**; el fondo y los estratos no cambian.",
          paste0("- **Error**: normal bivariante isótropa centrada en la posición observada. Con DE σ por eje, la distancia ",
-                "sigue una Rayleigh de media σ·√(π/2), así que σ = r / √(π/2) tomando r como radio medio de la clase. ",
-                "Radios de Hoenner et al. 2012 (carey, extrapolado; doi:10.1371/journal.pone.0040713). **Aviso (2026-12-25)**: ",
-                "la tabla 1 del artículo da **percentiles 68**, no medias. Con un error normal les corresponde σ = r / 1,51, así ",
-                "que la σ usada aquí es un 20 % mayor. Los ajustes no se han repetido:"),
-         paste0("    - ", paste(sprintf("clase %s: r = %s km, σ = %s km", names(RADIOS), num(RADIOS), num(RADIOS / sqrt(pi / 2))),
+                "sigue una Rayleigh, cuyo percentil p es σ·√(−2·ln(1 − p)). Los radios r de Hoenner et al. 2012 (carey, ",
+                "extrapolado; tabla 1, doi:10.1371/journal.pone.0040713) son **percentiles 68** de la distancia entre la ",
+                "posición Argos y la verdadera, así que σ = r / √(−2·ln 0,32) = r / ", num(K68), ":"),
+         paste0("    - ", paste(sprintf("clase %s: r = %s km, σ = %s km", names(RADIOS), num(RADIOS), num(RADIOS / K68)),
                                collapse = "; "), "."),
          paste0("- **Por qué esta distribución** (supuesto del autor): es la más sencilla y no ",
                 "inventa una dirección preferente. El error Argos medido por Hoenner et al. 2012 es más ancho en ",
@@ -131,7 +131,7 @@ escribir_argos <- function(ctx) {
                         "`datos_modelo.csv` en el %s %% de las presencias y la profundidad en el %s %%. Las que no, son ",
                         "costeras: el pipeline original asigna a esas presencias el píxel válido vecino (≤ 2 km)."),
                  num(100 * ch$rep_chl, 1), num(100 * ch$rep_prof, 1)),
-         sprintf(paste0("- Desplazamiento medio con λ = 1 (km): %s; comparar con los radios de entrada."), ch$desplaz),
+         sprintf(paste0("- **Percentil 68 del desplazamiento** con λ = 1 (km): %s; debe quedar cerca de los radios de entrada."), ch$desplaz),
          sprintf(paste0("- **M = %d** imputaciones por λ (la regla lineal de Bodner 2008 y White et al. 2011, citada por von Hippel, ",
                         "arXiv:1608.05406, pide M ≥ 100 × fracción de información perdida; ver abajo). Tiempos medidos: imputación %s min (casi todo es leer los ",
                         "días del L3, no depende de M); ajustes %s min; bootstrap final %s min."),
@@ -218,10 +218,12 @@ escribir_atenuacion <- function(ctx) {
          sprintf(paste0("- **Incertidumbre por la posición** (imputación múltiple, M = %d): fracción de información perdida %s ",
                         "(chl) y %s (prof.); el IC de Rubin de la clorofila es [%s; %s] frente al de Wald sin imputar."),
                  ctx$M, num(rp[var == "chl", fmi]), num(rp[var == "lprof", fmi]), num(rp[var == "chl", inf]), num(rp[var == "chl", sup])),
-         "- La corrección (~0,03 en β) es mucho menor que la imprecisión entre animales (IC bootstrap de ancho ~1): no cambia la lectura.", "",
+         sprintf("- La corrección (%s en β con la cuadrática) es mucho menor que la imprecisión entre animales (IC bootstrap de ancho %s): no cambia la lectura.",
+                 num(abs(sx[var == "chl", simex_cuad] - sx[var == "chl", b0])),
+                 num(diff(quantile(ctx$bt$orig.chl[ctx$bt$ok == 1], c(0.025, 0.975), names = FALSE)))), "",
          "## Supuestos (de los que depende la cifra)", "",
-         "1. **Radios por clase de Hoenner et al. 2012** (carey, extrapolados a caguama): 3 = 0,51; 2 = 0,67; 1 = 1,02; 0 = 4,15; A = 10,19; B = 9,24 km. Son **percentiles 68** (tabla 1 del artículo) y aquí se usaron como si fueran medias: con un error normal, la σ usada es un 20 % mayor de lo que corresponde. Los ajustes no se han repetido.",
-         "2. **Error normal bivariante isótropo**, sin sesgo, independiente entre días. El error medido por Hoenner et al. 2012 es más ancho en longitud y sigue una t de Student, con colas más pesadas. Eso empuja la atenuación en sentido contrario al punto 1, así que no se sabe si la cifra se queda corta o se pasa.",
+         "1. **Radios por clase de Hoenner et al. 2012** (carey, extrapolados a caguama): 3 = 0,51; 2 = 0,67; 1 = 1,02; 0 = 4,15; A = 10,19; B = 9,24 km. Son **percentiles 68** de la distancia (tabla 1 del artículo); con un error normal, σ = r / 1,51.",
+         "2. **Error normal bivariante isótropo**, sin sesgo, independiente entre días. El error medido por Hoenner et al. 2012 es más ancho en longitud y sigue una t de Student, con colas más pesadas. La normal acierta en el percentil 68, pero no recoge los errores más grandes: la cifra podría quedarse corta.",
          "3. **Solo las presencias tienen error**; los puntos de fondo son posiciones exactas (es lo que son por diseño). Tampoco se mueve el centro del círculo del fondo, que también sale de la posición Argos.",
          "4. **SIMEX**: σ se supone conocido y la curva β(λ) cuadrática (o lineal) hasta λ = −1. La extrapolación no lleva IC; sale de la media de 50 imputaciones por cada λ (0,5; 1; 1,5; 2).",
          "5. **Escala de las covariables**: la clorofila (a) ya es una media de 9 días en 5 km, más ancha que casi todo el error 3/2/1/0: por eso la atenuación es pequeña. La profundidad va a ~460 m.",
@@ -230,7 +232,7 @@ escribir_atenuacion <- function(ctx) {
          sprintf(paste0("> El error de posición Argos atenúa los coeficientes hacia cero. Simulándolo con los radios por clase de ",
                         "Hoenner et al. (2012) y corrigiendo por SIMEX, la atenuación del coeficiente de la clorofila se estima en ",
                         "torno al %s %% (β %s frente a %s), mucho menor que la imprecisión debida al número de animales. La cifra ",
-                        "es orientativa: supone un error normal isótropo y trata como medias unos radios que son percentiles 68."),
+                        "es orientativa: supone un error normal isótropo, que no recoge los errores más grandes, y usa radios medidos en otra especie."),
                  num(pct("chl", "simex_cuad"), 0), num(sx[var == "chl", b0]), num(sx[var == "chl", simex_cuad])), "")
   ruta <- file.path(dir_salida("informes"), "argos-atenuacion.md")
   writeLines(enc2utf8(L), ruta, useBytes = TRUE)
@@ -283,7 +285,7 @@ main_argos <- function() {
   ch <- list(tierra = mean(i1$intentos_tierra > 0), rondas = sum(i1$rondas_chl > 0),
              sin_resolver = sum(is.na(im$chl_a) | is.na(im$prof_m)),
              rep_chl = mean(abs(c0$chl_a / c0$chl_a_modelo - 1) < 1e-4), rep_prof = mean(abs(c0$prof_m / c0$prof_m_modelo - 1) < 1e-4),
-             desplaz = paste(i1[, .(k = mean(desplaz_km)), by = clase][order(match(clase, names(RADIOS)))][,
+             desplaz = paste(i1[, .(k = quantile(desplaz_km, 0.68, names = FALSE)), by = clase][order(match(clase, names(RADIOS)))][,
                              sprintf("clase %s %s", clase, num(k))], collapse = "; "))
   # ajustes: juveniles (todas las λ) y 13 (λ = 1)
   tareas <- c(lapply(sort(unique(im[lam > 0, lam])), function(l) lapply(seq_len(M), function(m) list(c = "juveniles", lam = l, m = m))),

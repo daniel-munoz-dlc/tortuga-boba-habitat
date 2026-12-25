@@ -5,10 +5,10 @@ Para cada presencia del modelo principal (juveniles) y de la sensibilidad de 13 
 escenario P5t_sp, se sortea una posicion «verdadera» alrededor de la observada segun el error de su clase y se
 recalculan clorofila (a) y profundidad en ella. El fondo no se toca.
 
-- Error: normal bivariante isotropa. Si cada eje tiene DE sigma, la distancia sigue una Rayleigh de media
-  sigma * sqrt(pi / 2); tomando r como radio medio de la clase, sigma = r / sqrt(pi / 2). Radios de Hoenner et al. 2012
-  (carey), que son percentiles 68 y no medias: con un error normal, sigma sale un 20 % mayor de lo que corresponde.
-  Se mantiene asi para no cambiar los resultados y se avisa en el informe. ERROR_ARGOS_KM de src/clorofila/exploratorio.py.
+- Error: normal bivariante isotropa. Si cada eje tiene DE sigma, la distancia sigue una Rayleigh(sigma), cuyo percentil
+  p es sigma * sqrt(-2 * ln(1 - p)). Los radios r de Hoenner et al. 2012 (carey, tabla 1) son percentiles 68 de la
+  distancia entre la posicion Argos y la verdadera: sigma = r / sqrt(-2 * ln 0,32) = r / 1,51.
+  ERROR_ARGOS_KM de src/clorofila/exploratorio.py.
 - Sin clase: no hay ninguna en estas presencias (las 129 son de crias). Regla propuesta, por si entran: el radio
   mayor (A, 10,19 km), lo prudente cuando no se sabe (supuesto del autor).
 - Tierra o sin dato: si la posicion cae en una celda de tierra de la batimetria o su clorofila (a) sale NaN, se
@@ -37,6 +37,7 @@ from src.comun.rutas import cargar_env, dir_datos
 
 log = logging.getLogger("imputar_argos")
 SEMILLA = 20261008
+PERCENTIL_RADIO = 0.68  # Hoenner et al. 2012, tabla 1
 ESCENARIO = "P5t_sp"
 LAMBDAS = [0.5, 1.0, 1.5, 2.0]
 RADIO_SIN_CLASE = ERROR_ARGOS_KM["A"]
@@ -70,8 +71,9 @@ def presencias():
 
 
 def sigma_km(clase):
+    """DE por eje de una normal bivariante isotropa cuya distancia tiene el percentil 68 en el radio de la clase."""
     r = clase.map(ERROR_ARGOS_KM).fillna(RADIO_SIN_CLASE).to_numpy(float)
-    return r / np.sqrt(np.pi / 2)
+    return r / np.sqrt(-2 * np.log(1 - PERCENTIL_RADIO))
 
 
 def sortear(lat0, lon0, sig, rng):

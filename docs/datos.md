@@ -211,5 +211,4 @@ La zona del Adriático norte de `config.toml` es solo la de la muestra de la fas
 ## Pendiente
 - Temperatura del mar como variable de control (candidato: `cmems_SST_MED_SST_L4_REP_OBSERVATIONS_010_021`).
 - Versión que sustituye al L3 tras el 2026-11-24.
-- Repetir la corrección del error Argos con los radios de Hoenner et al. (2012) como percentiles 68, que es lo que son; se usaron como medias.
 - Modelo de espacio de estados (`aniMotum`) para el error Argos.

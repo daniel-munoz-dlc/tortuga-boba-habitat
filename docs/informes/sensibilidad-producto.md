@@ -116,10 +116,11 @@ Filas de juveniles de cada escenario (presencias y fondo `p95_n10`), antes de qu
 
 ## 6. Notas
 
-- **Dos pasos en el conjunto común.** El paso 1 solo usa animales con ≥ 20 animal-días. En el conjunto común pasan 5 de los 11 juveniles (en todas las filas, todos o casi todos), así que el β de dos pasos de (1) y (2) **no es comparable** con el de un paso ni con el de (3). Valores en el orden (1) / (2) / (3):
+- **Dos pasos en el conjunto común.** El paso 1 solo usa animales con ≥ 20 animal-días. En el conjunto común pasan menos animales que en todas las filas, así que el β de dos pasos de (1) y (2) **no es comparable** con el de un paso ni con el de (3). Valores en el orden (1) / (2) / (3):
     - P5t_sp: animales con ≥ 20 animal-días 5 / 5 / 11; β 2 pasos con umbral -0,01 / -0,01 / 0,24; sin umbral 0,12 / 0,12 / 0,24; β 1 paso 0,21 / 0,18 / 0,24.
     - P5: animales con ≥ 20 animal-días 5 / 5 / 10; β 2 pasos con umbral 0,20 / 0,25 / 0,30; sin umbral 0,29 / 0,28 / 0,25; β 1 paso 0,41 / 0,35 / 0,24.
-    - En P5t_sp el umbral explica la mayor parte de la diferencia: sin él, el β de dos pasos del conjunto común sube de ~0,02 a ~0,14 (más cerca del 0,20–0,23 de un paso), y en todas las filas, solo con esos 5 animales, baja a ~0,09 (diagnóstico aparte). Viene de qué animales entran, no del producto; el resto es la distinta ponderación entre animales de los dos métodos. En P5 la diferencia es menor y el umbral no la explica del todo.
+    - En P5t_sp, en el conjunto común, quitar el umbral lleva el β de dos pasos de -0,01 a 0,12 en (1) y de -0,01 a 0,12 en (2): cubre el 61 % y el 67 % de la distancia al β de un paso (0,21 y 0,18). En todas las filas (3), usar solo los 5 animales que pasan el umbral en el conjunto común lo lleva de 0,24 a 0,08.
+    - En P5, en el conjunto común, quitar el umbral lleva el β de dos pasos de 0,20 a 0,29 en (1) y de 0,25 a 0,28 en (2): cubre el 42 % y el 32 % de la distancia al β de un paso (0,41 y 0,35). En todas las filas (3), usar solo los 5 animales que pasan el umbral en el conjunto común lo lleva de 0,30 a 0,23.
 - El conjunto común exige L3 válido también en el **fondo**: la disponibilidad queda limitada a píxeles sin nubes ese día (menos de 10 puntos por animal-día). Es parte de la comparación (1)/(2), no un fallo.
 - Con 11 animales los IC son anchos: leer el tamaño del efecto y la anchura, no solo el veredicto.
 - Salidas en `DATOS_DIR/processed/modelos/`: `sens_producto_resumen.csv`, `sens_producto_criterios.csv`, `sens_producto_meses.csv`, `sens_producto_dos_pasos.csv`, `sens_producto_robustez.csv`, `sens_producto_cobertura_a.csv`, `sens_producto_bootstrap.csv` y `sens_producto_bootstrap_robustez.csv`.

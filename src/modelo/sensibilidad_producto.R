@@ -108,20 +108,27 @@ criterios <- function(esc, r, s) {
 
 # Paso 1 de los dos pasos: solo entran animales con >= MIN_ESTRATOS_CLOGIT animal-dias. Se cuenta cuantos pasan en
 # cada conjunto y se repite la combinacion sin umbral, para ver si el umbral explica la diferencia con el de un paso.
+# Ademas, el mismo calculo solo con los animales que pasan el umbral en el conjunto comun: separa que animales entran
+# de que filas entran.
 dos_pasos_diag <- function(todo, todo_comun, esc_p) {
   umbral <- MIN_ESTRATOS_CLOGIT
   on.exit(MIN_ESTRATOS_CLOGIT <<- umbral)
-  rbindlist(lapply(ESCENARIOS_PROD, function(esc) rbindlist(lapply(names(AJUSTES), function(id) {
-    a <- AJUSTES[[id]]
-    d <- cargar(if (a$comun) todo_comun else todo, escenario = esc, col_chl = a$col, esc = esc_p)$d
-    MIN_ESTRATOS_CLOGIT <<- umbral
-    con <- dos_pasos(clogit_animal(d, MODELOS$principal))
-    MIN_ESTRATOS_CLOGIT <<- 1L
-    sin <- dos_pasos(clogit_animal(d, MODELOS$principal))
-    data.table(escenario = esc, ajuste = id, animales = uniqueN(d$animal),
-               animales_umbral = d[uso == 1, .N, by = animal][N >= umbral, .N],
-               b2_chl_umbral = con[var == "chl", beta], b2_chl_sin_umbral = sin[var == "chl", beta])
-  }))))
+  rbindlist(lapply(ESCENARIOS_PROD, function(esc) {
+    d2 <- cargar(todo_comun, escenario = esc, col_chl = AJUSTES$l4_comun$col, esc = esc_p)$d
+    quedan <- d2[uso == 1, .N, by = animal][N >= umbral, animal]
+    rbindlist(lapply(names(AJUSTES), function(id) {
+      a <- AJUSTES[[id]]
+      d <- cargar(if (a$comun) todo_comun else todo, escenario = esc, col_chl = a$col, esc = esc_p)$d
+      MIN_ESTRATOS_CLOGIT <<- umbral
+      con <- dos_pasos(clogit_animal(d, MODELOS$principal))
+      MIN_ESTRATOS_CLOGIT <<- 1L
+      sin <- dos_pasos(clogit_animal(d, MODELOS$principal))
+      data.table(escenario = esc, ajuste = id, animales = uniqueN(d$animal),
+                 animales_umbral = d[uso == 1, .N, by = animal][N >= umbral, .N],
+                 b2_chl_umbral = con[var == "chl", beta], b2_chl_sin_umbral = sin[var == "chl", beta],
+                 b2_chl_animales_comun = dos_pasos(clogit_animal(d[animal %in% quedan], MODELOS$principal))[var == "chl", beta])
+    }))
+  }))
 }
 
 # Cobertura de (a) en las filas de juveniles de cada escenario (presencias y fondo p95_n10), antes de quitar NaN.
@@ -280,17 +287,24 @@ escribir_prod <- function(s, cr, ms, rep_chl_c, dp, rob) {
             esc, MIN_ESTRATOS_CLOGIT, paste(x$animales_umbral, collapse = " / "), paste(num(x$b2_chl_umbral), collapse = " / "),
             paste(num(x$b2_chl_sin_umbral), collapse = " / "), paste(num(x$b_chl), collapse = " / "))
   }
+  # lectura de las filas anteriores, calculada: que parte de la distancia al beta de un paso cubre quitar el umbral
+  lectura_dp <- function(esc) {
+    x <- dpf[escenario == esc][match(names(AJUSTES), ajuste)]
+    cubre <- 100 * (x$b2_chl_sin_umbral - x$b2_chl_umbral)[1:2] / (x$b_chl - x$b2_chl_umbral)[1:2]
+    sprintf(paste0("    - En %s, en el conjunto común, quitar el umbral lleva el β de dos pasos de %s a %s en (1) y de %s a %s en (2): ",
+                   "cubre el %s %% y el %s %% de la distancia al β de un paso (%s y %s). En todas las filas (3), usar solo los %d ",
+                   "animales que pasan el umbral en el conjunto común lo lleva de %s a %s."),
+            esc, num(x$b2_chl_umbral[1]), num(x$b2_chl_sin_umbral[1]), num(x$b2_chl_umbral[2]), num(x$b2_chl_sin_umbral[2]),
+            num(cubre[1], 0), num(cubre[2], 0), num(x$b_chl[1]), num(x$b_chl[2]), x$animales_umbral[2],
+            num(x$b2_chl_umbral[3]), num(x$b2_chl_animales_comun[3]))
+  }
   L <- c(L, "## 6. Notas", "",
          sprintf(paste0("- **Dos pasos en el conjunto común.** El paso 1 solo usa animales con ≥ %d animal-días. En el ",
-                        "conjunto común pasan 5 de los 11 juveniles (en todas las filas, todos o casi todos), así que el β ",
+                        "conjunto común pasan menos animales que en todas las filas, así que el β ",
                         "de dos pasos de (1) y (2) **no es comparable** con el de un paso ni con el de (3). Valores en el orden ",
                         "(1) / (2) / (3):"), MIN_ESTRATOS_CLOGIT),
          fila_dp("P5t_sp"), fila_dp("P5"),
-         paste0("    - En P5t_sp el umbral explica la mayor parte de la diferencia: sin él, el β de dos pasos del conjunto ",
-                "común sube de ~0,02 a ~0,14 (más cerca del 0,20–0,23 de un paso), y en todas las filas, solo con esos 5 ",
-                "animales, baja a ~0,09 (diagnóstico aparte). Viene de qué animales entran, no del producto; el resto es ",
-                "la distinta ponderación entre animales de los dos métodos. En P5 la diferencia es menor y el umbral no ",
-                "la explica del todo."),
+         lectura_dp("P5t_sp"), lectura_dp("P5"),
          paste0("- El conjunto común exige L3 válido también en el **fondo**: la disponibilidad queda limitada a píxeles ",
                 "sin nubes ese día (menos de 10 puntos por animal-día). Es parte de la comparación (1)/(2), no un fallo."),
          "- Con 11 animales los IC son anchos: leer el tamaño del efecto y la anchura, no solo el veredicto.",
