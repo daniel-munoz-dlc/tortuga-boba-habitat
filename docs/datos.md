@@ -201,8 +201,8 @@ La zona del Adriático norte de `config.toml` es solo la de la muestra de la fas
 
 | Fuente | Licencia | En este repositorio |
 |---|---|---|
-| Copernicus Marine (clorofila) | Licencia de Copernicus Marine (uso libre con atribución) | Solo citas; figuras derivadas con atribución |
-| EMODnet Bathymetry (DTM 2024) | CC BY 4.0 | Solo citas; figuras derivadas con atribución |
+| Copernicus Marine (clorofila) | Licencia de Copernicus Marine (uso libre con atribución) | Citas, figuras y, en la web, imágenes derivadas (`web/datos/clorofila.png` y `web/datos/chl/`) y los valores de cada punto en `visor.json`, con atribución |
+| EMODnet Bathymetry (DTM 2024) | CC BY 4.0 | Citas, figuras y, en la web, imágenes derivadas del relieve (`web/datos/` y el fondo de la portada) y la profundidad de cada punto en `visor.json`, con atribución |
 | VLIZ dataset 8128 (DwC-A publicado) | CC BY 4.0; la ficha anota también ODbL | Informes, figuras y `web/datos/{posiciones,visor}.json` (estos, bajo ODbL 1.0), siempre con atribución |
 | Ficheros originales de VLIZ (CSV y hoja de metadatos) | Proporcionados a petición | **No se publican** ni los ficheros ni datos sacados de ellos: ni posiciones ni medidas. `posiciones.json` no sale de aquí. Sí quedan dos rastros: el código que los lee lleva dos equivalencias de nombres de tortugas (`src/telemetria/vliz_original.py`), y aquí se dice en qué coinciden y en qué no las dos fuentes |
 | Creta (OBIS-SEAMAP / Duke) | CC BY-NC 4.0 | **No se publican** posiciones, figuras, resultados ni datos por animal. Solo se cita la fuente, se explica por qué queda fuera y se copian los datos generales de su ficha pública (número de marcas y de registros, sexo, estadio, fechas y zona) en `src/clorofila/creta_y_productos.py`, para la comprobación local |
