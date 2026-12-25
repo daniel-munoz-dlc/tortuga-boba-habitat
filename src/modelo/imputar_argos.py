@@ -6,8 +6,9 @@ escenario P5t_sp, se sortea una posicion «verdadera» alrededor de la observada
 recalculan clorofila (a) y profundidad en ella. El fondo no se toca.
 
 - Error: normal bivariante isotropa. Si cada eje tiene DE sigma, la distancia sigue una Rayleigh de media
-  sigma * sqrt(pi / 2); con el radio medio r de la clase, sigma = r / sqrt(pi / 2). Radios de Hoenner et al. 2012
-  (carey) [verificar si son medias, medianas o percentil 68]: ERROR_ARGOS_KM de src/clorofila/exploratorio.py.
+  sigma * sqrt(pi / 2); tomando r como radio medio de la clase, sigma = r / sqrt(pi / 2). Radios de Hoenner et al. 2012
+  (carey), que son percentiles 68 y no medias: con un error normal, sigma sale un 20 % mayor de lo que corresponde.
+  Se mantiene asi para no cambiar los resultados y se avisa en el informe. ERROR_ARGOS_KM de src/clorofila/exploratorio.py.
 - Sin clase: no hay ninguna en estas presencias (las 129 son de crias). Regla propuesta, por si entran: el radio
   mayor (A, 10,19 km), lo prudente cuando no se sabe (supuesto del autor).
 - Tierra o sin dato: si la posicion cae en una celda de tierra de la batimetria o su clorofila (a) sale NaN, se

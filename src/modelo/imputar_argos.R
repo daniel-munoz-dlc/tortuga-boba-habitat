@@ -5,7 +5,7 @@
 #   estandarización. En cada imputación solo cambian la clorofila (a) y la profundidad de las presencias; el fondo
 #   y los estratos son los mismos (617 animal-días).
 # - Rubin (lambda = 1, M imputaciones): IC de Wald por imputación combinados; fracción de información perdida.
-# - SIMEX (Cook y Stefanski 1994 [verificar]): media de β con varianza de error lambda * sigma^2 (lambda = 0; 0,5;
+# - SIMEX (Cook y Stefanski 1994): media de β con varianza de error lambda * sigma^2 (lambda = 0; 0,5;
 #   1; 1,5; 2) y extrapolación cuadrática a lambda = -1 («sin error»). Orientativo, sin IC.
 # - Bootstrap final: B réplicas de animales con los mismos sorteos que modelo.R (semilla 20261008, mismo orden de
 #   animales), cada réplica con una imputación distinta (m = réplica mod M). El IC recoge a la vez la variación
@@ -25,7 +25,7 @@ local({
 INFORME_ARGOS <- file.path(dir_salida("informes"), "argos-imputacion.md")
 SALIDA <- file.path(dir_datos(), "processed", "modelos")
 ALEAT <- c("chl", "lprof")
-RADIOS <- c(`3` = 0.51, `2` = 0.67, `1` = 1.02, `0` = 4.15, A = 10.19, B = 9.24)  # Hoenner et al. 2012 [verificar]
+RADIOS <- c(`3` = 0.51, `2` = 0.67, `1` = 1.02, `0` = 4.15, A = 10.19, B = 9.24)  # Hoenner et al. 2012, percentil 68
 MODS <- list(principal = c("chl", "lprof"), referencia = c("chl"))
 
 # ------------------------------------------------------------------ datos
@@ -111,14 +111,15 @@ escribir_argos <- function(ctx) {
          "## 1. Qué se hace", "",
          "- Escenario **P5t_sp**, fondo **`p95_n10`**, clorofila (a), modelo principal de `docs/informes/modelo.md` (sin cambiarlo). Solo se mueven las **presencias**; el fondo y los estratos no cambian.",
          paste0("- **Error**: normal bivariante isótropa centrada en la posición observada. Con DE σ por eje, la distancia ",
-                "sigue una Rayleigh de media σ·√(π/2), así que σ = r / √(π/2) para el radio medio r de la clase. Radios ",
-                "de Hoenner et al. 2012 (carey, extrapolado) **[verificar** si son medias, medianas o percentil 68: si ",
-                "fueran medianas, σ = r / 1,18 y el error sería un 6 % mayor**]**:"),
+                "sigue una Rayleigh de media σ·√(π/2), así que σ = r / √(π/2) tomando r como radio medio de la clase. ",
+                "Radios de Hoenner et al. 2012 (carey, extrapolado; doi:10.1371/journal.pone.0040713). **Aviso (2026-12-25)**: ",
+                "la tabla 1 del artículo da **percentiles 68**, no medias. Con un error normal les corresponde σ = r / 1,51, así ",
+                "que la σ usada aquí es un 20 % mayor. Los ajustes no se han repetido:"),
          paste0("    - ", paste(sprintf("clase %s: r = %s km, σ = %s km", names(RADIOS), num(RADIOS), num(RADIOS / sqrt(pi / 2))),
                                collapse = "; "), "."),
-         paste0("- **Por qué esta distribución** (supuesto del autor): es la más sencilla que respeta el radio medio y no ",
-                "inventa una dirección preferente. El error Argos real es más ancho en longitud que en latitud y tiene ",
-                "colas más pesadas que la normal (los modelos de espacio de estados usan t de Student) [verificar]: la ",
+         paste0("- **Por qué esta distribución** (supuesto del autor): es la más sencilla y no ",
+                "inventa una dirección preferente. El error Argos medido por Hoenner et al. 2012 es más ancho en ",
+                "longitud que en latitud y sigue una t de Student, con colas más pesadas que la normal: la ",
                 "imputación probablemente se queda corta en los errores grandes."),
          sprintf(paste0("- **Sin clase**: ninguna de estas presencias (las 129 sin clase son de crías). Regla propuesta, por si ",
                         "entran: el radio mayor (A, %s km), lo prudente cuando no se sabe (supuesto del autor)."), num(RADIOS["A"])),
@@ -131,16 +132,15 @@ escribir_argos <- function(ctx) {
                         "costeras: el pipeline original asigna a esas presencias el píxel válido vecino (≤ 2 km)."),
                  num(100 * ch$rep_chl, 1), num(100 * ch$rep_prof, 1)),
          sprintf(paste0("- Desplazamiento medio con λ = 1 (km): %s; comparar con los radios de entrada."), ch$desplaz),
-         sprintf(paste0("- **M = %d** imputaciones por λ (la regla de White et al. 2011 [verificar] pide M ≥ 100 × fracción ",
-                        "de información perdida; ver abajo). Tiempos medidos: imputación %s min (casi todo es leer los ",
+         sprintf(paste0("- **M = %d** imputaciones por λ (la regla lineal de Bodner 2008 y White et al. 2011, citada por von Hippel, ",
+                        "arXiv:1608.05406, pide M ≥ 100 × fracción de información perdida; ver abajo). Tiempos medidos: imputación %s min (casi todo es leer los ",
                         "días del L3, no depende de M); ajustes %s min; bootstrap final %s min."),
                  ctx$M, ctx$t_py, num(ctx$t_fit, 1), num(ctx$t_bt, 1)), "",
          "## 2. Aviso de método: la imputación no corrige la atenuación", "",
          paste0("El error de posición hace que la covariable de la presencia se mida con ruido, y eso lleva β hacia 0. ",
                 "Pero sortear posiciones alrededor de la observada **sin condicionar en la respuesta** no recupera la ",
                 "posición verdadera: añade otro ruido, independiente de si el punto se usó o no. Por eso lo esperable es ",
-                "que los β **bajen o se queden igual**, no que suban (es el caso conocido de imputar una covariable sin usar ",
-                "la respuesta; ver Cole et al. 2006 [verificar]). Lo que sí mide la imputación es **cuánto dependen los ",
+                "que los β **bajen o se queden igual**, no que suban. Lo que sí mide la imputación es **cuánto dependen los ",
                 "resultados de la posición exacta** (varianza entre imputaciones). Para el sentido y el tamaño del sesgo ",
                 "por atenuación se usa el **SIMEX** de la sección 4."), "",
          "## 3. Reglas de Rubin (λ = 1)", "",
@@ -157,7 +157,7 @@ escribir_argos <- function(ctx) {
   L <- c(L, "## 4. SIMEX: sentido y tamaño de la atenuación", "",
          paste0("Media de β entre imputaciones al sumar error con varianza λσ²; λ = 0 es el modelo sin imputar. ",
                 "La tendencia al subir λ indica hacia dónde empuja el error, y la extrapolación a λ = −1 estima β «sin ",
-                "error». Es orientativa: supone que σ es el correcto y que la curva es cuadrática; no lleva IC."), "",
+                "error» (Cook y Stefanski 1994, doi:10.1080/01621459.1994.10476871). Es orientativa: supone que σ es el correcto y que la curva es cuadrática; no lleva IC."), "",
          tabla(c("Modelo", "Predictor", "β por λ", "SIMEX cuadrático (λ = −1)", "SIMEX lineal (λ = −1)"),
                lapply(seq_len(nrow(sx)), function(i) with(sx[i], c(modelo, NOMBRES[var], serie, num(simex_cuad), num(simex_lin)))),
                c("---", "---", "---", "---:", "---:")), "")
@@ -220,8 +220,8 @@ escribir_atenuacion <- function(ctx) {
                  ctx$M, num(rp[var == "chl", fmi]), num(rp[var == "lprof", fmi]), num(rp[var == "chl", inf]), num(rp[var == "chl", sup])),
          "- La corrección (~0,03 en β) es mucho menor que la imprecisión entre animales (IC bootstrap de ancho ~1): no cambia la lectura.", "",
          "## Supuestos (de los que depende la cifra)", "",
-         "1. **Radios por clase de Hoenner et al. 2012** (carey, extrapolados a caguama): 3 = 0,51; 2 = 0,67; 1 = 1,02; 0 = 4,15; A = 10,19; B = 9,24 km. **[verificar]** si son medias, medianas o percentil 68: si fueran medianas, el error sería un 6 % mayor y la atenuación algo más.",
-         "2. **Error normal bivariante isótropo**, sin sesgo, independiente entre días. El error Argos real es más ancho en longitud y tiene colas más pesadas **[verificar]**: probablemente **subestima** la atenuación.",
+         "1. **Radios por clase de Hoenner et al. 2012** (carey, extrapolados a caguama): 3 = 0,51; 2 = 0,67; 1 = 1,02; 0 = 4,15; A = 10,19; B = 9,24 km. Son **percentiles 68** (tabla 1 del artículo) y aquí se usaron como si fueran medias: con un error normal, la σ usada es un 20 % mayor de lo que corresponde. Los ajustes no se han repetido.",
+         "2. **Error normal bivariante isótropo**, sin sesgo, independiente entre días. El error medido por Hoenner et al. 2012 es más ancho en longitud y sigue una t de Student, con colas más pesadas. Eso empuja la atenuación en sentido contrario al punto 1, así que no se sabe si la cifra se queda corta o se pasa.",
          "3. **Solo las presencias tienen error**; los puntos de fondo son posiciones exactas (es lo que son por diseño). Tampoco se mueve el centro del círculo del fondo, que también sale de la posición Argos.",
          "4. **SIMEX**: σ se supone conocido y la curva β(λ) cuadrática (o lineal) hasta λ = −1. La extrapolación no lleva IC; sale de la media de 50 imputaciones por cada λ (0,5; 1; 1,5; 2).",
          "5. **Escala de las covariables**: la clorofila (a) ya es una media de 9 días en 5 km, más ancha que casi todo el error 3/2/1/0: por eso la atenuación es pequeña. La profundidad va a ~460 m.",
@@ -230,7 +230,7 @@ escribir_atenuacion <- function(ctx) {
          sprintf(paste0("> El error de posición Argos atenúa los coeficientes hacia cero. Simulándolo con los radios por clase de ",
                         "Hoenner et al. (2012) y corrigiendo por SIMEX, la atenuación del coeficiente de la clorofila se estima en ",
                         "torno al %s %% (β %s frente a %s), mucho menor que la imprecisión debida al número de animales. La cifra ",
-                        "supone un error normal isótropo, probablemente optimista para las clases A y B."),
+                        "es orientativa: supone un error normal isótropo y trata como medias unos radios que son percentiles 68."),
                  num(pct("chl", "simex_cuad"), 0), num(sx[var == "chl", b0]), num(sx[var == "chl", simex_cuad])), "")
   ruta <- file.path(dir_salida("informes"), "argos-atenuacion.md")
   writeLines(enc2utf8(L), ruta, useBytes = TRUE)

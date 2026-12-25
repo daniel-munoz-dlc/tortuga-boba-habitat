@@ -5,18 +5,18 @@ Generado por `src/modelo/imputar_argos.py` (posiciones y covariables) y `src/mod
 ## 1. Qué se hace
 
 - Escenario **P5t_sp**, fondo **`p95_n10`**, clorofila (a), modelo principal de `docs/informes/modelo.md` (sin cambiarlo). Solo se mueven las **presencias**; el fondo y los estratos no cambian.
-- **Error**: normal bivariante isótropa centrada en la posición observada. Con DE σ por eje, la distancia sigue una Rayleigh de media σ·√(π/2), así que σ = r / √(π/2) para el radio medio r de la clase. Radios de Hoenner et al. 2012 (carey, extrapolado) **[verificar** si son medias, medianas o percentil 68: si fueran medianas, σ = r / 1,18 y el error sería un 6 % mayor**]**:
+- **Error**: normal bivariante isótropa centrada en la posición observada. Con DE σ por eje, la distancia sigue una Rayleigh de media σ·√(π/2), así que σ = r / √(π/2) tomando r como radio medio de la clase. Radios de Hoenner et al. 2012 (carey, extrapolado; doi:10.1371/journal.pone.0040713). **Aviso (2026-12-25)**: la tabla 1 del artículo da **percentiles 68**, no medias. Con un error normal les corresponde σ = r / 1,51, así que la σ usada aquí es un 20 % mayor. Los ajustes no se han repetido:
     - clase 3: r = 0,51 km, σ = 0,41 km; clase 2: r = 0,67 km, σ = 0,53 km; clase 1: r = 1,02 km, σ = 0,81 km; clase 0: r = 4,15 km, σ = 3,31 km; clase A: r = 10,19 km, σ = 8,13 km; clase B: r = 9,24 km, σ = 7,37 km.
-- **Por qué esta distribución** (supuesto del autor): es la más sencilla que respeta el radio medio y no inventa una dirección preferente. El error Argos real es más ancho en longitud que en latitud y tiene colas más pesadas que la normal (los modelos de espacio de estados usan t de Student) [verificar]: la imputación probablemente se queda corta en los errores grandes.
+- **Por qué esta distribución** (supuesto del autor): es la más sencilla y no inventa una dirección preferente. El error Argos medido por Hoenner et al. 2012 es más ancho en longitud que en latitud y sigue una t de Student, con colas más pesadas que la normal: la imputación probablemente se queda corta en los errores grandes.
 - **Sin clase**: ninguna de estas presencias (las 129 sin clase son de crías). Regla propuesta, por si entran: el radio mayor (A, 10,19 km), lo prudente cuando no se sabe (supuesto del autor).
 - **Tierra o sin dato**: si la posición sorteada cae en tierra (batimetría ~460 m) o su clorofila (a) es NaN, se vuelve a sortear. Con λ = 1: 1,9 % de los puntos necesitaron otro sorteo por tierra; 5 por falta de clorofila; sin resolver: 0.
 - **Comprobación del código** (λ = 0, posición observada): reproduce la clorofila (a) de `datos_modelo.csv` en el 99,2 % de las presencias y la profundidad en el 100,0 %. Las que no, son costeras: el pipeline original asigna a esas presencias el píxel válido vecino (≤ 2 km).
 - Desplazamiento medio con λ = 1 (km): clase 3 0,51; clase 2 0,66; clase 1 1,02; clase 0 4,10; clase A 10,06; clase B 9,31; comparar con los radios de entrada.
-- **M = 50** imputaciones por λ (la regla de White et al. 2011 [verificar] pide M ≥ 100 × fracción de información perdida; ver abajo). Tiempos medidos: imputación 5.1 min (casi todo es leer los días del L3, no depende de M); ajustes 1,2 min; bootstrap final 2,7 min.
+- **M = 50** imputaciones por λ (la regla lineal de Bodner 2008 y White et al. 2011, citada por von Hippel, arXiv:1608.05406, pide M ≥ 100 × fracción de información perdida; ver abajo). Tiempos medidos: imputación 5.1 min (casi todo es leer los días del L3, no depende de M); ajustes 1,2 min; bootstrap final 2,7 min.
 
 ## 2. Aviso de método: la imputación no corrige la atenuación
 
-El error de posición hace que la covariable de la presencia se mida con ruido, y eso lleva β hacia 0. Pero sortear posiciones alrededor de la observada **sin condicionar en la respuesta** no recupera la posición verdadera: añade otro ruido, independiente de si el punto se usó o no. Por eso lo esperable es que los β **bajen o se queden igual**, no que suban (es el caso conocido de imputar una covariable sin usar la respuesta; ver Cole et al. 2006 [verificar]). Lo que sí mide la imputación es **cuánto dependen los resultados de la posición exacta** (varianza entre imputaciones). Para el sentido y el tamaño del sesgo por atenuación se usa el **SIMEX** de la sección 4.
+El error de posición hace que la covariable de la presencia se mida con ruido, y eso lleva β hacia 0. Pero sortear posiciones alrededor de la observada **sin condicionar en la respuesta** no recupera la posición verdadera: añade otro ruido, independiente de si el punto se usó o no. Por eso lo esperable es que los β **bajen o se queden igual**, no que suban. Lo que sí mide la imputación es **cuánto dependen los resultados de la posición exacta** (varianza entre imputaciones). Para el sentido y el tamaño del sesgo por atenuación se usa el **SIMEX** de la sección 4.
 
 ## 3. Reglas de Rubin (λ = 1)
 
@@ -35,7 +35,7 @@ En el conjunto de 13, «chl × adulto» es la diferencia de los adultos (Luna y 
 
 ## 4. SIMEX: sentido y tamaño de la atenuación
 
-Media de β entre imputaciones al sumar error con varianza λσ²; λ = 0 es el modelo sin imputar. La tendencia al subir λ indica hacia dónde empuja el error, y la extrapolación a λ = −1 estima β «sin error». Es orientativa: supone que σ es el correcto y que la curva es cuadrática; no lleva IC.
+Media de β entre imputaciones al sumar error con varianza λσ²; λ = 0 es el modelo sin imputar. La tendencia al subir λ indica hacia dónde empuja el error, y la extrapolación a λ = −1 estima β «sin error» (Cook y Stefanski 1994, doi:10.1080/01621459.1994.10476871). Es orientativa: supone que σ es el correcto y que la curva es cuadrática; no lleva IC.
 
 | Modelo | Predictor | β por λ | SIMEX cuadrático (λ = −1) | SIMEX lineal (λ = −1) |
 |---|---|---|---:|---:|
