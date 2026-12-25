@@ -2,7 +2,7 @@
 
 Generado por `src/modelo/sensibilidades.R` (usa las funciones de `modelo.R`). **No se edita a mano.**
 
-Se cambia **una decisión cada vez** respecto al modelo principal (`docs/informes/modelo.md`) y se reajustan el modelo de un paso (Muff et al. 2020 [verificar]), la referencia (solo clorofila) y los dos pasos. β por 1 DE con la **estandarización del principal** (comparables entre filas), salvo la distancia a costa, estandarizada con sus filas. Todas las variantes exigen clorofila (a) y profundidad no NaN, así que usan las mismas celdas que el principal.
+Se cambia **una decisión cada vez** respecto al modelo principal (`docs/informes/modelo.md`) y se reajustan el modelo de un paso (Muff et al. 2020), la referencia (solo clorofila) y los dos pasos. β por 1 DE con la **estandarización del principal** (comparables entre filas), salvo la distancia a costa, estandarizada con sus filas. Todas las variantes exigen clorofila (a) y profundidad no NaN, así que usan las mismas celdas que el principal.
 IC: *bootstrap* de animales con **B = 1.000**, semilla `20261008`. Un `*` marca los IC que no incluyen el 0.
 
 ## 1. Coeficientes del modelo principal en cada variante
@@ -44,7 +44,7 @@ Rango al dejar uno fuera: β chl de 0,35 a 0,63 (principal 0,47); β prof. de -0
 ## 3. Notas
 
 - Tope de días: 30 por animal, sorteados con la semilla `20261008` (supuesto del autor). Antes del tope: Seis 113, Cuqui 91, Luisa 86, Theworld 75, Ali 72, Vistamar 48, NuevaVicenta 34, Nueve 30, Kika 23, Wonder 23, Princess 22.
-- Solo clases 3/2/1 es la única aproximación al error Argos que hay aquí: quita las posiciones con más error (0, A, B) pero también días y animales. Un análisis del error propiamente dicho (simular desplazamientos según la clase y reajustar) queda pendiente.
+- Solo clases 3/2/1 es la única aproximación al error Argos que hay aquí: quita las posiciones con más error (0, A, B) pero también días y animales. El análisis del error propiamente dicho (simular desplazamientos según la clase y reajustar) está en `docs/informes/argos-imputacion.md`.
 - Sin Yaiza no aplica: es adulta y no entra en el modelo de juveniles. El radio de P5t_sp es el de P5t (ver nota de cierre).
 - Datos por variante en `DATOS_DIR/processed/modelos/sensibilidades.csv`.
 

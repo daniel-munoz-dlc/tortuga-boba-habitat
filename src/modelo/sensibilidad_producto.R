@@ -174,7 +174,7 @@ escribir_prod <- function(s, cr, ms, rep_chl_c, dp, rob) {
   pr_t <- todos[escenario == "P5t_sp"]
   L <- c("# Sensibilidad del modelo de juveniles al producto de clorofila", "",
          "Generado por `src/modelo/sensibilidad_producto.R` (funciones de `modelo.R`, sin cambiarlas). **No se edita a mano.**", "",
-         paste0("Modelo de un paso de `docs/informes/modelo.md` (Muff et al. 2020 [verificar]) con clorofila + profundidad, juveniles de ",
+         paste0("Modelo de un paso de `docs/informes/modelo.md` (Muff et al. 2020) con clorofila + profundidad, juveniles de ",
                 "VLIZ, fondo `p95_n10`. **Creta queda fuera**: no tiene puntos de fondo ni profundidad (su caja se sale de la ",
                 "batimetría descargada) y sus animales son adultas; el modelo es de juveniles."), "",
          paste0("**El principal sigue siendo (a)**, la media del L3 en 9 días y 5 km. Se elige por criterios metodológicos ",

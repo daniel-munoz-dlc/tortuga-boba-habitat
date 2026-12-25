@@ -2,7 +2,7 @@
 
 Generado por `src/modelo/sensibilidad_producto.R` (funciones de `modelo.R`, sin cambiarlas). **No se edita a mano.**
 
-Modelo de un paso de `docs/informes/modelo.md` (Muff et al. 2020 [verificar]) con clorofila + profundidad, juveniles de VLIZ, fondo `p95_n10`. **Creta queda fuera**: no tiene puntos de fondo ni profundidad (su caja se sale de la batimetría descargada) y sus animales son adultas; el modelo es de juveniles.
+Modelo de un paso de `docs/informes/modelo.md` (Muff et al. 2020) con clorofila + profundidad, juveniles de VLIZ, fondo `p95_n10`. **Creta queda fuera**: no tiene puntos de fondo ni profundidad (su caja se sale de la batimetría descargada) y sus animales son adultas; el modelo es de juveniles.
 
 **El principal sigue siendo (a)**, la media del L3 en 9 días y 5 km. Se elige por criterios metodológicos (solo datos observados, cobertura completa y ventana justificada; ver `docs/datos.md`), **no por la significación de β**. La regla se escribió después de ver resultados preliminares. (b), (c) y (d) son análisis de sensibilidad.
 

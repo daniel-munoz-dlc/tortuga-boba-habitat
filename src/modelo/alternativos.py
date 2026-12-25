@@ -5,7 +5,8 @@ Calcula de nuestros datos lo que cada modelo necesita (regularidad de los pasos 
 error frente a paso, convergencia de los bootstrap ya hechos) y escribe docs/informes/modelos-alternativos.md con una ficha
 por modelo, un orden recomendado y un criterio de parada. No instala ni descarga nada.
 
-Paquetes y referencias: comprobados el 2026-10-19 en CRAN, r-universe y Crossref (lo que no, va con [verificar]).
+Paquetes y referencias: comprobados el 2026-10-19 en CRAN, r-universe y Crossref; revisadas el
+2026-12-25.
 
 Uso (desde la raíz del repositorio):
     python -m src.modelo.alternativos
@@ -21,7 +22,7 @@ from src.comun.rutas import dir_salida, cargar_env, dir_datos
 log = logging.getLogger("alternativos")
 INFORME = dir_salida("informes") / "modelos-alternativos.md"
 ESCENARIO = "P5t_sp"
-ERROR_KM = {"3": 0.51, "2": 0.67, "1": 1.02, "0": 4.15, "A": 10.19, "B": 9.24}  # Hoenner et al. 2012 [verificar estadistico]
+ERROR_KM = {"3": 0.51, "2": 0.67, "1": 1.02, "0": 4.15, "A": 10.19, "B": 9.24}  # Hoenner et al. 2012 percentil 68
 CONSULTA = "2026-10-19"
 
 
@@ -78,7 +79,7 @@ def escribir(h):
     conv = "; ".join(f"{k}: {a} de {b}" for k, (a, b) in h["conv"].items())
     L = ["# Modelos alternativos: evaluación sin ajustar", "",
          "Generado por `src/modelo/alternativos.py`. **No se edita a mano.** No se ha instalado ni ajustado nada: "
-         f"paquetes, versiones y referencias comprobados el {CONSULTA} en CRAN, r-universe y Crossref; lo que no, va con **[verificar]**.",
+         f"paquetes, versiones y referencias comprobados el {CONSULTA} en CRAN, r-universe y Crossref, y revisados el 2026-12-25.",
          "", "## 1. Punto de partida: lo que tenemos y lo que falla", "",
          f"- **Modelo actual**: selección usado frente a disponible por animal-día (Muff, Signer y Fieberg 2020, *J Anim Ecol* 89(1): 80–92, "
          "doi:10.1111/1365-2656.13087, **verificado en Crossref**), glmmTMB, fondo en un círculo de radio P95 del paso diario.",
@@ -87,7 +88,7 @@ def escribir(h):
          f"- **Regularidad**: de {h['pares']} pares de días seguidos de un mismo animal, {h['consecutivos']} ({fmt(100 * h['consecutivos'] / h['pares'], 0)} %) "
          f"están a 1 día; {h['huecos']} tienen hueco (máximo {h['hueco_max']} días). Paso diario (días consecutivos): mediana "
          f"{fmt(pq[1])} km (P25–P75 {fmt(pq[0])}–{fmt(pq[2])}; P95 {fmt(pq[3])}).",
-         f"- **Error frente a paso**: error medio de la posición del día {fmt(h['err_medio'])} km (radios de Hoenner 2012 [verificar estadístico]); "
+         f"- **Error frente a paso**: radio de error de la posición del día, de media, {fmt(h['err_medio'])} km (percentiles 68 por clase de Hoenner et al. 2012); "
          f"el {fmt(100 * h['frac_ab'], 0)} % de las presencias son A o B (~10 km), es decir, un error de **~{fmt(100 * ratio_ab, 0)} % del paso mediano**. "
          "A esa escala, los ángulos de giro diarios son casi ruido para esas posiciones.",
          f"- **Posiciones sin usar**: esos días tienen una mediana de {fmt(h['pos_dia'][1], 0)} posiciones Argos filtradas "
@@ -114,8 +115,8 @@ def escribir(h):
         ("Coste y riesgo", "Bajo en modelo (mismo código glmmTMB). Medio en datos: generar pasos disponibles y volver a extraer "
                            "clorofila (a) y profundidad (el pipeline de `clorofila.py` sirve). Riesgo: con el error actual los "
                            "giros diarios no aportan; mejor sobre posiciones de un modelo de espacio de estados (2.5)."),
-        ("Paquetes", "`amt` 0.3.1.0 (CRAN, 2026-01-30, R ≥ 4.1; arrastra `sf`, `terra`, `ctmm`, `dplyr`…, todas con binario "
-                     "para Windows en CRAN [verificar para R 4.3.1]). Se puede hacer sin `amt` con nuestro código."),
+        ("Paquetes", "`amt` 0.3.1.0 (CRAN, 2026-01-30, R ≥ 4.1; arrastra `sf`, `terra`, `ctmm`, `dplyr`…; "
+                     "CRAN solo ofrece binarios de Windows para las versiones recientes de R). Se puede hacer sin `amt` con nuestro código."),
         ("Veredicto", "**Sí**, en segundo lugar, sobre las posiciones del modelo de espacio de estados. Es la mejora más "
                       "directa del diseño de lo disponible y deja el resto del análisis igual."),
     ])
@@ -145,8 +146,8 @@ def escribir(h):
                       "animal si se quiere variación entre animales: con 11 animales, no la hay."),
         ("Qué corrige", "Nada de la lista: si acaso, la forma lineal impuesta, que los datos no contradicen."),
         ("Coste y riesgo", "Bajo de instalar (`mgcv` 1.8-42 ya está en la librería fijada). Pero la logística condicional con "
-                           "estrato de varianza fija no es directa en `mgcv` (habría que usar `cox.ph` estratificado o un efecto "
-                           "aleatorio enorme) [verificar]. Riesgo: curvas sobreajustadas que parecen hallazgos."),
+                           "estratos no es directa en `mgcv`: su manual propone un modelo de Cox estratificado (`cox.ph`). "
+                           "Riesgo: curvas sobreajustadas que parecen hallazgos."),
         ("Paquetes", "`mgcv` (instalado); `gamm4` no hace falta."),
         ("Veredicto", "**No**. La pregunta de la forma ya está contestada con lo que los datos permiten."),
     ])
@@ -155,8 +156,8 @@ def escribir(h):
         ("Diferencia con lo actual", "En lugar del bootstrap de ~7 animales distintos por réplica, una distribución a posteriori "
                                      "para β, las DE y ρ. Muff, Signer y Fieberg (2020) dan exactamente este modelo en INLA "
                                      "(el título lo dice: «using Bayesian or frequentist computation», **verificado**)."),
-        ("Qué exige", "Los mismos datos. El intercepto por estrato de varianza fija se hace en INLA fijando la precisión "
-                      "(como en el artículo [verificar código]); en `brms` no hay una forma directa de fijarla [verificar]."),
+        ("Qué exige", "Los mismos datos. El intercepto por estrato de varianza fija se hace en INLA fijando la precisión, "
+                      "como en el artículo; en `brms`, con un a priori `constant()`."),
         ("Qué corrige", "Los **problemas numéricos**: varianzas en el borde (" + str(h["borde_sd"]) + " réplicas del principal), "
                         "réplicas que no convergen con correlación libre y la estimación de ρ (un a priori LKJ o similar la "
                         "regulariza). Da intervalos sin depender de un bootstrap con pocos animales distintos. **No** crea "
@@ -164,7 +165,7 @@ def escribir(h):
         ("Coste y riesgo", "INLA: medio (instalación propia, ajuste en segundos-minutos). `brms`: alto (Stan, compilar con "
                            "Rtools en Windows, miles de filas por 617 estratos: lento). Riesgo: que el a priori decida; "
                            "obligatorio un análisis de sensibilidad al a priori."),
-        ("Paquetes", "INLA desde su repositorio propio, no CRAN [verificar URL y compatibilidad con R 4.3.1]. "
+        ("Paquetes", "INLA desde su repositorio propio, no CRAN; para R 4.3 su página indica la versión 23.05.30. "
                      "`brms` 2.23.0 (CRAN, 2025-09-09, R ≥ 3.6; importa `rstan` ≥ 2.29; `cmdstanr` opcional desde el r-universe de Stan)."),
         ("Veredicto", "**Sí, con INLA**, en tercer lugar: es el modelo final reestimado, para contrastar la correlación libre "
                       "y las varianzas. `brms` no: el mismo resultado con mucho más coste."),
@@ -177,13 +178,12 @@ def escribir(h):
                                      "aprovecha todas, rellena los huecos cortos y da una distribución de cada posición. Sustituye "
                                      "a la imputación del paso 2 por una mejor (error estimado de nuestros datos, no extrapolado de carey)."),
         ("Qué exige", "Posiciones con clase Argos (las tenemos todas en juveniles; las 129 sin clase son de crías) y una escala "
-                      "de tiempo. Jonsen et al. 2020 (verificado en notas anteriores) describe el método."),
+                      "de tiempo. Jonsen et al. 2020 (doi:10.1186/s40462-020-00217-7) describe el método."),
         ("Qué corrige", "El **error Argos** (estimado, no supuesto), los **huecos** y la elección arbitraria de la posición del día. "
                         "Con el modelo `mp`, un índice continuo de persistencia (aproximación barata a los estados). "
                         "Ayuda algo con la autocorrelación. **No** corrige pocos animales."),
         ("Coste y riesgo", "Medio: `aniMotum` no está en CRAN; se instala desde r-universe y usa TMB (ya instalado, 1.9.17). "
-                           "Riesgo: los binarios de r-universe se construyen para versiones recientes de R y nuestra versión "
-                           "fijada es 4.3.1 → puede tocar compilar (Rtools) [verificar]. Hay que volver a extraer clorofila y "
+                           "Hay que volver a extraer clorofila y "
                            "profundidad para las posiciones nuevas (pipeline existente)."),
         ("Paquetes", "`aniMotum` 1.2-17 (r-universe de ianjonsen; instalación con `repos = c('https://ianjonsen.r-universe.dev', "
                      "'https://cloud.r-project.org')`). **No usar** `foieGras` (archivado en CRAN el 2022-12-12 por depender del "
@@ -199,7 +199,7 @@ def escribir(h):
         ("Qué exige", "Presencias independientes y un fondo que represente lo accesible; nuestros datos no cumplen ninguna de las dos."),
         ("Qué corrige", "Nada de la lista. Añadiría sesgo (dónde se soltaron los animales) disfrazado de idoneidad."),
         ("Coste y riesgo", "Bajo de instalar; riesgo alto de que el mapa se lea como resultado."),
-        ("Paquetes", "`maxnet` 0.1.4 (CRAN, 2021-07-09; importa `glmnet`). Referencias de MaxEnt (Phillips et al.) [verificar]."),
+        ("Paquetes", "`maxnet` 0.1.4 (CRAN, 2021-07-09; importa `glmnet`). MaxEnt: Phillips, Anderson y Schapire 2006, doi:10.1016/j.ecolmodel.2005.03.026."),
         ("Veredicto", "**No**. Para la web, mejor un mapa de la **selección relativa (log RSS)** del modelo final sobre las mallas "
                       "diarias de clorofila y profundidad, con su incertidumbre y el aviso de que es una media de 11 juveniles."),
     ])
@@ -237,7 +237,9 @@ def escribir(h):
           "- Avgar et al. (2016), *Methods Ecol Evol* 7(5): 619–630, doi:10.1111/2041-210X.12528.",
           "- McClintock y Michelot (2018), *Methods Ecol Evol* 9(6): 1518–1530, doi:10.1111/2041-210X.12995 (Crossref).",
           "- CRAN: `amt` 0.3.1.0, `momentuHMM` 1.5.8, `brms` 2.23.0, `maxnet` 0.1.4; `foieGras` y `bsam` archivados (fechas arriba).",
-          "- r-universe: `aniMotum` 1.2-17 (ianjonsen.r-universe.dev).", ""]
+          "- r-universe: `aniMotum` 1.2-17 (ianjonsen.r-universe.dev).", "",
+          "Comprobadas el 2026-12-25: Hoenner et al. (2012), tabla 1, doi:10.1371/journal.pone.0040713; Jonsen et al. (2020); "
+          "Phillips et al. (2006); manuales de `mgcv` y `brms`; páginas de descarga de `amt` y de R-INLA.", ""]
     INFORME.write_text("\n".join(L) + "\n", encoding="utf-8")
     log.info("informe: %s", INFORME)
 

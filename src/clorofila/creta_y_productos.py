@@ -123,7 +123,7 @@ def escribir_creta(cr):
     filas = [
         ("Marcas puestas", f"{f['marcas']}", "no consta (solo llegan las que transmiten)", "no comprobable"),
         ("Marcas que transmiten", f"{f['transmiten']}", f"{cr['animales']} animales", "sí" if cr["animales"] == f["transmiten"] else "**no**"),
-        ("Sexo", f"{f['hembras']} hembras y {f['machos']} macho", "no consta en los registros de GBIF", "no comprobable [verificar con Patel et al.]"),
+        ("Sexo", f"{f['hembras']} hembras y {f['machos']} macho", "no consta en los registros de GBIF", "no comprobable con nuestros datos"),
         ("Estadio", f["estadio"], "no consta por registro", "no comprobable"),
         ("Primera posición", f["inicio"], cr["inicio"].strftime("%Y-%m-%d %H:%M UTC"), "sí" if cr["inicio"].strftime("%Y-%m-%d") == f["inicio"] else "**no**"),
         ("Última posición", f["fin"], cr["fin"].strftime("%Y-%m-%d %H:%M UTC"), "sí" if cr["fin"].strftime("%Y-%m-%d") == f["fin"] else "**no**"),

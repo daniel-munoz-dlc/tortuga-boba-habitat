@@ -1,7 +1,7 @@
 # Modelo principal de selección de hábitat (usado frente a disponible): juveniles, escenario P5t_sp, fondo p95_n10.
 #
 # - Modelo principal: log10 chl (a) + log10 profundidad. Referencia: solo log10 chl (a), en las mismas filas.
-# - Método de Muff, Signer y Fieberg 2020 [verificar]: logística condicional ajustada como Poisson con un intercepto
+# - Método de Muff, Signer y Fieberg 2020 (doi:10.1111/1365-2656.13087): logística condicional ajustada como Poisson con un intercepto
 #   por estrato (animal-día) de varianza fija grande y pendientes aleatorias por animal, independientes entre sí.
 # - Contraste en dos pasos: un clogit por animal (survival::clogit) y combinación de los coeficientes por efectos
 #   aleatorios (DerSimonian-Laird; supuesto del autor, ver informe).
@@ -26,7 +26,7 @@ SEMILLA <- 20261008L  # la de src/clorofila/clorofila.py
 ESCENARIO <- "P5t_sp"
 CONJUNTO <- "p95_n10"
 GRUPO <- "juveniles"
-LOG_SD_ESTRATO <- log(1e3)  # varianza fija 10^6 del intercepto por estrato (Muff et al. 2020 [verificar])
+LOG_SD_ESTRATO <- log(1e3)  # varianza fija 10^6 del intercepto por estrato (Muff et al. 2020)
 MIN_ESTRATOS_CLOGIT <- 20  # supuesto del autor: animales con menos animal-días no entran en el paso 1
 NOMBRES <- c(chl = "log10 chl (a)", lprof = "log10 profundidad")
 MODELOS <- list(principal = c("chl", "lprof"), referencia = c("chl"))
@@ -199,8 +199,8 @@ escribir_informe <- function(ctx) {
   dias <- d[uso == 1, .N, by = animal][order(-N)]
   L <- c("# Modelo de selección de hábitat: juveniles", "",
          "Generado por `src/modelo/modelo.R` a partir de `src/modelo/preparar.py`. **No se edita a mano.** ",
-         paste0("Lo que depende de una decisión propia va marcado como **supuesto del autor**; la referencia del método ",
-                "no se ha comprobado y va marcada **[verificar]**. Sin p-valores: los días de un mismo animal no son ",
+         paste0("Lo que depende de una decisión propia va marcado como **supuesto del autor**; las referencias ",
+                "del método se comprobaron el 2026-12-25 (sección 6). Sin p-valores: los días de un mismo animal no son ",
                 "independientes y la incertidumbre se da con intervalos por *bootstrap* de animales enteros."), "",
          "## 1. Datos", "",
          sprintf(paste0("- Escenario **%s** (P5t sin los días parados de Kika, ver `docs/informes/exploratorio.md`), fondo ",
@@ -226,7 +226,7 @@ escribir_informe <- function(ctx) {
            c(sprintf("`%s`", dias$animal[i]), dias$N[i], paste0(num(100 * dias$N[i] / sum(dias$N), 1), " %")))), "")
 
   L <- c(L, "## 2. Método", "",
-         paste0("- **Modelo de un paso (Muff, Signer y Fieberg 2020, *J Anim Ecol* [verificar])**: `glmmTMB`, familia ",
+         paste0("- **Modelo de un paso (Muff, Signer y Fieberg 2020, *J Anim Ecol*, doi:10.1111/1365-2656.13087)**: `glmmTMB`, familia ",
                 "Poisson, `uso ~ -1 + chl + lprof + (1 | estrato) + (0 + chl | animal) + (0 + lprof | animal)`. El ",
                 "intercepto por estrato tiene la varianza **fijada** en 10^6 (no se estima), con lo que equivale a una ",
                 "logística condicional por animal-día. Las pendientes aleatorias por animal son independientes entre ",
@@ -234,8 +234,8 @@ escribir_informe <- function(ctx) {
          paste0("- **Dos pasos (contraste)**: un `clogit` por animal (`survival`, estrato = animal-día) y combinación ",
                 "de los coeficientes por efectos aleatorios de **DerSimonian-Laird** (media ponderada por 1 / (EE² + τ²) ",
                 "y desviación entre animales τ). **Supuesto del autor**: es la combinación de metaanálisis estándar; el ",
-                "método en dos pasos de Craiu, Duchesne y Fortin (paquete `TwoStepCLogit`) usa otro estimador ",
-                sprintf("**[verificar]**. Solo entran animales con ≥ %d animal-días (supuesto del autor).", MIN_ESTRATOS_CLOGIT)),
+                "método en dos pasos de Craiu et al. 2011 (paquete `TwoStepCLogit`) usa otro estimador, con un ",
+                sprintf("algoritmo EM. Solo entran animales con ≥ %d animal-días (supuesto del autor).", MIN_ESTRATOS_CLOGIT)),
          sprintf(paste0("- **Intervalos**: *bootstrap* de animales enteros, %s réplicas, semilla `%d`. En cada réplica se ",
                         "sortean %d animales con reemplazo (un animal repetido entra como animales distintos) y se ",
                         "reajustan los dos modelos y los dos pasos con la estandarización original. IC = percentiles ",
@@ -325,8 +325,8 @@ lectura <- function(est, bt) {
   sintesis <- if (file.exists(f_sens)) {
     sv <- fread(f_sens)[!startsWith(id, "sin_")]
     sprintf(paste0("- **Síntesis**: Con 11 juveniles, la estimación del efecto de la clorofila es positiva en todas las ",
-                   "variantes (β entre %s y %s por DE) pero imprecisa; sin controlar la profundidad parece claramente ",
-                   "seleccionada (%s–%s), así que buena parte del efecto aparente se explica por la costa. ",
+                   "variantes (β entre %s y %s por DE) pero imprecisa; sin controlar la profundidad ",
+                   "sale mayor (%s–%s). Parte de esa diferencia puede deberse a la cercanía a la costa, pero su tamaño es incierto. ",
                    "(%d variantes de `docs/informes/sensibilidades.md`.)"),
             num(min(sv$b_chl)), num(max(sv$b_chl)), num(min(sv$b_chl_ref)), num(max(sv$b_chl_ref)), nrow(sv))
   } else "- **Síntesis**: pendiente de ejecutar `src/modelo/sensibilidades.R`."
@@ -362,9 +362,11 @@ lectura <- function(est, bt) {
            "DE entre animales es orientativo y puede ir sesgado hacia abajo (supuesto del autor). El de β, con 11 ",
            "unidades, también puede quedarse corto: es un intervalo honesto respecto a la dependencia entre días, no uno exacto."),
     paste0("- **Lo que no recoge el modelo**: el error Argos (sobre todo A/B, ~10 km) frente a celdas de ~1 km (clorofila) ",
-           "y ~460 m (profundidad) lleva los coeficientes hacia 0; la escala del fondo (radio P95, 57–69 km) está fija; ",
+           "y ~460 m (profundidad) lleva los coeficientes hacia 0; la escala del fondo (radio P95, ~55 km) está fija; ",
            "y las presencias en celdas de tierra salen (no tienen profundidad). Todo esto va a las sensibilidades."),
-    "- **Método**: Muff et al. 2020 y Craiu et al. (dos pasos) están citados de memoria: **[verificar]**.",
+    paste0("- **Referencias del método** (comprobadas el 2026-12-25): Muff, Signer y Fieberg (2020), *J Anim Ecol* 89(1): 80–92, ",
+           "doi:10.1111/1365-2656.13087; Craiu, Duchesne, Fortin y Baillargeon (2011), *J Comput Graph Stat* 20(3): 767–784, ",
+           "doi:10.1198/jcgs.2011.09189."),
     paste0("- **Sensibilidades**: escenario, radio y tamaño del fondo, variante (c) de clorofila, distancia a costa, ",
            "solo clases 3/2/1, tope de días y dejar fuera un animal, en `docs/informes/sensibilidades.md` ",
            "(`src/modelo/sensibilidades.R`). Sin Yaiza no aplica: es adulta."))

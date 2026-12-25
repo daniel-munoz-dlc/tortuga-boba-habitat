@@ -1,7 +1,7 @@
 # Modelo de selección de hábitat: juveniles
 
 Generado por `src/modelo/modelo.R` a partir de `src/modelo/preparar.py`. **No se edita a mano.** 
-Lo que depende de una decisión propia va marcado como **supuesto del autor**; la referencia del método no se ha comprobado y va marcada **[verificar]**. Sin p-valores: los días de un mismo animal no son independientes y la incertidumbre se da con intervalos por *bootstrap* de animales enteros.
+Lo que depende de una decisión propia va marcado como **supuesto del autor**; las referencias del método se comprobaron el 2026-12-25 (sección 6). Sin p-valores: los días de un mismo animal no son independientes y la incertidumbre se da con intervalos por *bootstrap* de animales enteros.
 
 ## 1. Datos
 
@@ -38,8 +38,8 @@ Animal-días por animal:
 
 ## 2. Método
 
-- **Modelo de un paso (Muff, Signer y Fieberg 2020, *J Anim Ecol* [verificar])**: `glmmTMB`, familia Poisson, `uso ~ -1 + chl + lprof + (1 | estrato) + (0 + chl | animal) + (0 + lprof | animal)`. El intercepto por estrato tiene la varianza **fijada** en 10^6 (no se estima), con lo que equivale a una logística condicional por animal-día. Las pendientes aleatorias por animal son independientes entre sí. No hay intercepto aleatorio del animal: lo absorbe el estrato.
-- **Dos pasos (contraste)**: un `clogit` por animal (`survival`, estrato = animal-día) y combinación de los coeficientes por efectos aleatorios de **DerSimonian-Laird** (media ponderada por 1 / (EE² + τ²) y desviación entre animales τ). **Supuesto del autor**: es la combinación de metaanálisis estándar; el método en dos pasos de Craiu, Duchesne y Fortin (paquete `TwoStepCLogit`) usa otro estimador **[verificar]**. Solo entran animales con ≥ 20 animal-días (supuesto del autor).
+- **Modelo de un paso (Muff, Signer y Fieberg 2020, *J Anim Ecol*, doi:10.1111/1365-2656.13087)**: `glmmTMB`, familia Poisson, `uso ~ -1 + chl + lprof + (1 | estrato) + (0 + chl | animal) + (0 + lprof | animal)`. El intercepto por estrato tiene la varianza **fijada** en 10^6 (no se estima), con lo que equivale a una logística condicional por animal-día. Las pendientes aleatorias por animal son independientes entre sí. No hay intercepto aleatorio del animal: lo absorbe el estrato.
+- **Dos pasos (contraste)**: un `clogit` por animal (`survival`, estrato = animal-día) y combinación de los coeficientes por efectos aleatorios de **DerSimonian-Laird** (media ponderada por 1 / (EE² + τ²) y desviación entre animales τ). **Supuesto del autor**: es la combinación de metaanálisis estándar; el método en dos pasos de Craiu et al. 2011 (paquete `TwoStepCLogit`) usa otro estimador, con un algoritmo EM. Solo entran animales con ≥ 20 animal-días (supuesto del autor).
 - **Intervalos**: *bootstrap* de animales enteros, 1.000 réplicas, semilla `20261008`. En cada réplica se sortean 11 animales con reemplazo (un animal repetido entra como animales distintos) y se reajustan los dos modelos y los dos pasos con la estandarización original. IC = percentiles 2,5 y 97,5 de las réplicas que convergen. Al remuestrear animales se respeta la dependencia entre los días de un mismo animal.
 - Los IC de Wald de `glmmTMB` se dan solo para comparar: dependen de que el modelo esté bien especificado (días independientes dentro de cada animal, dada su pendiente) y de la aproximación normal, que con 11 animales es dudosa.
 
@@ -88,7 +88,7 @@ Signo por animal: chl negativo en 4 de 11; profundidad negativa en 6 de 11.
 
 ## 6. Lectura y dudas
 
-- **Síntesis**: Con 11 juveniles, la estimación del efecto de la clorofila es positiva en todas las variantes (β entre 0,24 y 0,54 por DE) pero imprecisa; sin controlar la profundidad parece claramente seleccionada (0,53–0,89), así que buena parte del efecto aparente se explica por la costa. (11 variantes de `docs/informes/sensibilidades.md`.)
+- **Síntesis**: Con 11 juveniles, la estimación del efecto de la clorofila es positiva en todas las variantes (β entre 0,24 y 0,54 por DE) pero imprecisa; sin controlar la profundidad sale mayor (0,53–0,88). Parte de esa diferencia puede deberse a la cercanía a la costa, pero su tamaño es incierto. (11 variantes de `docs/informes/sensibilidades.md`.)
 - **Clorofila (principal)**: β = 0,47 por DE; el IC bootstrap **incluye el 0** ([-0,04; 1,00]): la estimación es imprecisa con 11 animales.
 - **Profundidad (principal)**: β = -0,19 por DE; el IC bootstrap **incluye el 0** ([-0,56; 0,14]): la estimación es imprecisa con 11 animales.
 - **Referencia frente a principal**: al meter la profundidad, el β de la clorofila pasa de 0,76 a 0,47 (el IC bootstrap de la diferencia incluye el 0). La confusión con la profundidad va en el sentido esperado (parte del «efecto clorofila» de la referencia es profundidad), pero su tamaño es incierto.
@@ -96,8 +96,8 @@ Signo por animal: chl negativo en 4 de 11; profundidad negativa en 6 de 11.
 - **Uno frente a dos pasos**: chl 0,47 frente a 0,46; profundidad -0,19 frente a -0,20. Coinciden (diferencia < 0,1): el resultado no depende de cómo se reparte el peso entre animales.
 - **Heterogeneidad entre animales**: DE de la pendiente 0,75 (chl) y 0,58 (prof.), frente a β de 0,47 y -0,19. Una DE del orden de β o mayor quiere decir que los animales no seleccionan igual: la media es poco representativa de cada uno.
 - **Pocos animales**: 11 juveniles para estimar una media y dos varianzas. Con el *bootstrap* de animales, una réplica tiene de media unos 7 animales distintos (los repetidos son idénticos entre sí), así que el IC de las DE entre animales es orientativo y puede ir sesgado hacia abajo (supuesto del autor). El de β, con 11 unidades, también puede quedarse corto: es un intervalo honesto respecto a la dependencia entre días, no uno exacto.
-- **Lo que no recoge el modelo**: el error Argos (sobre todo A/B, ~10 km) frente a celdas de ~1 km (clorofila) y ~460 m (profundidad) lleva los coeficientes hacia 0; la escala del fondo (radio P95, 57–69 km) está fija; y las presencias en celdas de tierra salen (no tienen profundidad). Todo esto va a las sensibilidades.
-- **Método**: Muff et al. 2020 y Craiu et al. (dos pasos) están citados de memoria: **[verificar]**.
+- **Lo que no recoge el modelo**: el error Argos (sobre todo A/B, ~10 km) frente a celdas de ~1 km (clorofila) y ~460 m (profundidad) lleva los coeficientes hacia 0; la escala del fondo (radio P95, ~55 km) está fija; y las presencias en celdas de tierra salen (no tienen profundidad). Todo esto va a las sensibilidades.
+- **Referencias del método** (comprobadas el 2026-12-25): Muff, Signer y Fieberg (2020), *J Anim Ecol* 89(1): 80–92, doi:10.1111/1365-2656.13087; Craiu, Duchesne, Fortin y Baillargeon (2011), *J Comput Graph Stat* 20(3): 767–784, doi:10.1198/jcgs.2011.09189.
 - **Sensibilidades**: escenario, radio y tamaño del fondo, variante (c) de clorofila, distancia a costa, solo clases 3/2/1, tope de días y dejar fuera un animal, en `docs/informes/sensibilidades.md` (`src/modelo/sensibilidades.R`). Sin Yaiza no aplica: es adulta.
 
 ## 7. Reproducibilidad

@@ -464,7 +464,7 @@ Animal-días únicos (P5 ∪ P5t, en la zona) cuya celda de la batimetría es ti
 
 Por clase Argos:
 
-| Clase | Error (km, Hoenner 2012) | En tierra | % de las de tierra | Todas | % de todas | % de la clase que cae en tierra |
+| Clase | Error (km, percentil 68, Hoenner 2012) | En tierra | % de las de tierra | Todas | % de todas | % de la clase que cae en tierra |
 |---|---:|---:|---:|---:|---:|---:|
 | 3 | 0,51 | 5 | 19,2 % | 385 | 15,9 % | 1,3 % |
 | 2 | 0,67 | 5 | 19,2 % | 184 | 7,6 % | 2,7 % |
@@ -536,20 +536,20 @@ Lectura: el VIF más alto en juveniles, adultos y nidificantes es 2,33, lejos de
 
 ## 8. Propuesta de diseño del modelo (sin ajustar)
 
-Es una **propuesta**: aquí no se ajusta nada y las decisiones quedan abiertas. Lo que no sale de los datos de este informe es **supuesto del autor**; la referencia metodológica que se cita no se ha abierto en esta sesión y va marcada **[verificar]**.
+Es una **propuesta**: aquí no se ajusta nada y las decisiones quedan abiertas. Lo que no sale de los datos de este informe es **supuesto del autor**.
 
 **Decisiones tomadas el 2026-10-15** (el resto de esta sección es la propuesta original, que se deja como estaba):
 
 - Escenario principal **P5t_sp**; P5 y P5t, sensibilidad.
 - Modelo principal **solo de juveniles**. Adultos y nidificantes, descriptivos; crías, descriptivas (deriva desde el centro de recuperación).
 - Predictores: log10 chl (a) + log10 profundidad. Referencia: solo clorofila. Alternativa: distancia a costa en lugar de la profundidad.
-- Herramienta: R con `glmmTMB` (método de Muff et al. 2020 **[verificar]**), con un clogit por animal combinado en dos pasos como contraste e intervalos por *bootstrap* de animales. Resultados en `docs/informes/modelo.md` (`src/modelo/`).
+- Herramienta: R con `glmmTMB` (método de Muff et al. 2020), con un clogit por animal combinado en dos pasos como contraste e intervalos por *bootstrap* de animales. Resultados en `docs/informes/modelo.md` (`src/modelo/`).
 - Las sensibilidades quedan para después de revisar el modelo principal.
 
 ### Respuesta y estructura
 
 - **Respuesta**: uso (1 = presencia, el animal-día; 0 = punto de fondo disponible), en el diseño emparejado de `clorofila.py`: cada presencia con sus 10 puntos de fondo de la misma fecha dentro de su zona alcanzable.
-- **Modelo principal propuesto: logística condicional** con estrato = animal-día, que respeta el emparejamiento (compara cada presencia solo con lo que tenía disponible ese día). Para meter el animal: ajustarla como Poisson con un intercepto por estrato de varianza fija muy grande y **pendientes aleatorias por animal** para cada predictor (Muff, Signer y Fieberg 2020, *J Anim Ecol* **[verificar]**). Herramienta posible: `glmmTMB` en R; en Python no hay un equivalente directo (habría que ir a un modelo bayesiano, p. ej. PyMC). Hay que decidirlo.
+- **Modelo principal propuesto: logística condicional** con estrato = animal-día, que respeta el emparejamiento (compara cada presencia solo con lo que tenía disponible ese día). Para meter el animal: ajustarla como Poisson con un intercepto por estrato de varianza fija muy grande y **pendientes aleatorias por animal** para cada predictor (Muff, Signer y Fieberg 2020, *J Anim Ecol*, doi:10.1111/1365-2656.13087). Herramienta posible: `glmmTMB` en R; en Python no hay un equivalente directo (habría que ir a un modelo bayesiano, p. ej. PyMC). Hay que decidirlo.
 - **Sobre «efecto aleatorio del animal»**: en este diseño, un **intercepto** aleatorio del animal no aporta nada, porque cada animal-día tiene siempre 1 presencia y 10 fondos y el intercepto lo absorbe el estrato. El animal entra por las **pendientes** aleatorias (cuánto varía la selección de cada animal). Una logística mixta corriente (intercepto aleatorio, sin estratos) se puede ajustar como comparación, pero tira el emparejamiento por fecha y zona.
 - Predictores estandarizados (media 0, desviación 1) dentro de los datos de cada modelo, para comparar coeficientes.
 
@@ -580,7 +580,7 @@ Es una **propuesta**: aquí no se ajusta nada y las decisiones quedan abiertas. 
 ### Qué me parece frágil
 
 1. **Pocos animales.** 11 juveniles para estimar la varianza de las pendientes, y 5 de ellos pesan casi tres cuartos. En adultos, 6 (o 2). Los intervalos de los efectos aleatorios van a ser anchos o inestables, y el modelo puede no converger con pendientes aleatorias para los dos predictores.
-2. **Usado ≈ disponible a esta escala.** Con un radio de 57–69 km, las medianas de presencias y fondo casi coinciden (punto 2). Es de esperar que los efectos sean pequeños y que dependan del radio. p90/p99 solo explora un rango estrecho; si hay un efecto, puede estar a otra escala (más fina, o de zona entera).
+2. **Usado ≈ disponible a esta escala.** Con un radio de 57–69 km (el de cada grupo en P5), las medianas de presencias y fondo casi coinciden (punto 2). Es de esperar que los efectos sean pequeños y que dependan del radio. p90/p99 solo explora un rango estrecho; si hay un efecto, puede estar a otra escala (más fina, o de zona entera).
 3. **Confusión, no colinealidad.** Los VIF son bajos (< 2,5), pero clorofila y profundidad van a r ≈ −0,5 dentro de cada animal-día en juveniles y adultos. El coeficiente de la clorofila depende de si entra la profundidad, y la interpretación cambia: «clorofila a igual profundidad» no es lo mismo que «clorofila».
 4. **Error de medida.** El error Argos (A/B ~10 km, 0 ~4 km) es mayor que la escala de las covariables. Lleva los coeficientes hacia cero, sobre todo cerca de la costa, donde clorofila y profundidad cambian rápido.
 5. **Autocorrelación temporal dentro del animal.** Los días consecutivos de un animal no son independientes. Las pendientes aleatorias recogen las diferencias entre animales, no la autocorrelación dentro de cada uno. Los intervalos del modelo saldrán demasiado estrechos; propondría intervalos por *bootstrap* remuestreando animales enteros.

@@ -545,9 +545,8 @@ def informe(ctx):
           "3/2/1. En los escenarios C5/C10 (solo 3/2/1) este paso no se aplica.",
           "",
           "**POP-UP:** el mismo filtro y umbrales que el resto de VLIZ, siempre en filas aparte.", "",
-          f"**Umbrales:** principal {V_PRINCIPAL} km/h (precedente: Bentivegna 2002 y Cardona 2012, derivado de "
-          f"Luschi 1998); sensibilidad {V_SENSIBILIDAD} km/h (precedente: Okuyama 2017). Ningún estudio fija un umbral "
-          "general para *C. caretta*; la elección es del proyecto.", ""]
+          f"**Umbrales:** principal {V_PRINCIPAL} km/h; sensibilidad {V_SENSIBILIDAD} km/h. "
+          "Los dos son **supuesto del autor**, sin referencia.", ""]
     for cod in ["P5", "S10"]:
         m = ctx["motivos"][cod]
         L += [f"Qué quita cada paso en {cod}:", ""]
@@ -621,14 +620,15 @@ def informe(ctx):
 
     # 10. Referencias
     L += ["## 10. Referencias", "",
-          "Solo autor y año donde no se ha leído la fuente: no se da ninguna cifra ni detalle de ellas.", "",
+          "Comprobadas el 2026-12-25. De Freitas, McConnell y Costa se ha comprobado la ficha o el resumen y, para el filtro, "
+          "el manual de `argosfilter`; no el artículo completo.", "",
           "- **Leídas:** Abalo-Morla et al. 2022, *Data in Brief* 43:108432, doi:10.1016/j.dib.2022.108432 (texto "
           "completo en Europe PMC, PMC9270201).",
-          f"- **Umbral principal ({V_PRINCIPAL} km/h):** Bentivegna 2002; Cardona 2012; derivado de Luschi 1998.",
-          f"- **Sensibilidad ({V_SENSIBILIDAD} km/h):** Okuyama 2017.",
-          "- **Método del filtro:** Freitas 2008 (velocidad, distancia y ángulo); McConnell 1992 (criterio de velocidad).",
-          "- **Calidad de localizaciones Argos, apoyo general:** Costa 2010; Jonsen 2020; Cutajar 2022.",
-          "- **Error Argos medido en especies distintas de caguama:** Hoenner 2012; Witt 2010.",
+          "- **Método del filtro:** Freitas et al. 2008, doi:10.1111/j.1748-7692.2007.00180.x (velocidad, distancia y ángulo); "
+          "McConnell et al. 1992, doi:10.1017/s0954102092000580 (criterio de velocidad).",
+          "- **Calidad de localizaciones Argos, apoyo general:** Costa et al. 2010, doi:10.1371/journal.pone.0008677; Jonsen et al. 2020, "
+          "doi:10.1186/s40462-020-00217-7.",
+          "- **Error Argos medido en especies distintas de caguama:** Hoenner et al. 2012 (carey), doi:10.1371/journal.pone.0040713.",
           "- No hay estudio de error Argos por clase en caguama ni validación de marcas POP-UP en tortugas entre estas "
           "referencias.", ""]
     INFORME.write_text("\n".join(L), encoding="utf-8")

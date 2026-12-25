@@ -54,7 +54,7 @@ DISCREPANTES = {"163350": "163350", "163354": "163354", "163348": "163348", "330
 PARADA = (5, 5.0, 2)  # (K, R km, holgura en dias)
 PARADA_ALT = [(5, 10.0, 2), (7, 10.0, 2), (10, 10.0, 2)]
 PARADA_DIARIA = (1.0, 5)  # regla de la peticion: desplazamiento diario < 1 km durante >= 5 dias seguidos
-ERROR_ARGOS_KM = {"3": 0.51, "2": 0.67, "1": 1.02, "0": 4.15, "A": 10.19, "B": 9.24}  # Hoenner et al. 2012 (carey)
+ERROR_ARGOS_KM = {"3": 0.51, "2": 0.67, "1": 1.02, "0": 4.15, "A": 10.19, "B": 9.24}  # Hoenner et al. 2012 (carey), percentil 68
 ORDEN_CLASES = ["3", "2", "1", "0", "A", "B", "Z", "sin clase"]
 COLS_CHL = [c for c, _ in VARIANTES.values()]
 VARS = COLS_CHL + ["dist_costa_km", "prof_m"]
@@ -684,7 +684,7 @@ def informe_tierra(ctx):
                           f"{es(100 * n_t / len(ti), 1)} %", es(n_u), f"{es(100 * n_u / len(u), 1)} %",
                           f"{es(100 * n_t / n_u, 1)} %"])
     L += ["", "Por clase Argos:", ""]
-    L += tabla(["Clase", "Error (km, Hoenner 2012)", "En tierra", "% de las de tierra", "Todas", "% de todas",
+    L += tabla(["Clase", "Error (km, percentil 68, Hoenner 2012)", "En tierra", "% de las de tierra", "Todas", "% de todas",
                 "% de la clase que cae en tierra"], filas, ["---"] + ["---:"] * 6)
     buenas_t = ti.clase.isin(["3", "2", "1"]).mean()
     buenas_u = u.clase.isin(["3", "2", "1"]).mean()
@@ -750,8 +750,7 @@ def informe_modelo(ctx):
     top_juv = p5[p5.grupo == "juveniles"][f"cuota_{ESC_PRINCIPAL}"].sort_values(ascending=False)
     L = ["## 8. Propuesta de diseño del modelo (sin ajustar)", "",
          "Es una **propuesta**: aquí no se ajusta nada y las decisiones quedan abiertas. Lo que no sale de los datos de "
-         "este informe es **supuesto del autor**; la referencia metodológica que se cita no se ha abierto en esta sesión "
-         "y va marcada **[verificar]**.", "",
+         "este informe es **supuesto del autor**.", "",
          "**Decisiones tomadas el 2026-10-15** (el resto de esta sección es la propuesta original, que se deja como "
          "estaba):", "",
          f"- Escenario principal **{ESC_PRINCIPAL}**; P5 y P5t, sensibilidad.",
@@ -759,7 +758,7 @@ def informe_modelo(ctx):
          "desde el centro de recuperación).",
          "- Predictores: log10 chl (a) + log10 profundidad. Referencia: solo clorofila. Alternativa: distancia a costa en "
          "lugar de la profundidad.",
-         "- Herramienta: R con `glmmTMB` (método de Muff et al. 2020 **[verificar]**), con un clogit por animal "
+         "- Herramienta: R con `glmmTMB` (método de Muff et al. 2020), con un clogit por animal "
          "combinado en dos pasos como contraste e intervalos por *bootstrap* de animales. Resultados en "
          "`docs/informes/modelo.md` (`src/modelo/`).",
          "- Las sensibilidades quedan para después de revisar el modelo principal.", "",
@@ -770,7 +769,7 @@ def informe_modelo(ctx):
          "- **Modelo principal propuesto: logística condicional** con estrato = animal-día, que respeta el emparejamiento "
          "(compara cada presencia solo con lo que tenía disponible ese día). Para meter el animal: ajustarla como Poisson "
          "con un intercepto por estrato de varianza fija muy grande y **pendientes aleatorias por animal** para cada "
-         "predictor (Muff, Signer y Fieberg 2020, *J Anim Ecol* **[verificar]**). Herramienta posible: `glmmTMB` en R; en "
+         "predictor (Muff, Signer y Fieberg 2020, *J Anim Ecol*, doi:10.1111/1365-2656.13087). Herramienta posible: `glmmTMB` en R; en "
          "Python no hay un equivalente directo (habría que ir a un modelo bayesiano, p. ej. PyMC). Hay que decidirlo.",
          "- **Sobre «efecto aleatorio del animal»**: en este diseño, un **intercepto** aleatorio del animal no aporta nada, "
          "porque cada animal-día tiene siempre 1 presencia y 10 fondos y el intercepto lo absorbe el estrato. El animal "
@@ -818,7 +817,7 @@ def informe_modelo(ctx):
          f"{len(top_juv[top_juv > UMBRAL_ANIMAL])} de ellos pesan casi tres cuartos. En adultos, 6 (o 2). Los intervalos "
          "de los efectos aleatorios van a ser anchos o inestables, y el modelo puede no converger con pendientes "
          "aleatorias para los dos predictores.",
-         "2. **Usado ≈ disponible a esta escala.** Con un radio de 57–69 km, las medianas de presencias y fondo casi "
+         "2. **Usado ≈ disponible a esta escala.** Con un radio de 57–69 km (el de cada grupo en P5), las medianas de presencias y fondo casi "
          "coinciden (punto 2). Es de esperar que los efectos sean pequeños y que dependan del radio. p90/p99 solo "
          "explora un rango estrecho; si hay un efecto, puede estar a otra escala (más fina, o de zona entera).",
          "3. **Confusión, no colinealidad.** Los VIF son bajos (< 2,5), pero clorofila y profundidad van a r ≈ −0,5 dentro "

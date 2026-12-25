@@ -99,7 +99,7 @@ Fichas para explicar las figuras en voz alta. Cada una dice qué script la gener
 
 **Script:** `src/modelo/curva.R` (`Rscript src/modelo/curva.R` desde la raíz del repositorio). Usa las funciones de `modelo.R` sin cambiarlas.
 
-**Librerías:** R 4.3.1 y glmmTMB 1.1.11 (ajuste), data.table (datos) **[verificar versión]**, parallel (*bootstrap* en paralelo) y los gráficos base de R (`png()`).
+**Librerías:** R 4.3.1 y glmmTMB 1.1.11 (ajuste), data.table 1.16.0 (datos), parallel (*bootstrap* en paralelo) y los gráficos base de R (`png()`).
 
 **Datos de entrada:** los 11 juveniles en P5t_sp (fondo `p95_n10`). Tras quitar las filas sin clorofila o sin profundidad, el ajuste usa 617 presencias y 6.159 puntos de fondo. La clorofila es la variante principal (a): media del L3 `202411` en 9 días y 5 km. La profundidad sale de EMODnet. Periodo: 2016–2019.
 

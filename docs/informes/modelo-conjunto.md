@@ -1,12 +1,12 @@
 # Modelo conjunto: juveniles + adultos (VLIZ)
 
 Generado por `src/modelo/conjunto.R` (usa las funciones de `modelo.R`, que no cambia). **No se edita a mano.**
-Sin p-valores. Lo que no se ha comprobado en una fuente va marcado **[verificar]**; las decisiones propias, **supuesto del autor**.
+Sin p-valores. Las decisiones propias van marcadas como **supuesto del autor**.
 
 ## Diseño
 
 - Escenario **P5t_sp**, fondo **`p95_n10`**, clorofila (a). Solo VLIZ (Creta no entra: ver `docs/datos.md`).
-- Método del modelo principal (Muff et al. 2020 [verificar]): Poisson con intercepto por animal-día de varianza fija (10^6) y pendientes aleatorias de chl y profundidad por animal, independientes.
+- Método del modelo principal (Muff et al. 2020, doi:10.1111/1365-2656.13087): Poisson con intercepto por animal-día de varianza fija (10^6) y pendientes aleatorias de chl y profundidad por animal, independientes.
 - **El estadio no tiene efecto principal estimable**: es el mismo para la presencia y su fondo del mismo día, así que lo absorbe el intercepto del estrato (como el α). Solo entran sus interacciones (`adulto` = 0/1).
 - Modelos: M0: chl + prof. (sin estadio); M1: + chl × adulto; M2: + chl × adulto + prof. × adulto. En M1/M2 el β de chl es la pendiente de los juveniles y la «diferencia» es lo que cambia en los adultos.
 - Estandarización del modelo principal (filas de juveniles): chl media -0,848, DE 0,337; profundidad media 3,120, DE 0,554. Así el β de juveniles se compara directamente con `docs/informes/modelo.md`.
@@ -168,7 +168,7 @@ Animal-días por estadio y estación (entre paréntesis, animales distintos):
 
 ## Viabilidad de más covariables (sin ajustar)
 
-Criterio (supuesto del autor, regla práctica de modelos mixtos [verificar]): una varianza entre grupos necesita al menos ~5–6 grupos y se estima mal por debajo de ~10; cada pendiente aleatoria pide una varianza propia, y cada efecto fijo de un término que cambia entre animales se apoya en el número de animales, no en el de filas (miles de filas no compensan pocos animales).
+Criterio: una varianza entre grupos necesita al menos 5 grupos para estimarse bien (Harrison et al. 2018, *PeerJ* 6: e4794, doi:10.7717/peerj.4794). Lo demás es supuesto del autor: cada pendiente aleatoria pide una varianza propia, y cada efecto fijo de un término que cambia entre animales se apoya en el número de animales, no en el de filas (miles de filas no compensan pocos animales).
 
 | Conjunto | Animales | Adultos | Qué admite | Qué no |
 |---|---:|---:|---|---|
