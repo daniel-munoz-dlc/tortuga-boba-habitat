@@ -16,6 +16,7 @@ services:
   # Modelo de selección de hábitat en R (glmmTMB). Necesita antes DATOS_DIR/processed/modelos/datos_modelo.csv
   # (python -m src.modelo.preparar) y escribe docs/informes/modelo.md. Uso: docker compose run --rm modelo
   modelo:
+    profiles: [modelo]  # `docker compose up` no lo arranca: hay que pedirlo
     build:
       context: .
       dockerfile: Dockerfile.R
